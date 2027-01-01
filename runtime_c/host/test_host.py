@@ -1396,7 +1396,7 @@ class TestOpcodes(unittest.TestCase):
         # deterministic extended observations (frozen default derivation).
         frame = {"tick_ms": 0, "acc_mg": 1100, "gyro_z_dps10": -400}
         expected = {6: 0, 7: 0, 8: 1100, 9: 0, 10: 0,
-                    11: S.isqrt_i32(400 * 400), 12: 0, 13: 50, 14: 1100, 15: 0}
+                    11: S.isqrt_i32(400 * 400), 12: abs(1100 - 1000), 13: 50, 14: 1100, 15: 0}
         for fid, want in expected.items():
             res = run_prog(prog(("LD_IN", fid), ("WR", 4), "HALT"),
                            inputs=[frame])
@@ -2014,7 +2014,7 @@ class TestCtypesApi(unittest.TestCase):
         # The frozen default table (shared with compiler/reference_vm.py).
         vals = S.ext_input_by_fid({}, 50)
         self.assertEqual(vals, {6: 0, 7: 0, 8: 1000, 9: 0, 10: 0, 11: 0,
-                                12: 0, 13: 50, 14: 1000, 15: 0})
+                                12: 0, 13: 50, 14: 1000, 15: 0})  # acc_mg default 1000 -> lin_acc |1000-1000|=0
         # gyro_abs default is floor(sqrt(gx^2+gy^2+gz^2)) of the resolved axes.
         vals = S.ext_input_by_fid({"gyro_x_dps10": 300, "gyro_z_dps10": -400},
                                   20)

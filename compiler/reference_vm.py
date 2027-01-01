@@ -150,8 +150,6 @@ class SafetyState:
         "tilt_warn_cdeg",
         "reject_events",
         "override_active",
-        "target_s1_cdeg",
-        "target_s2_cdeg",
     )
 
     def __init__(self) -> None:
@@ -162,15 +160,12 @@ class SafetyState:
         self.tilt_warn_cdeg = 2000
         self.reject_events = 0
         self.override_active = 0
-        self.target_s1_cdeg = C.SAFETY_SERVO_HOME_CDEG
-        self.target_s2_cdeg = C.SAFETY_SERVO_HOME_CDEG
 
     def as_dict(self) -> dict:
         return {k: getattr(self, k) for k in self.__slots__}
 
 
-def safety_apply(inp: dict, out: dict, now_ms: int, period_ms: int, st: SafetyState,
-                 wr_mask: int | None = None) -> bool:
+def safety_apply(inp: dict, out: dict, now_ms: int, period_ms: int, st: SafetyState) -> bool:
     """Apply the hard safety envelope in place; returns ``modified``."""
     orig = {k: out[k] for k in OUT_KEYS}
     p_ms = clamp_i32(int(period_ms), 1, 1000)
@@ -192,8 +187,6 @@ def safety_apply(inp: dict, out: dict, now_ms: int, period_ms: int, st: SafetySt
 
     if estop or stale or mpu_bad:
         st.override_active = 1
-        st.target_s1_cdeg = C.SAFETY_SERVO_HOME_CDEG
-        st.target_s2_cdeg = C.SAFETY_SERVO_HOME_CDEG
         out["servo1_cdeg"] = clamp_slew(C.SAFETY_SERVO_HOME_CDEG, st.last_servo1_cdeg)
         out["servo2_cdeg"] = clamp_slew(C.SAFETY_SERVO_HOME_CDEG, st.last_servo2_cdeg)
         out["alarm_level"] = max(int(out["alarm_level"]), 2)
@@ -204,16 +197,8 @@ def safety_apply(inp: dict, out: dict, now_ms: int, period_ms: int, st: SafetySt
         # parameter writes are ignored while the interlock is active
     else:
         st.override_active = 0
-        if wr_mask is not None:
-            if (int(wr_mask) & 1) or st.target_s1_cdeg == st.last_servo1_cdeg:
-                st.target_s1_cdeg = int(out["servo1_cdeg"])
-            if (int(wr_mask) & 2) or st.target_s2_cdeg == st.last_servo2_cdeg:
-                st.target_s2_cdeg = int(out["servo2_cdeg"])
-            out["servo1_cdeg"] = clamp_slew(st.target_s1_cdeg, st.last_servo1_cdeg)
-            out["servo2_cdeg"] = clamp_slew(st.target_s2_cdeg, st.last_servo2_cdeg)
-        else:
-            out["servo1_cdeg"] = clamp_slew(out["servo1_cdeg"], st.last_servo1_cdeg)
-            out["servo2_cdeg"] = clamp_slew(out["servo2_cdeg"], st.last_servo2_cdeg)
+        out["servo1_cdeg"] = clamp_slew(out["servo1_cdeg"], st.last_servo1_cdeg)
+        out["servo2_cdeg"] = clamp_slew(out["servo2_cdeg"], st.last_servo2_cdeg)
         if int(out["param_id"]) == C.PARAM_TILT_WARN_CDEG:
             st.tilt_warn_cdeg = u32(
                 clamp_i32(
@@ -562,7 +547,6 @@ class ReferenceVM:
                 raise _Fault(C.SVM_ERR_CAP_DENIED)
             assert out is not None
             value = self._pop()
-            self.last_wr_mask = int(getattr(self, "last_wr_mask", 0)) | (1 << operand)
             field = WR_FIELD_BY_CAP[operand]
             out[field] = u32(value) if field in ("led_on_mask", "led_blink_mask", "event_code", "param_id") else i32(value)
             return
@@ -578,7 +562,6 @@ class ReferenceVM:
 
     def run_tick(self, inp: dict, out: dict, now_ms: int) -> tuple[int, int]:
         """Execute one control tick; returns ``(ret_code, steps)``."""
-        self.last_wr_mask = 0
         if self.stopped:
             self.last_steps = 0
             return C.SVM_RET_DONE, 0
@@ -748,7 +731,6 @@ def run_reference_trace(
         cand = dict(cur_out)
         cand["param_id"] = C.PARAM_NONE
         ret, steps = vm.run_tick(inp, cand, now_ms)
-        wr_mask = int(getattr(vm, "last_wr_mask", 0))
         if ret >= 100:
             # host discards this tick's VM writes and starts from the approved output
             if first_fault_idx is None:
@@ -759,8 +741,7 @@ def run_reference_trace(
         raw = dict(cand)
         modified = 0
         if safety is not None:
-            wmask = 0 if ret >= 100 else wr_mask
-            modified = 1 if safety_apply(inp, cand, now_ms, period_ms, safety, wr_mask=wmask) else 0
+            modified = 1 if safety_apply(inp, cand, now_ms, period_ms, safety) else 0
         cu = {k: int(cand[k]) for k in OUT_KEYS}
         cur_out = cu
         ret_codes.append(int(ret))

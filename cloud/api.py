@@ -476,9 +476,25 @@ def create_app(*, registry: VersionRegistry | None = None, transport: Any = None
     # ---------------- 遥测 ----------------
     @app.get("/api/v1/telemetry")
     async def telemetry():
-        return {"ts": time.time(), "nodes": state.poll_telemetry(),
+        ur: dict = {}
+        bc = state.bridge_client
+        if bc is not None:
+            try:
+                if hasattr(bc, "user_reports") and isinstance(bc.user_reports, dict):
+                    ur = {str(k): v for k, v in bc.user_reports.items()}
+            except Exception:
+                ur = {}
+        return {"ts": time.time(), "nodes": state.poll_telemetry(), "user_reports": ur,
                 "mode": "hardware" if not getattr(state.transport, "is_simulated", True) else "simulated",
                 "history": list(state.hub.events[-20:])}
+
+    @app.get("/api/v1/user-reports")
+    async def user_reports():
+        bc = state.bridge_client
+        ur = {}
+        if bc is not None and isinstance(getattr(bc, "user_reports", None), dict):
+            ur = {str(k): v for k, v in bc.user_reports.items()}
+        return {"ts": time.time(), "user_reports": ur}
 
     # ---------------- 指标中心 ----------------
     @app.get("/api/v1/metrics")

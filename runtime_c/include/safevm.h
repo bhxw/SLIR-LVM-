@@ -1,4 +1,4 @@
-/* SafeVM public API — FROZEN CONTRACT. Implement in safevm.c and validator.c.
+﻿/* SafeVM public API — FROZEN CONTRACT. Implement in safevm.c and validator.c.
  * Pure C99, no malloc, no hardware dependencies, int32 arithmetic only.
  */
 #ifndef SAFEVM_H
@@ -191,16 +191,7 @@ typedef struct {
     uint32_t tilt_warn_cdeg;      /* effective parameter (init default e.g. 2000 = 20 deg) */
     uint32_t reject_events;       /* count of ticks where kernel modified script candidate output */
     uint32_t override_active;     /* 1 when interlock (estop/stale) currently forcing safe state */
-    /* Goal-tracking slew interpolation for YIELD/sleeping scripts (internal host RAM only,
-     * does NOT change any on-wire ABI). When use_vm_wr_mask==0 (default) behaviour is 100%
-     * identical to legacy clamp-to-candidate every tick. */
-    int32_t target_s1_cdeg;
-    int32_t target_s2_cdeg;
-    uint32_t use_vm_wr_mask;      /* 1 while applying safety for a VM script tick */
 } SafetyState;
-
-/* Per-tick bitmask of WR channels written by the VM in the current tick (cap 0 -> bit 0). */
-extern uint32_t svm_vm_tick_wr_mask;
 
 void safety_init_state(SafetyState *st);
 

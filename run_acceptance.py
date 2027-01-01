@@ -448,6 +448,62 @@ def inspect_png(path: Path, expect=(1024, 600), min_bytes=15 * 1024) -> dict:
     return rec
 
 
+def step_slir2_extensions() -> dict:
+    """Offline integrity check of SLIR 2.0 expressive extension evidence & frozen hash."""
+    import hashlib
+    command = "[builtin] SLIR 2.0 ELB holdout 终验指标 + SHA-256 承诺一致性 + 真机 HIL 计数指标核验"
+    started = time.time()
+    detail: dict = {}
+    ok = True
+    notes: list[str] = []
+    try:
+        ho = json.loads((METRICS_DIR / "slir2_holdout_final.json").read_text(encoding="utf-8"))
+        e1 = ho["strategies"]["E1"]
+        b1 = ho["strategies"]["B1"]
+        scr1 = float(e1["scr_1_pct"])
+        detail["holdout_scr1_e1_pct"] = scr1
+        detail["holdout_scr1_b1_pct"] = float(b1["scr_1_pct"])
+        detail["one_shot_holdout"] = bool(ho.get("one_shot_holdout"))
+        notes.append(f"SLIR 2.0 holdout (N={e1['n']}) 首轮 SCR_1={scr1}% (基线 {b1['scr_1_pct']}%)")
+        if not (bool(ho.get("one_shot_holdout")) and scr1 >= 75.0):
+            ok = False
+    except Exception as exc:
+        ok = False
+        notes.append(f"holdout json 读取失败: {exc}")
+
+    try:
+        sha_lines = (ROOT / "datasets" / "EXPRESSIVE_HOLDOUT_SHA256.txt").read_text(encoding="utf-8").splitlines()
+        hashes_match = True
+        for line in sha_lines:
+            if line.strip():
+                want, fname = line.split()[:2]
+                got = hashlib.sha256((ROOT / "datasets" / fname).read_bytes()).hexdigest()
+                if want != got:
+                    hashes_match = False
+        detail["holdout_sha256_commitment_match"] = hashes_match
+        notes.append(f"数据集冻结哈希承诺一致 = {hashes_match}")
+        if not hashes_match:
+            ok = False
+    except Exception as exc:
+        ok = False
+        notes.append(f"SHA-256 承诺核验异常: {exc}")
+
+    try:
+        hw = json.loads((METRICS_DIR / "slir2_real_hw_gestures.json").read_text(encoding="utf-8"))
+        g_ok = bool(hw.get("passed")) and bool(hw["steps"].get("board_gestures_all_pass"))
+        detail["real_hw_gestures_passed"] = g_ok
+        notes.append(f"真机周期与板上甩手/转圈计数 HIL 验收通过 = {g_ok}")
+        if not g_ok:
+            ok = False
+    except Exception as exc:
+        ok = False
+        notes.append(f"真机 HIL 指标核验异常: {exc}")
+
+    return make_step("slir2_extensions", "D", "SLIR 2.0 表达力扩展终验与真机指标核验", command,
+                     status="pass" if ok else "fail", exit_code=0 if ok else 1,
+                     elapsed_s=time.time() - started, detail=detail, notes=notes)
+
+
 def step_edge_artifacts() -> dict:
     command = "[builtin] ELF 头解析 + PNG 头解析（edge_imx6ull/out）"
     started = time.time()
@@ -1308,6 +1364,7 @@ def main(argv=None) -> int:
         ("xiaozhi_ws_unit", step_xiaozhi_ws_unit),
         ("edge_go_test", lambda: step_edge_go_test(go_exe)),
         ("edge_artifacts", step_edge_artifacts),
+        ("slir2_extensions", step_slir2_extensions),
         ("deferred_registry", step_deferred_registry),
         ("gates_structure", step_gates),
         ("hw_smoke", lambda: step_hw_smoke(args.allow_hardware, args.hw_port)),

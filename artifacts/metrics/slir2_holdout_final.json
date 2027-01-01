@@ -4,28 +4,28 @@
   "strategies": {
     "B1": {
       "n": 96,
-      "scr_1_pass": 40,
-      "scr_1_pct": 41.67,
+      "scr_1_pass": 17,
+      "scr_1_pct": 17.71,
       "scr_1_wilson95": [
-        0.3231,
-        0.5166
+        0.1136,
+        0.2654
       ],
-      "final_ok_pass": 48,
-      "final_ok_pct": 50.0,
-      "compile_ok_pct": 98.96,
-      "total_cost_cny": 1.4621,
+      "final_ok_pass": 38,
+      "final_ok_pct": 39.58,
+      "compile_ok_pct": 100.0,
+      "total_cost_cny": 1.8055,
       "by_family": {
         "period_oscillate": {
           "n": 24,
-          "scr_1": 17,
-          "scr_1_pct": 70.83,
-          "final_ok_pct": 95.83
+          "scr_1": 16,
+          "scr_1_pct": 66.67,
+          "final_ok_pct": 91.67
         },
         "seq_loop": {
           "n": 24,
-          "scr_1": 22,
-          "scr_1_pct": 91.67,
-          "final_ok_pct": 95.83
+          "scr_1": 1,
+          "scr_1_pct": 4.17,
+          "final_ok_pct": 66.67
         },
         "shake_count": {
           "n": 24,
@@ -35,24 +35,24 @@
         },
         "turns_count": {
           "n": 24,
-          "scr_1": 1,
-          "scr_1_pct": 4.17,
-          "final_ok_pct": 8.33
+          "scr_1": 0,
+          "scr_1_pct": 0.0,
+          "final_ok_pct": 0.0
         }
       }
     },
     "E1": {
       "n": 96,
-      "scr_1_pass": 94,
-      "scr_1_pct": 97.92,
+      "scr_1_pass": 95,
+      "scr_1_pct": 98.96,
       "scr_1_wilson95": [
-        0.9272,
-        0.9943
+        0.9433,
+        0.9982
       ],
       "final_ok_pass": 96,
       "final_ok_pct": 100.0,
       "compile_ok_pct": 100.0,
-      "total_cost_cny": 0.9383,
+      "total_cost_cny": 1.0,
       "by_family": {
         "period_oscillate": {
           "n": 24,
@@ -68,8 +68,8 @@
         },
         "shake_count": {
           "n": 24,
-          "scr_1": 22,
-          "scr_1_pct": 91.67,
+          "scr_1": 23,
+          "scr_1_pct": 95.83,
           "final_ok_pct": 100.0
         },
         "turns_count": {
@@ -82,12 +82,12 @@
     }
   },
   "paired": {
-    "E1_only_pass": 54,
+    "E1_only_pass": 78,
     "B1_only_pass": 0,
     "mcnemar_p": 0.0
   },
   "split": "holdout",
-  "wall_s": 56.1,
+  "wall_s": 98.8,
   "strategies_tested": [
     "B1",
     "E1"

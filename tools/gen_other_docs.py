@@ -191,6 +191,31 @@ def build_manual(M: dict) -> tuple[str, list]:
          ["云端密钥", "阿里云百炼 DashScope API Key，写入 `trustlogic/.env` 文件中的 `DASHSCOPE_API_KEY=你的密钥`（.env 已被 gitignore，严禁提交或打印到日志）"],
          ["锁定模型", "文本生成 `deepseek-v4.1-flash-1214`（自动传 `enable_thinking=False`）；ASR `qwen-audio-4-asr`；TTS `cosyvoice-v3-flash`"]],
         "表 1-1 软件运行环境与依赖")
+    h2("1.1 SLIR 2.0 语法与物理量纲观测速查")
+    p("在 SLIR 1.0 的基础上，SLIR 2.0 只扩展表达维度、不新增操作码（仍 32 个），也不改变 32B InputImage / 32B OutputImage / 64B 签名包头 + 32B HMAC 的物理 ABI；1.0 旧脚本声明 `grammar_version = v1` 时行为逐位不变。扩展点速查如下：")
+    tbl(["扩展点", "写法 / 取值范围", "说明"],
+        [["小数与秒级等待", "`wait 1.3 s`、`wait 3.75 s`、`wait 650 ms`（20～60000 ms）", "精确十进制换算，7.5 s 半周期可直接书写"],
+         ["并行周期块", "`every 1300 ms do ... end`（P=20～60000 ms）", "编译为到期检查 + 前向跳过 + next_due 累加；块内禁 wait/stop/嵌套 every"],
+         ["三轴加速度", "`acc_x()`、`acc_y()`、`acc_z()`（mg），`acc_abs()`（模长）", "复用能力位 bit2"],
+         ["三轴/派生角速度", "`gyro_x()`、`gyro_y()`（0.1 dps），`gyro_abs()`（三轴模长）", "复用能力位 bit3"],
+         ["去重力线加速度", "`lin_acc()`（mg，一阶低通 ĝ += (a−ĝ)/8 去重力）", "甩手/敲击检测主特征；复用 bit2"],
+         ["采样间隔", "`dt_ms()`（ms）", "真实新鲜样本间隔，用于积分；复用 bit5"],
+         ["带参函数", "`abs(x)`、`min(a,b)`、`max(a,b)`、`clamp(x,lo,hi)`", "固定元数，编译期强校验，无用户函数/递归"],
+         ["数值回传", "`report(expr)`", "写 param_id=254/param_value，随 `MSG_USER_REPORT=0x28` 上报 PC/Web"]],
+        "表 1-2 SLIR 2.0 扩展点与写法速查")
+    code("示例：1.3 s 呼吸节拍 + 7.5 s 舵机往复（真机已验证）\n"
+         "task dual_beat\n"
+         "period 50 ms\n"
+         "var n = 0\n"
+         "every 1300 ms do\n"
+         "  set n = n + 1\n"
+         "  write led_blink(n % 2)\n"
+         "end\n"
+         "every 7500 ms do\n"
+         "  write servo1(30.0)\n"
+         "  write servo2(140.0)\n"
+         "end")
+    p("现场标定提示：甩手/敲击计数的阈值属于环境相关参数，不需要重新调用云端 LLM，直接修改 `param_tuner.py` 中的可调参数并本地重编译重签即可（实测本地重签约 0.21 ms、0 次 LLM 调用）；只有规则结构变化（例如把“甩手 5 次开灯”改成“甩手 3 次切换模式并叠加倾角门控”）才需要重新走自然语言生成链路。")
 
     h1("2 硬件接线与跳线安全红线")
     p("接线前务必断电操作。系统运行只需 PC 一根 USB Type-C 线连接到 ESP32-S3，严禁再用 USB 转串口线从 PC 直接接 STM32 造成两路供电冲突。")

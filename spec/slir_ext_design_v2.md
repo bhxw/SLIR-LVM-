@@ -2,6 +2,8 @@
 
 本文档是本轮表达力扩展的唯一接口契约。所有改动不得改变 `InputImage`（32B）、`OutputImage`（32B）、`PkgHeader`（64B）和 `TelemetryPayload`（64B）的字节布局。
 
+**Safety Kernel 冻结声明**：`runtime_c/src/safety.c` 保持 SLIR 1.0 原始实现 100% 不变（不引入任何目标跟踪插补修改），确保 `stop` 立即冻结与 `wait` 挂起期间保持当前位置的原有安全语义，旧数据集参考实现与全部宿主测试零回归。周期往复动作推荐采用计时器条件循环范式 `if (uptime_ms() % T_ms) < half_ms then write ... else write ... end`（每拍刷新 `write` 触发 Safety 斜率限幅连续推进），或 `every` 块修改变量配合主段每拍 `write`。
+
 ## 1. 只读输入字段与扩展观测寄存器（`LD_IN`）
 
 - `MAX_LOCAL_VARS`：从 8 改为 **16**（`spec/abi_spec.py` 修改后运行 `spec/gen_spec.py` 生成 `runtime_c/include/safevm_abi.h` 和 `compiler/constants.py`）。在 `MAX_LOCAL_VARS=16` 下 `sizeof(SvmContext)` 必须 ≤ 256B（预计 152+32=184B，若超 256 用 `static_assert` 立即拦截）。

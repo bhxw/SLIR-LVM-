@@ -77,7 +77,7 @@ def main() -> int:
         alloc.query_board_max_seq()
 
         # B1) LLM-generated 1.3s period action on real STM32-A (collect real-time telemetry)
-        llm1 = generate_hw_slir("让舵机1以 1.3 秒为一个周期在 45 度和 125 度之间往复摆动，每半周期大约 650 毫秒，一直循环不停。")
+        llm1 = generate_hw_slir("让舵机1以 1.3 秒为一个周期在 45 度和 125 度之间往复摆动，一直循环不停。")
         out["steps"]["llm_1p3s"] = {"slir": llm1["slir"], "cost_cny": llm1["cost_cny"]}
         print("[LLM 1.3s]\n" + llm1["slir"], flush=True)
         c1 = capi.compile_slir(llm1["slir"], target_node=1, period_ms=50, monotonic_seq=alloc.next())
@@ -101,7 +101,7 @@ def main() -> int:
         print("[HW 1.3s]", out["steps"]["hw_period_1p3s"], flush=True)
 
         # B2) LLM 7.5s period action on real STM32-A (~65s capture -> >=8 full cycles)
-        llm2 = generate_hw_slir("让舵机1以 7.5 秒为一个周期在 30 度和 140 度之间抬落一次（每半周期 3.75 秒），持续循环。")
+        llm2 = generate_hw_slir("让舵机1以 7.5 秒为一个周期在 30 度和 140 度之间抬落，持续循环。")
         out["steps"]["llm_7p5s"] = {"slir": llm2["slir"], "cost_cny": llm2["cost_cny"]}
         print("[LLM 7.5s]\n" + llm2["slir"], flush=True)
         c2 = capi.compile_slir(llm2["slir"], target_node=1, period_ms=50, monotonic_seq=alloc.next())

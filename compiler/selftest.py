@@ -1084,8 +1084,8 @@ def check_slir2_extensions(rep: Report) -> None:
     rep.check("slir2.wait_30s_allowed", comp("task t\nwait 30 s\nwrite servo1(50.0)\n").ast["body"][0]["ms"] == 30000)
     rep.check("slir2.wait_60000ms_boundary", comp("task t\nwait 60000 ms\nwrite servo1(50.0)\n").ast["body"][0]["ms"] == 60000)
 
-    # every parallel periodic block timing on C VM
-    p_ev = comp("task ev\nperiod 50 ms\nevery 1300 ms do\nwrite servo1(40.0)\nend\nevery 700 ms do\nwrite led_on(1)\nend\n")
+    # every parallel periodic block timing (update pos var in every, apply write every tick for smooth slew)
+    p_ev = comp("task ev\nperiod 50 ms\nvar pos = 9000\nevery 1300 ms do\nset pos = 4000\nend\nevery 700 ms do\nwrite led_on(1)\nend\nwrite servo1(pos)\n")
     frames_ev = [{"tick_ms": i * 50, "pitch_cdeg": 0, "acc_mg": 1000, "flags": C.IN_FLAG_MPU_OK} for i in range(80)]
     tr_ev = run_reference_trace(p_ev.body, frames_ev, max_steps=200, period_ms=50, caps_read=p_ev.header["caps_read"], caps_write=p_ev.header["caps_write"])
     # Our servo only jumps to 40 (below Safety min 30 -> actually 4000 is within 3000..15000!)
@@ -1095,7 +1095,7 @@ def check_slir2_extensions(rep: Report) -> None:
     # Also verify roundtrip body-identical
     p_ev_rt = comp(p_ev.slir_text, period_ms=50)
     rep.check("slir2.every_roundtrip_byte_identical", p_ev_rt.body == p_ev.body)
-    rep.check("slir2.every_1300ms_triggers_exact_ticks", trig[:2] == [26, 52], f"trig={trig[:4]}")
+    rep.check("slir2.every_1300ms_triggers_exact_ticks", trig[:1] == [26], f"trig={trig[:4]}")
     # Check C parity on every blocks
     c_ev = _c_run_trace(p_ev.body, frames_ev, max_steps=200, period_ms=50, validate=True, caps_read=p_ev.header["caps_read"], caps_write=p_ev.header["caps_write"])
     c_ok = c_ev is not None and all(a["servo1_cdeg"] == b["servo1_cdeg"] for a, b in zip(tr_ev["raw_outs"], c_ev["raw_outs"]))

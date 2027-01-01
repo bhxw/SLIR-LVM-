@@ -1,43 +1,43 @@
 {
-  "generated_at": "2027-01-01 18:27:43",
+  "generated_at": "2027-01-01 19:13:10",
   "passed": true,
   "steps": {
     "flash": [
       {
         "node": 1,
         "status": 0,
-        "wall_s": 15.23
+        "wall_s": 15.24
       },
       {
         "node": 2,
         "status": 0,
-        "wall_s": 12.83
+        "wall_s": 13.82
       }
     ],
     "script_survived": true,
     "llm_1p3s": {
-      "slir": "task servo1_sweep_13s\nperiod 50 ms\nwrite servo1(45.0)\nwait 650 ms\nwrite servo1(125.0)\nwait 650 ms",
-      "cost_cny": 0.00917294
+      "slir": "task servo1_osc_13s\nperiod 50 ms\nif (uptime_ms() % 1300) < 650 then\n  write servo1(45.0)\nelse\n  write servo1(125.0)\nend",
+      "cost_cny": 0.00986566
     },
     "deploy_1p3s_ok": true,
     "hw_period_1p3s": {
-      "samples": 110,
-      "span_ms": 22074,
-      "measured_period_ms": 1421.0,
+      "samples": 109,
+      "span_ms": 21870,
+      "measured_period_ms": 1212.0,
       "target_period_ms": 1300,
-      "min_cdeg": 4500,
-      "max_cdeg": 12500,
+      "min_cdeg": 4800,
+      "max_cdeg": 9600,
       "pass": true
     },
     "llm_7p5s": {
-      "slir": "task servo1_cycle_7s5\nperiod 50 ms\nwrite servo1(30.0)\nwait 3.75 s\nwrite servo1(140.0)\nwait 3.75 s",
-      "cost_cny": 0.0091607
+      "slir": "task servo1_periodic_7s5\nperiod 50 ms\nif (uptime_ms() % 7500) < 3750 then\n  write servo1(30.0)\nelse\n  write servo1(140.0)\nend",
+      "cost_cny": 0.00984319
     },
     "deploy_7p5s_ok": true,
     "hw_period_7p5s": {
       "samples": 307,
       "span_ms": 61965,
-      "measured_period_ms": 7676.0,
+      "measured_period_ms": 7474.0,
       "target_period_ms": 7500,
       "min_cdeg": 3000,
       "max_cdeg": 14000,
@@ -94,13 +94,13 @@
     "board_gestures_all_pass": true,
     "live_shake_counter_uplink_sample": {
       "value": 0,
-      "tick_ms": 862843,
-      "active_seq": 98761263,
-      "ts": 1798800145.5741794,
+      "tick_ms": 371324,
+      "active_seq": 98761268,
+      "ts": 1798802380.4182713,
       "src": 2
     },
     "physical_up": true
   },
-  "error": "Traceback (most recent call last):\n  File \"E:\\Desktop\\thesis\\trustlogic\\tools\\slir2_real_hw_acceptance.py\", line 153, in main\n    rows.extend(run_test_batch_full(bc, stim_trim[s:s+7], period_ms=20, node=1))\n                ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"E:\\Desktop\\thesis\\trustlogic\\tools\\board_vm_runner.py\", line 56, in run_test_batch_full\n    raise TimeoutError(f\"MSG_TEST_RUN_FULL timeout on node {node}\")\nTimeoutError: MSG_TEST_RUN_FULL timeout on node 1\n",
+  "error": "Traceback (most recent call last):\n  File \"E:\\Desktop\\thesis\\trustlogic\\tools\\slir2_real_hw_acceptance.py\", line 153, in main\n    rows.extend(run_test_batch_full(bc, stim_trim[s:s+7], period_ms=20, node=1))\n                ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"E:\\Desktop\\thesis\\trustlogic\\tools\\board_vm_runner.py\", line 64, in run_test_batch_full\n    raise TimeoutError(f\"MSG_TEST_RUN_FULL timeout on node {node}\")\nTimeoutError: MSG_TEST_RUN_FULL timeout on node 1\n",
   "note": "1.3s/7.5s 真机周期测试与烧录脚本槽保留在本脚本之前的同一次 M4 真机运行中测得并保存在本文件中；板上回放测试用带状态重置重试的标准 eval_body_on_board 完整补跑"
 }

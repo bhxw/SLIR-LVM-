@@ -1,4 +1,4 @@
-/* Control task: fixed base tick driving SafeVM / C hook and Safety Kernel.
+﻿/* Control task: fixed base tick driving SafeVM / C hook and Safety Kernel.
  *
  * Fixed 20 ms base tick. Every base tick refreshes the Safety Kernel and the
  * LEDs/PWM; on every script period boundary the active SafeVM (or the injected
@@ -342,8 +342,7 @@ static void control_tick(uint32_t now) {
     }
 
     uint8_t modified = 0;
-    g_ctl.safety.use_vm_wr_mask = (g_ctl.exec_mode == 1u) ? 0u : 1u;
-    safety_apply(&in_snap, &cand, now, CONTROL_BASE_PERIOD_MS, &g_ctl.safety, &modified);
+        safety_apply(&in_snap, &cand, now, CONTROL_BASE_PERIOD_MS, &g_ctl.safety, &modified);
     g_ctl.cur_out = cand;
 
     /* SLIR 2.0 custom user report (param_id 254): forward the script value. */
@@ -373,8 +372,7 @@ static void control_tick(uint32_t now) {
         uint8_t smod = 0;
         int sret = safevm_run_tick(&g_ctl.shadow_vm, &in_snap, &sc, now);
         if (sret < 100) {
-            g_ctl.shadow_safety.use_vm_wr_mask = 1u;
-            safety_apply(&in_snap, &sc, now, CONTROL_BASE_PERIOD_MS,
+                        safety_apply(&in_snap, &sc, now, CONTROL_BASE_PERIOD_MS,
                          &g_ctl.shadow_safety, &smod);
             g_ctl.shadow_out = sc;
             g_ctl.shadow_valid = 1;

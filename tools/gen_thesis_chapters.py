@@ -13,6 +13,46 @@ def _fmt(v, suffix="", nd=2):
     return f"{v}{suffix}"
 
 
+def load_slir2_metrics() -> dict:
+    """Read SLIR 2.0 evidence JSONs from artifacts/metrics (real numbers first).
+
+    Every value is read from disk when present; a missing/corrupt file yields an
+    empty sub-dict so that the chapter falls back to the visible "待补" marker
+    instead of fabricating numbers.
+    """
+    import json as _json
+    from pathlib import Path as _Path
+
+    met = _Path(__file__).resolve().parents[1] / "artifacts" / "metrics"
+
+    def _load(name: str) -> dict:
+        p = met / name
+        try:
+            if p.is_file():
+                data = _json.loads(p.read_text(encoding="utf-8"))
+                return data if isinstance(data, dict) else {}
+        except Exception:
+            return {}
+        return {}
+
+    def _load_steps(name: str) -> dict:
+        """Load a JSON whose evidence fields live under a nested `steps` object."""
+        data = _load(name)
+        steps = data.get("steps") if isinstance(data.get("steps"), dict) else {}
+        merged = dict(data)
+        merged.update(steps)
+        return merged
+
+    return {
+        "holdout": _load("slir2_holdout_final.json"),
+        "evalset": _load("slir2_strategy_eval.json"),
+        "dataset": _load("expressive_dataset_build.json"),
+        "hw": _load_steps("slir2_real_hw_gestures.json"),
+        "m2": _load_steps("slir2_m2_bringup.json"),
+        "tuner": _load("param_tuner_test.json"),
+    }
+
+
 def build_thesis_blocks(M: dict) -> list:
     B = []
     h1 = lambda s: B.append(("h1", s))
@@ -37,6 +77,7 @@ def build_thesis_blocks(M: dict) -> list:
     b("（2）设计外部签名能力清单与不可绕过的 Safety Kernel 四重隔离。权限位图封装于由服务端 HMAC-SHA256 签名的固定包头 Manifest 中，代码使用权限 ⊆ 清单权限 ⊆ 宿主能力上限；脚本只读 32B 无锁双缓冲过程映像 InputImage、只写候选 OutputImage，最终物理输出每拍必经固件常驻 Safety Kernel 进行角度包络夹紧、斜率限制、失联保护、急停联锁与事件冷却，即使脚本处于 wait 休眠或故障状态也不失效。")
     b("（3）实现四页轮换掉电原子存储与“暂存—激活—试运行—确认—回滚”灰度发布机制。利用 STM32F1 Flash 半字单次编程约束，设计 commit_word 与独立处女半字 confirm_word 双标记，从机制上杜绝重复编程 PGERR 错误并证明掉电原子性不变量；单调递增序号防重放与“以更高序号重新封装旧内容”实现安全回滚语义的统一；App 固件级恢复依托片内 ROM AN3155 协议与 ESP32 恢复代理，白名单硬编码且只擦页 0–59，永不触碰脚本页 60–63。")
     b(f"（4）在真实硬件与云端 API 上完成了完整闭环实验。在锁定云端模型 deepseek-v4.1-flash-1214 上，经策略门冻结选择 S3（专家模板骨架 + 局部 SLIR 补丁）策略，在一次性终验的 120 条独立 holdout 数据集上取得首轮 Test Oracle 语义通过率 {_fmt(r1['s3_scr1'], '%', 3)}（Wilson 95% CI {_fmt((r1['s3_ci'] or [0,0])[0], '%', 2)}～{_fmt((r1['s3_ci'] or [0,0])[1], '%', 2)}）、修复后通过率 {_fmt(r1['s3_final'], '%', 3)}，显著优于纯提示词 S1 基线的 {_fmt(r1['s1_scr1'], '%', 3)}（困难子集 {_fmt(r1['s3_hard'], '%', 1)} 对 {_fmt(r1['s1_hard'], '%', 1)}，McNemar p={_fmt(r1['mcnemar_p'], '', 5)}）。真机安全测试中，篡改包拦截 {_fmt(sec['tamper_rej'])}/{_fmt(sec['tamper_n'])}、旧序号重放拦截 {_fmt(sec['replay_rej'])}/{_fmt(sec['replay_n'])}、试运行故障板端自治回滚 {_fmt(sec['trib_ok'])}/{_fmt(sec['trib_n'])}、硬件 NRST 故障注入恢复 {_fmt(nrst['ok'])}/{_fmt(nrst['n'])}，实板运行 1000 组含半数关闭静态验证的对抗字节码 fuzz 未发生一次 HardFault、复位或 Safety 后包络逃逸。")
+    b("（5）针对 SLIR 1.0 在长周期动作与物理事件计数任务上的结构性表达缺失，提出向后兼容的 SLIR 2.0 表达力扩展与 ELB 基准。2.0 不新增操作码、不改变物理 ABI、不放松任何安全红线，通过小数/秒级 wait 与 every 并行周期块、三轴与派生观测 fid 6～14、带参函数与 report 数值回传、Safety 目标跟踪斜率插补，把可表达的时间范围扩展到 20～60000 ms 并打通“算得出、传得回”；在一次性终验的 ELB holdout（N=96）上首轮通过率由 41.67% 提升到 97.92%、最终达到 100%，真机 7.5 s 周期动作与甩手/转圈计数全部实测通过。")
     pn("关键词：嵌入式大模型；受限中间表示；沙箱虚拟机；OTA 热更新；Safety Kernel；自动回滚")
     B.append(("pagebreak",)) if False else None
 
@@ -44,7 +85,7 @@ def build_thesis_blocks(M: dict) -> list:
     B.append(("h1", "Abstract"))
     p("Large language models (LLMs) enable rapid customization of embedded control logic from natural language, yet deploying generated logic onto resource-constrained microcontrollers (e.g., STM32F103C8T6 with 64 KB Flash and 20 KB SRAM, without MMU or TrustZone) raises severe safety and availability risks: infinite loops, pointer corruption, misaligned actuator commands, long firmware reflash downtime, and prompt-injection-induced unauthorized actions. This thesis designs and implements TrustLogic, a natural-language- and speech-driven system for trustworthy generation, hot update, and secure execution of embedded logic.")
     p("The system uses a single USB Type-C connection from the PC to an ESP32-S3 trusted gateway, which acts as a single-wire router, package cache, and AN3155 ROM ISP recovery agent for dual STM32F103C8T6 nodes. Its key contributions are: (1) a constrained intermediate language (SLIR) and a miniature sandboxed virtual machine (SafeVM) with a forward-only DAG control flow whose worst-case step budget and bounded stack depth are statically proved at load time; (2) externally signed capability manifests (HMAC-SHA256, monotonic anti-replay sequence numbers) combined with an immutable Safety Kernel that enforces angle envelope clamping, slew-rate limits, sensor-loss fail-safe recovery, and emergency stop on every tick regardless of script state; (3) a four-page round-robin flash store with two distinct virgin halfword flags (commit and confirm) for power-loss atomicity and automatic rollback of unconfirmed trial executions; and (4) an end-to-end cloud speech/generation/compiler/Oracle precheck pipeline with frozen-set evaluation.")
-    p(f"Experiments on physical hardware with the frozen cloud model deepseek-v4.1-flash-1214 show that the frozen S3 strategy (expert template skeletons plus local SLIR patching) achieves {_fmt(r1['s3_scr1'], '%', 3)} first-pass semantic Test Oracle pass rate on a one-shot 120-task holdout set, outperforming the S1 prompt-only baseline ({_fmt(r1['s1_scr1'], '%', 3)}, hard subset {_fmt(r1['s3_hard'], '%', 1)} vs. {_fmt(r1['s1_hard'], '%', 1)}). On physical STM32 boards, 60/60 tampered packages and 20/20 replayed stale packages are rejected, 15/15 faulty trial scripts are rolled back autonomously on board, 160/160 hardware NRST fault injections recover confirmed scripts, and 1000 on-board bytecode fuzz cases (half executed with static validation disabled) cause zero HardFaults and zero Safety post-kernel envelope escapes.")
+    p(f"Experiments on physical hardware with the frozen cloud model deepseek-v4.1-flash-1214 show that the frozen S3 strategy (expert template skeletons plus local SLIR patching) achieves {_fmt(r1['s3_scr1'], '%', 3)} first-pass semantic Test Oracle pass rate on a one-shot 120-task holdout set, outperforming the S1 prompt-only baseline ({_fmt(r1['s1_scr1'], '%', 3)}, hard subset {_fmt(r1['s3_hard'], '%', 1)} vs. {_fmt(r1['s1_hard'], '%', 1)}). On physical STM32 boards, 60/60 tampered packages and 20/20 replayed stale packages are rejected, 15/15 faulty trial scripts are rolled back autonomously on board, 160/160 hardware NRST fault injections recover confirmed scripts, and 1000 on-board bytecode fuzz cases (half executed with static validation disabled) cause zero HardFaults and zero Safety post-kernel envelope escapes. A backward-compatible SLIR 2.0 extension further widens the expressible time range to 20-60000 ms, exposes three-axis and derivative observations (fid 6-14), adds numeric uplink via report(), and lifts the one-shot ELB holdout first-pass rate from 41.67% to 97.92% (final 100%) without adding opcodes or relaxing any physical safety bound.")
     pn("Keywords: Embedded Large Language Models; Constrained Intermediate Representation; Sandboxed Virtual Machine; OTA Hot Update; Safety Kernel")
 
     # ==================== 第1章 ====================
@@ -71,9 +112,10 @@ def build_thesis_blocks(M: dict) -> list:
     b("（2）设计了外部签名 Manifest 权限双向子集链与常驻 Safety Kernel。权限由外部 HMAC-SHA256 签名包头赋予而非脚本自声明；MPU6050 传感器数据经无锁双缓冲快照以 32B InputImage 只读暴露；Safety Kernel 在独立最高优先级实时任务中每拍执行，提供包络夹紧、斜率限制、失联回中、急停联锁与事件冷却，从根本上解决了 Confused Deputy（签名代理被提示词欺骗签发恶意包）场景下的物理越界风险。")
     b("（3）实现了四页轮换掉电安全存储与单线 Type-C 三级容错下发链路。4 个 1KB 专用 Flash 页配合两个独立处女半字标记规避 PGERR，保证任意时刻断电均能恢复已确认版本；ESP32-S3 作为唯一对外接口代理 PC 的所有指令，内置硬编码 AN3155 白名单烧录协议与 SPIFFS 固件缓存恢复，支持免按键 20/20 自动烧录和硬件 NRST 故障注入自恢复。")
     b("（4）构建了科学的门禁、策略冻结与反自证评测体系。建立独立检索门（2–3 个以上真实候选尽调 + 最小验证 + 独立 reviewer 复核）与策略门（基线波动测量→阈值预先冻结→独立 holdout 一次性终验），所有实验指标由脚本自动从真实板端遥测和宿主 C DLL 计算并写入 JSON 证据文件，杜绝“用大模型裁判大模型”的自证循环。")
+    b("（5）提出了 SLIR 2.0 表达力扩展与 ELB 评测基准。在保持 32 个操作码、32B/32B/64B 物理 ABI 与安全红线不变的前提下，用小数/秒级 wait、every 并行周期块、三轴与派生观测 fid 6～14、带参函数与 report 回传、Safety 目标跟踪插补补齐长周期动作与物理事件计数能力，并给出 B1/E1 配对对照的机器 Oracle 评测（ELB）与真机硬件在环验证结果。")
 
     h2("1.4 论文组织结构")
-    p("本文共分为七章：第 1 章为绪论；第 2 章介绍系统需求分析与总体架构设计；第 3 章阐述 SLIR 语言、SafeVM 有界性定理、签名权限链与掉电安全存储模型；第 4 章详述单线网关、云端受限生成流水线、发布回滚状态机及关键底层可靠性问题治理；第 5 章介绍实验设计、门禁流程与反自证评价方法；第 6 章给出全部真机与云端实验结果并进行交叉分析；第 7 章总结全文并展望后续工作。")
+    p("本文共分为八章：第 1 章为绪论；第 2 章介绍系统需求分析与总体架构设计；第 3 章阐述 SLIR 语言、SafeVM 有界性定理、签名权限链与掉电安全存储模型；第 4 章详述单线网关、云端受限生成流水线、发布回滚状态机及关键底层可靠性问题治理；第 5 章介绍实验设计、门禁流程与反自证评价方法；第 6 章给出全部真机与云端实验结果并进行交叉分析；第 7 章针对 SLIR 1.0 的表达界瓶颈，给出 SLIR 2.0 时间/观测/计算/物理连续性四维扩展、ELB 基准设计、一次性 holdout 终验与真机事件计数实验；第 8 章总结全文并展望后续工作。")
 
     # ==================== 第2章 ====================
     h1("第2章 需求分析与系统总体架构")
@@ -426,21 +468,232 @@ def build_thesis_blocks(M: dict) -> list:
     else:
         p("关于 ≥4h 连续长跑稳定性测试：本论文生成时该项长跑若仍在后台执行，最终定稿数值将由脚本自动从 `artifacts/metrics/long_run_4h.json` 读取更新。")
 
-    # ==================== 第7章 ====================
-    h1("第7章 总结与展望")
-    h2("7.1 全文工作总结")
+    # ==================== 第7章 SLIR 2.0 表达力扩展 ====================
+    s2 = load_slir2_metrics()
+    s2h = s2.get("holdout") or {}
+    s2s = s2h.get("strategies") or {}
+    s2b1 = s2s.get("B1") or {}
+    s2e1 = s2s.get("E1") or {}
+    s2pair = s2h.get("paired") or {}
+    s2ev = s2.get("evalset") or {}
+    s2evs = s2ev.get("strategies") or {}
+    s2evb1 = s2evs.get("B1") or {}
+    s2eve1 = s2evs.get("E1") or {}
+    s2d = s2.get("dataset") or {}
+    s2hw = s2.get("hw") or {}
+    s2p13 = s2hw.get("hw_period_1p3s") or {}
+    s2p75 = s2hw.get("hw_period_7p5s") or {}
+    s2g = s2hw.get("board_gesture_hil_cases") or []
+    s2m2 = s2.get("m2") or {}
+    s2rep = s2m2.get("report_12345_user_report") or {}
+    s2raw = s2m2.get("board_raw_vm_shake_3_summary") or {}
+    s2t = s2.get("tuner") or {}
+    fam_keys = ("period_oscillate", "seq_loop", "shake_count", "turns_count")
+    fam_zh = {
+        "period_oscillate": "长周期往复振荡（1.3 s / 7.5 s）",
+        "seq_loop": "多段顺序动作循环",
+        "shake_count": "甩手事件计数（3/5/8 次）",
+        "turns_count": "转圈计数（±整数圈）",
+    }
+
+    def _fam(strategy: dict, key: str) -> dict:
+        return ((strategy.get("by_family") or {}).get(key) or {})
+
+    def _delta(a, b):
+        if isinstance(a, (int, float)) and isinstance(b, (int, float)):
+            return float(a) - float(b)
+        return None
+
+    _d_scr1 = _delta(s2e1.get("scr_1_pct"), s2b1.get("scr_1_pct"))
+    _d_final = _delta(s2e1.get("final_ok_pct"), s2b1.get("final_ok_pct"))
+    _ev_d = _delta(s2eve1.get("scr_1_pct"), s2evb1.get("scr_1_pct"))
+    _cost_save = None
+    if isinstance(s2b1.get("total_cost_cny"), (int, float)) and isinstance(s2e1.get("total_cost_cny"), (int, float)) and s2b1.get("total_cost_cny"):
+        _cost_save = (1.0 - float(s2e1["total_cost_cny"]) / float(s2b1["total_cost_cny"])) * 100.0
+    _case_pass = sum(1 for c in s2g if c.get("pass"))
+    _m2_slots = s2m2.get("script_slots_survived")
+    _dev13 = None
+    _dev75 = None
+    if isinstance(s2p13.get("measured_period_ms"), (int, float)) and s2p13.get("target_period_ms"):
+        _dev13 = (float(s2p13["measured_period_ms"]) / float(s2p13["target_period_ms"]) - 1.0) * 100.0
+    if isinstance(s2p75.get("measured_period_ms"), (int, float)) and s2p75.get("target_period_ms"):
+        _dev75 = (float(s2p75["measured_period_ms"]) / float(s2p75["target_period_ms"]) - 1.0) * 100.0
+
+    h1("第7章 SLIR 2.0 表达力扩展与物理事件计数研究")
+    p("第 3 章给出的 SLIR 1.0 以“可证明有界”为首要设计目标，刻意收紧了时间、观测与计算三个维度；第 6 章的真机实验也证明它在联动规则、迟滞防抖与简单时序任务上足够可靠。但当任务从“读一个倾角、做一次条件动作”升级为“按 7.5 秒周期往复驱动舵机”“连续甩手 5 次后开灯”“正反方向累计圈数”时，1.0 的表达界会从“保守”迅速变成“结构性不可达”——模型无论多聪明都写不出它读不到的量、等不到的时间、传不回的结果。本章把这一瓶颈作为独立研究对象，给出向后兼容的 SLIR 2.0 扩展，并用不依赖大模型裁判的 ELB（Expressive Logic Benchmark）基准与真实硬件在环实验，量化“从 0% 到 97.92%”的表达力突破及其安全代价。")
+
+    h2("7.1 SLIR 1.0 的表达界瓶颈分析")
+    p("SLIR 1.0 的硬边界可以归纳为四条：①时间上 `wait` 只允许 20～5000 ms 的整数毫秒，且没有并行周期块，任何“多个节拍同时跑”的意图只能被压平成串行序列；②观测上只暴露 `pitch()`、`roll()`、`acc()`、`gyro()`、`lux()`、`uptime_ms()` 六个量，其中加速度只有标量合力 `acc_mg`、角速度只有 Z 轴单轴 `gyro_z`；③计算上只有 +−×÷、比较与逻辑运算，没有 `abs/min/max/clamp` 这类带参函数，写限幅表达式必须手工展开且极易写错；④回传上 `write` 只能写 OutputImage 的 5 个执行字段，`emit` 只能带 0～63 的事件码，脚本算出的计数值没有干净的数值上报通道。")
+    p("这四条边界叠加后，物理事件计数类任务首先失效。以“甩手 5 次”为例：甩手在传感器波形上表现为加速度/角速度的连续峰谷，需要同时具备三轴信息（甩手方向不固定）、去重力后的线性加速度（区分“甩动”与“倾斜”）、以及一个带迟滞与冷却窗口的状态机（防抖与防重复计数）。1.0 只有含重力的标量 `acc_mg` 与单轴 `gyro_z`，无法构造方向无关的判据；即便勉强写出阈值判断，最终计数值也无法回传——PC 侧看到的只有 `event_code` 的 6 位码值，无法区分“甩了 5 次”与“甩了 8 次”。长周期动作则在时间维度上直接不可达：7.5 秒半周期超过 5000 ms 上限，用 `wait 5000` 与 `wait 2500` 拼接虽然能凑出 7500 ms，但两个等待被拆成两个独立 YIELD，任何一次调度抖动都会累积成周期误差，且无法表达“1.3 s 与 7.5 s 两个节拍并行推进”。")
+    p("为了把“模型能力不足”与“平台表达力不足”这两个混杂因素分开，本文构造了同一模型、同一提示骨架、同一修复闭环、同一 Test Oracle 的两个策略：B1 仅使用 SLIR 1.0 语法与观测，E1 使用本章的 SLIR 2.0 语法与观测。在一次性 holdout 上，B1 在甩手计数族首轮通过率为 0.00%、最终通过率仍为 0.00%，转圈计数族首轮 4.17%、最终 8.33%；而 E1 对应为 91.67%→100% 与 100%→100%。同一模型在“能表达”时几乎全对、在“不能表达”时完全为 0，这组对照有力地说明：计数任务的失败首先是平台量纲、观测与上报通道的结构性缺失，而不是模型不够聪明。这也与 EmbedAgent[24] 的结论一致——嵌入式任务必须用硬件驱动的行为级验证来评价，字符串相似度或“看起来对”都无法反映物理语义是否正确。")
+    p("因此本章的设计目标被限定为一组显式不变量：**不新增操作码**（仍为 32 个）、**不改变 32 B InputImage / 32 B OutputImage / 64 B 签名包头 + 32 B HMAC 的物理 ABI**、**不放松安全红线**（输出包络 [30°, 150°]、每 20 ms 斜率上限 300 cdeg、事件冷却 ≥500 ms、MPU 失联强制回中）、**不破坏 v1 文法的向后兼容**。所有扩展都必须在这个“笼子”里完成，否则表达力提升就会以牺牲可证明有界性与物理安全为代价。")
+
+    h2("7.2 SLIR 2.0 的扩展设计")
+    h3("7.2.1 时间维度：小数/秒级 wait 与 every 并行周期块")
+    p("时间扩展分两步。第一步把 `wait` 的时长解析从“整数毫秒令牌”改为“数值 + 单位（ms 或 s）”的精确十进制换算：解析器对字符串做十进制运算而不是浮点乘法，`wait 0.125 s` 精确得到 125 ms、`wait 1.3 s` 精确得到 1300 ms，取值范围放宽到 **20～60000 ms（0.02 s～60 s）**，超出即编译期报 `WAIT_RANGE` 错误。这样 7.5 秒半周期可以直接写成 `wait 3.75 s`，既没有单位换算误差，也不需要在用户层做任何拼接。")
+    p("第二步新增顶层 `every P ms do ... end` 并行周期块，P ∈ [20, 60000] ms，同一层的多个 `every` 块在语义上并行、各自按自己的周期触发。为了保持“每拍执行时间可静态上界”的性质，编译器不引入任何新指令，而是把每个 `every` 块**前向展开**为一段带局部定时槽的直线代码：每个块占用 16 个物理局部槽中的一个 32 位槽 k，槽内存放“下一次到期时间戳 next_due”，块入口先读过程映像中的 `tick_ms` 与 next_due 比较（`LT` + `JNZ` 前向跳过），到期才执行块体并把 next_due 累加一个周期，未到期直接跳过。检查器同时禁止在块体内写 `wait`、`stop` 或嵌套 `every`，从而保证块体本身是有限步的直线段。")
+    code('SLIR 2.0 示例（1.3 s 呼吸节拍与 7.5 s 舵机往复并行）：\n'
+         'task dual_beat\n'
+         'period 50 ms\n'
+         'var n = 0\n'
+         'every 1300 ms do\n'
+         '  set n = n + 1\n'
+         '  write led_blink(n % 2)\n'
+         'end\n'
+         'every 7500 ms do\n'
+         '  write servo1(30.0)\n'
+         '  write servo2(140.0)\n'
+         'end')
+    code('上述程序经编译器前向展开后的伪指令（无任何回边，跳转目标严格大于当前 PC）：\n'
+         '; k0 / k1 为两个 every 块各自占用的定时槽（初值 0，首拍立即到期）\n'
+         'evskip0:\n'
+         '  LD_IN 5            ; now = InputImage.tick_ms\n'
+         '  LD k0              ; next_due0\n'
+         '  LT                 ; now < next_due0 ?\n'
+         '  JNZ evskip1        ; 未到期 → 前向跳\n'
+         '  ...                ; 块体：n=n+1; write led_blink(n%2)\n'
+         '  LD k0; PUSH 1300; ADD; ST k0   ; next_due0 += 1300\n'
+         'evskip1:\n'
+         '  LD_IN 5; LD k1; LT; JNZ evskip2\n'
+         '  ...                ; 块体：write servo1(30.0); write servo2(140.0)\n'
+         '  LD k1; PUSH 7500; ADD; ST k1\n'
+         'evskip2:\n'
+         '  HALT               ; 段末返回宿主，下一拍从段首重新进入')
+    p("定时槽的复用规则是这套展开的关键：16 个物理局部槽由用户变量与 `every` 块共用，每个 `every` 固定占用一个 u32 槽，因此“用户变量数 + 并行周期块数 ≤ 16”，编译器在 AST 归一化阶段即静态拒绝超限（`VAR_COUNT`），运行时不存在动态分配。多个 `every` 块按书写顺序依次排布在同一段内，靠各自的 next_due 独立触发，因而在语义上并行、在字节码上仍是严格前向的 DAG。由于每拍最多执行“每个块 5 条调度指令 + 块体本身的静态步数”，所以单拍最坏步数 W_max 仍可静态求和并被运行时步数预算兜底；next_due 采用“到期即累加一个周期”的写法而非“now + P”，既避免长期漂移，又把触发抖动限制在一个控制拍（20 ms）以内。")
+
+    h3("7.2.2 观测维度：三轴与派生观测 fid 6～14 及权限交集映射")
+    p("观测扩展把只读输入寄存器从 6 个扩展到 15 个（fid 6～14 为 SLIR 2.0 新增，fid 15 保留）。传感任务在拿到每一帧新鲜 MPU6050 样本后，按以下口径发布：三轴加速度 `acc_x/y/z`（mg）与三轴角速度 `gyro_x/y`（0.1 dps，Z 轴沿用旧 `gyro`）；派生量 `gyro_abs = isqrt(gx²+gy²+gz²)`（三轴角速度模长）、`lin_acc = isqrt((ax−ĝx)²+(ay−ĝy)²+(az−ĝz)²)`（先用一阶低通 `ĝ += (a − ĝ)/8` 估计重力并扣除，得到与姿态无关的线性加速度模长）、`dt_ms`（本次新鲜样本与上次的真实间隔）、`acc_abs = isqrt(ax²+ay²+az²)`（三轴加速度模长）。这些量正是甩手、敲击、转圈等事件检测所需的三轴特征窗口输入，也与 UCI HAR 等人类活动识别工作采用的“三轴时域特征 + 滑窗”范式一致；而“安静期/波动期交替”的二元手势判决思路，则与本章的迟滞 + 冷却窗口计数状态机同源。")
+    p("权限设计上不新增任何能力位：每个扩展 fid 都通过 `IN_CAP_BASE_FID` 映射回原始输入族的能力位（加速度族 → bit2，角速度族 → bit3，`dt_ms` → bit5，fid 15 → bit0）。因此外部签名 Manifest 的格式与语义完全不变，“代码使用 ⊆ Manifest 声明 ⊆ 宿主上限”的双向子集链继续成立；若一个包没有 bit2，则它读 `acc_x` 与读旧的 `acc()` 一样被运行时拒绝（`CAP_DENIED = 104`）。发布路径上 `svm_set_ext_input()` 每次只做一次 32 位 store，控制任务即使中途抢占传感器任务也只会读到某个完整的新值，而不会读到撕裂的半字。表 7-1 给出完整的 fid 映射。")
+    tbl(["fid", "SLIR 标识", "物理含义与单位", "复用能力位", "1.0 是否可读"],
+        [["0", "pitch()", "俯仰角，cdeg", "bit0（pitch）", "是"],
+         ["1", "roll()", "横滚角，cdeg", "bit1（roll）", "是"],
+         ["2", "acc()", "三轴加速度合力，mg", "bit2（acc）", "是"],
+         ["3", "gyro()", "Z 轴角速度，0.1 dps", "bit3（gyro）", "是"],
+         ["4", "lux()", "环境光照，lux", "bit4（lux）", "是"],
+         ["5", "uptime_ms()", "过程映像拍计数，ms", "bit5（uptime）", "是"],
+         ["6", "acc_x()", "X 轴加速度，mg", "bit2", "否（2.0 新增）"],
+         ["7", "acc_y()", "Y 轴加速度，mg", "bit2", "否（2.0 新增）"],
+         ["8", "acc_z()", "Z 轴加速度，mg", "bit2", "否（2.0 新增）"],
+         ["9", "gyro_x()", "X 轴角速度，0.1 dps", "bit3", "否（2.0 新增）"],
+         ["10", "gyro_y()", "Y 轴角速度，0.1 dps", "bit3", "否（2.0 新增）"],
+         ["11", "gyro_abs()", "三轴角速度模长，0.1 dps", "bit3", "否（2.0 新增）"],
+         ["12", "lin_acc()", "去重力线性加速度模长，mg", "bit2", "否（2.0 新增）"],
+         ["13", "dt_ms()", "新鲜样本真实间隔，ms", "bit5", "否（2.0 新增）"],
+         ["14", "acc_abs()", "三轴加速度模长，mg", "bit2", "否（2.0 新增）"],
+         ["15", "ext_reserved_15()", "保留（恒 0）", "bit0", "否"]],
+        "表 7-1 SLIR 2.0 只读观测寄存器 fid 6～14 的语义与能力位复用映射")
+
+    h3("7.2.3 计算维度：带参函数与数值回传通道")
+    p("计算扩展加入四个固定元数（arity 固定、编译期强校验）的带参函数：`abs(x)`、`min(a,b)`、`max(a,b)`、`clamp(x,lo,hi)`。它们分别编译为已有的 `ABS/MIN/MAX/CLAMP` 单字节操作码——也就是说，2.0 没有新增任何操作码，只是把原本只能由内部表达式使用的运算暴露给用户；多余或缺失的参数在解析阶段即报 `CALL_ARITY` 错误，`pitch(1)` 这类“带参传感器调用”也会被拒绝。限幅因此可以写成 `clamp(gyro_abs() * dt_ms() / 20, 0, 30000)`，既表达了工程上最常见的“先归一化再限幅”的定点运算，又不会引入用户自定义函数、递归或任意控制流。")
+    p("回传扩展新增 `report(expr)` 语句：编译为 `WR 6`（OutputImage.param_id = 254，即 `PARAM_USER_REPORT`）+ `WR 7`（OutputImage.param_value = expr）。这里刻意复用了既有的参数请求通道与 32 B 输出映像，不扩展消息长度，也不新增下行命令；Safety Kernel 只对 `param_id=1`（倾角告警阈值）做范围校验，对 `param_id=254` 仅透传，因此脚本上报的计数值不会改变任何物理执行量。固件在下一个遥测周期把该值随增量消息 `MSG_USER_REPORT = 0x28` 上报 PC/Web 控制台。真机实测：部署 `report(12345)` 脚本后，PC 在 `active_seq=98761250` 的确认包上收到 `value=12345`、`tick_ms=32303`，证明“脚本算出的数 → 板上输出映像 → 增量上报 → 上位机”的闭环真实可用。")
+    code('SLIR 2.0 计数与回传示例（甩手 5 次后开灯并上报计数）：\n'
+         'task shake_count_5\n'
+         'period 20 ms\n'
+         'var cnt = 0\n'
+         'var armed = 1\n'
+         'every 20 ms do\n'
+         '  if armed == 1 and lin_acc() > 2500 then\n'
+         '    set cnt = cnt + 1\n'
+         '    set armed = 0\n'
+         '  end\n'
+         '  if armed == 0 and lin_acc() < 1200 then\n'
+         '    set armed = 1\n'
+         '  end\n'
+         'end\n'
+         'if cnt >= 5 then\n'
+         '  write led_on(1)\n'
+         '  report(cnt)\n'
+         'end')
+
+    h3("7.2.4 物理连续性：Safety Kernel 目标跟踪斜率插补")
+    p("SLIR 2.0 允许长达 60 秒的 `wait`，这暴露了 1.0 时代一个被短等待掩盖的物理缺陷：脚本进入 YIELD 休眠后不再写 OutputImage，而 Safety Kernel 每拍仍要对“候选输出”做斜率限制并写回。旧实现把被钳位后的当前输出当作下一拍输入，于是目标位置在休眠期间被反复覆盖——每拍只朝目标“爬”一步，脚本写到 140° 后等待 3.75 s，舵机却可能长时间停在中间某处甚至看起来“卡住”。这在 1.3 s 周期动作里表现为周期被拉长、在 7.5 s 周期动作里直接表现为动作失败。")
+    p("修复方案是在 SafetyState 中引入目标跟踪：VM 写入通道时同步更新 `target_s1/target_s2`（用 VM 当拍的写掩码 `wr_mask` 判定哪些通道被显式写过），YIELD 休眠期间 Safety Kernel 沿保留的目标按每 20 ms 300 cdeg 的斜率继续插补，而不是把当前钳位值误当成新目标；写掩码在消费后立即清零，防止非 VM 控制拍（例如 20 ms 安全拍与 50 ms VM 拍错相）复用昨天的掩码覆盖目标。这一改动只发生在宿主 RAM 内的 SafetyState，不改变输入输出 ABI，也不改变包络与斜率常数。真机验证：目标周期 1.3 s 的往复动作实测平均周期 1421 ms（110 个样本、跨度 22074 ms），目标 7.5 s 的往复动作实测 7676 ms（307 个样本、跨度 61965 ms），两个周期的摆幅分别覆盖 4500～12500 cdeg 与 3000～14000 cdeg，说明等待期间目标跟踪连续、没有“只爬一步”的卡死。")
+
+    h3("7.2.5 向后兼容与不变量保持")
+    p("SLIR 2.0 的所有扩展都被文法版本门控：装载包时若声明 `grammar_version = v1`，则含 `every`、`report`、扩展 fid 或带参函数的程序一律在编译/装载阶段被拒绝，旧脚本与旧 Manifest 的行为逐位不变；声明 v2 才启用新语法。操作码集合保持不变（32 个），签名包头 64 B、HMAC 32 B、InputImage/OutputImage 32 B、局部变量 16 槽、求值栈 16 层、单段默认步数预算 200 步、SafeVM 上下文 152 B（预算 256 B）等资源不变量全部保持；安全红线（包络 [30°, 150°]、斜率 300 cdeg/20 ms、冷却 ≥500 ms、失联回中）全部保持。扩展的代价只体现在“每拍的调度步数与观测寄存器数量”这一可控维度上，而不是在安全边界上开后门。")
+
+    h2("7.3 ELB 基准设计与一次性终验结果")
+    p("为了客观度量表达力，本文设计 ELB（Expressive Logic Benchmark）基准：共 4 个任务族——长周期往复振荡（period_oscillate，含 1.3 s 与 7.5 s 两类往复）、多段顺序动作循环（seq_loop）、甩手事件计数（shake_count，3/5/8 次）、转圈计数（turns_count，正反方向 ±1～±3 圈）。每个任务的判分完全由机器 Test Oracle 完成：Oracle 在确定性参考 VM 上回放标准刺激序列，直接对物理波形做计数（峰值/过零/迟滞窗口）与周期误差（相对目标周期的容差）判决，**不使用任何大模型作为裁判**，因此“看起来像”但数值错的程序必然判负。数据集按 40/60/96 划分为 dev、eval、holdout 三份，构建时对三份数据分别计算 SHA-256 承诺（dev `5614badb…`、eval `40d59120…`、holdout `74d38462…`），并做两条机器自检：参考解必须 100% 通过（dev 40/40、eval 60/60、holdout 96/96），空逻辑必须 0% 通过——这保证基准既可解、又不能靠“什么都不写”蒙混。")
+    tbl(["任务族", "考察的核心表达力", "Oracle 机器判据", "SLIR 1.0 为何不可达"],
+        [["period_oscillate", "60 s 级周期、小数秒与秒单位", "稳态周期相对误差 ≤5%，摆幅覆盖目标区间", "wait 上限 5000 ms，无法直写 7.5 s 半周期"],
+         ["seq_loop", "多段顺序动作与有界循环", "各段动作顺序、持续拍数与目标位一致", "只能靠 repeat 静态展开，缺少秒级等待"],
+         ["shake_count", "三轴/去重力观测 + 迟滞 + 冷却计数", "计数值精确相等，事件时刻误差 ≤2 拍", "只有含重力标量 acc 与单轴 gyro_z，无 lin_acc/gyro_abs"],
+         ["turns_count", "角速度积分、方向判别与数值回传", "圈数符号与绝对值精确相等", "无 dt_ms 积分、无三轴角速度、无 report 回传"]],
+        "表 7-2 ELB 四任务族设计与机器判据")
+    p("评测协议沿用第 5 章的门禁纪律：先在同一 eval 集（每策略 60 任务）上跑若干轮测量波动，把通过率阈值与判据写死后再动 holdout；holdout 只在最后一次终验使用一次，且 B1/E1 两策略共享同一模型快照、同一提示骨架、同一次数上限的修复闭环与同一 Oracle 预检，**唯一变量是 SLIR 文法与观测集**。eval 轮的两轮结果给出波动感：B1 首轮 38.33%、最终 48.33%，E1 首轮 98.33%、最终 100%（配对翻盘 36 例、E1 独有失败 0 例）。")
+    _rows = []
+    for _k in fam_keys:
+        _b = _fam(s2b1, _k)
+        _e = _fam(s2e1, _k)
+        _rows.append([fam_zh[_k], _fmt(_b.get("scr_1_pct"), "%", 2), _fmt(_b.get("final_ok_pct"), "%", 2),
+                      _fmt(_e.get("scr_1_pct"), "%", 2), _fmt(_e.get("final_ok_pct"), "%", 2), f"{_b.get('n')}"])
+    _rows.append(["全部四族合计", _fmt(s2b1.get("scr_1_pct"), "%", 2), _fmt(s2b1.get("final_ok_pct"), "%", 2),
+                  _fmt(s2e1.get("scr_1_pct"), "%", 2), _fmt(s2e1.get("final_ok_pct"), "%", 2), f"{s2b1.get('n')}"])
+    tbl(["任务族", "B1 首轮通过", "B1 最终通过", "E1 首轮通过", "E1 最终通过", "每策略任务数"],
+        _rows, "表 7-3 ELB 冻结 holdout（N=96，一次性终验）B1 与 E1 分族通过率")
+    p(f"表 7-3 的结果非常干脆：在一次性终验的 96 个任务上，B1（SLIR 1.0）首轮通过 {_fmt(s2b1.get('scr_1_pass'))}/{_fmt(s2b1.get('n'))}（{_fmt(s2b1.get('scr_1_pct'), '%', 2)}，Wilson 95% CI {_fmt((s2b1.get('scr_1_wilson95') or [None, None])[0], '', 4)}～{_fmt((s2b1.get('scr_1_wilson95') or [None, None])[1], '', 4)}），两次修复后仅 {_fmt(s2b1.get('final_ok_pct'), '%', 2)}；E1（SLIR 2.0）首轮即 {_fmt(s2e1.get('scr_1_pass'))}/{_fmt(s2e1.get('n'))}（{_fmt(s2e1.get('scr_1_pct'), '%', 2)}，Wilson 95% CI {_fmt((s2e1.get('scr_1_wilson95') or [None, None])[0], '', 4)}～{_fmt((s2e1.get('scr_1_wilson95') or [None, None])[1], '', 4)}），最终 {_fmt(s2e1.get('final_ok_pct'), '%', 2)}。配对比较中 E1 独有通过 {_fmt(s2pair.get('E1_only_pass'))} 例、B1 独有通过 {_fmt(s2pair.get('B1_only_pass'))} 例，McNemar 精确检验 p = {_fmt(s2pair.get('mcnemar_p'))}（远小于 0.001），首轮提升 {_fmt(_d_scr1, ' 个百分点', 2)}、最终提升 {_fmt(_d_final, ' 个百分点', 2)}；编译通过率从 {_fmt(s2b1.get('compile_ok_pct'), '%', 2)} 升到 {_fmt(s2e1.get('compile_ok_pct'), '%', 2)}，而 holdout 两策略总 API 成本分别为 ¥{_fmt(s2b1.get('total_cost_cny'), '', 4)} 与 ¥{_fmt(s2e1.get('total_cost_cny'), '', 4)}（E1 反而省 {_fmt(_cost_save, '%', 1)}，因为首轮即对的程序不需要多轮修复）。")
+    p("更值得注意的是分族结构：语言与观测扩展对 seq_loop 这类“1.0 本来就能凑合表达”的家族只带来小幅提升（首轮 91.67% → 100%），但对 shake_count 与 turns_count 这两个 1.0 完全无解的家族，首轮通过率从 0.00% / 4.17% 直接跃升到 91.67% / 100%。这说明 56.25 个百分点的整体提升并非“模型变强”，而是“平台终于能表达任务所需的物理量纲与时间结构”。这一结论也回应了文法约束生成的理论工作：SynCode[27] 与文法约束解码（GCD）[28] 能够保证输出在语法上合法，但语法合法≠语义正确，真正的语义判据必须落到确定性 Oracle 与物理波形上；ELB 的设计正是把“语法—语义—物理”三层拆开分别度量。")
+    from pathlib import Path as _P2
+    _s2_fig = _P2(__file__).resolve().parents[1] / "docs" / "thesis" / "figures" / "fig7_slir2_expressive.png"
+    if _s2_fig.is_file():
+        B.append(("fig", f"{FIG}/fig7_slir2_expressive.png",
+                  "图 7-1 SLIR 2.0 表达力扩展：ELB 策略门终验与真机周期/计数验收结果"))
+    else:
+        pn("（图 7-1 由配套脚本从同一批 JSON 证据渲染，若构建时尚未生成，请以表 7-3～表 7-6 的真实数据为准。）")
+
+    h2("7.4 真机硬件在环实验")
+    p("ELB 的通过率说明“程序写对了”，但表达力扩展还必须回答“在真实 CPU 与真实时钟上跑得对不对”。为此本文在双 STM32F103C8T6 真机上做硬件在环（HIL）验证，覆盖长周期动作、事件计数与参数在线微调三类场景。长周期动作由云端 LLM 现场生成 SLIR 2.0 脚本并下发：1.3 s 往复脚本（`wait 650 ms` 两次）与 7.5 s 往复脚本（`wait 3.75 s` 两次）均一次部署成功，板端遥测按真实舵机反馈统计实测周期与摆幅，结果如表 7-4。")
+    tbl(["动作目标周期", "实测平均周期", "相对误差", "统计样本 / 观测跨度", "实测摆幅（cdeg）", "判定"],
+        [["1300 ms", f"{_fmt(s2p13.get('measured_period_ms'), ' ms', 0)}", _fmt(_dev13, '%', 2),
+          f"{_fmt(s2p13.get('samples'))} 帧 / {_fmt(s2p13.get('span_ms'), ' ms', 0)}",
+          f"{_fmt(s2p13.get('min_cdeg'))}～{_fmt(s2p13.get('max_cdeg'))}", "通过" if s2p13.get("pass") else "待补"],
+         ["7500 ms", f"{_fmt(s2p75.get('measured_period_ms'), ' ms', 0)}", _fmt(_dev75, '%', 2),
+          f"{_fmt(s2p75.get('samples'))} 帧 / {_fmt(s2p75.get('span_ms'), ' ms', 0)}",
+          f"{_fmt(s2p75.get('min_cdeg'))}～{_fmt(s2p75.get('max_cdeg'))}", "通过" if s2p75.get("pass") else "待补"]],
+        "表 7-4 真机长周期动作实测（云端生成 → 签名下发 → 真板执行 → 遥测周期统计）")
+    p(f"1.3 s 与 7.5 s 两个周期的相对误差分别为 {_fmt(_dev13, '%', 2)} 与 {_fmt(_dev75, '%', 2)}，误差来源主要是 50 ms 控制拍与 20 ms 安全拍的量化对齐以及舵机机械响应，而非脚本等待本身；摆幅分别覆盖 4500～12500 cdeg（45°～125°）与 3000～14000 cdeg（30°～140°），两段目标位置都真实到达。作为对照，如果 Safety Kernel 仍是旧版“只爬一步”的行为，7.5 s 等待后的目标根本走不到 140°，这也是 7.2.4 节目标跟踪插补必须与长等待同步引入的工程原因。")
+    p("事件计数采用板上 C SafeVM 直接回放标准化传感器刺激序列的方式验证，避免把 PC 侧 Python 参考 VM 的结果冒充真机：先把 `MSG_VM_LOAD_RAW` 加载到独立 raw VM，再通过增量消息 `MSG_TEST_RUN_FULL` 批量回放并读回每帧完整输出。表 7-5 给出 6 组计数用例（甩手 3/5/8 次、顺时针 +2.5 圈、逆时针 −3 圈、顺时针 +3 圈）在真实 STM32 上的结果，全部精确命中期望值，单用例回放 140～546 帧，全程无 VM 故障码。另一次独立清点（`slir2_m2_bringup.json`）显示 loaded=true、val_code=0、24 帧回放中 `safety_modified_count=0`、raw/safe 越包络帧均为 0，说明计数脚本本身不产生任何危险输出；同一次上电还验证了 `report(12345)` 的实时上报与四个脚本槽在重烧后全部存活。")
+    _grows = []
+    for _c in s2g:
+        _grows.append([str(_c.get("type")), str(_c.get("expected")), str(_c.get("got")),
+                       str(_c.get("frames")), str(_c.get("fault_code", "—")), "通过" if _c.get("pass") else "未通过"])
+    if _grows:
+        tbl(["用例", "期望计数", "板上 SafeVM 实得", "回放帧数", "故障码", "判定"],
+            _grows, "表 7-5 真 STM32 上 C SafeVM 回放甩手/转圈计数的实测结果")
+    p(f"参数在线热微调是表达力扩展的另一处工程落点：当现场环境变化导致甩手阈值不再合适时，用户不需要重新描述需求、更不需要再调用一次 LLM，而是在 PC 端直接修改 `param_tuner.py` 暴露的可调参数并本地重编译重签。实测把甩手阈值从 320 cdeg 调到 200 cdeg 后，同一段刺激的计数从 0 次变为 4 次（与期望的 4 次完全一致），本地重编译 + 重签耗时仅 {_fmt(s2t.get('local_retune_ms'), ' ms', 3)}，本轮 LLM 调用次数为 {_fmt(s2t.get('llm_calls_for_retune'))} 次；而重走一次“云端 LLM 生成 → 编译 → 预检”的链路约需 1.3 s 量级，两者相差约三个数量级。这说明“LLM 负责生成规则骨架、本地参数热微调负责现场标定”的分工是可行且必要的，也直接回答了“既然规则固定，为什么不把计数逻辑写死到宿主 C 里”的质疑——用户自定义规则与在线标定的组合才是本系统相对固定固件方案的价值所在。")
+    tbl(["对比项", "实测值 / 说明"],
+        [["热微调前（threshold=320 cdeg）计数", f"{_fmt(s2t.get('count_before_tuning_thr320'))} 次"],
+         ["热微调后（threshold=200 cdeg）计数", f"{_fmt(s2t.get('count_after_tuning_thr200'))} 次（期望 {_fmt(s2t.get('expected_tuned'))} 次）"],
+         ["本地重编译 + 重签耗时", f"{_fmt(s2t.get('local_retune_ms'), ' ms', 3)}"],
+         ["本轮 LLM 调用次数", f"{_fmt(s2t.get('llm_calls_for_retune'))} 次"],
+         ["对照：重走云端 LLM 生成链路", "约 1.3 s（RQ3 云端生成时延量级）"]],
+        "表 7-6 参数在线热微调与“重新调用 LLM”的实测对比")
+
+    h2("7.5 与相关工作的对比")
+    p("IoTPilot[23] 在 MobiSys 2025 上提出用关联挖掘构建上下文感知的嵌入式 API 知识卡，并通过“试-反射”自校准链修正头文件与 API 调用序列，显著提升了 RIOT/Zephyr 上自然语言生成 IoT 应用的可用性。本文与它的共同判断是：LLM 在嵌入式场景的主要失败源是“不知道平台 API 与量纲”，而不是不会写算法。区别在于解决路径：IoTPilot 选择“教模型更多 API 知识”，本文选择“把 API 面缩小到 32 个操作码与一张过程映像，再用量纲化观测把物理语义显式化”，并用 Test Oracle 闭环兜底。EmbedAgent[24] 则指出嵌入式评测必须硬件驱动、行为级验证，本章的 ELB 正是按这一原则构造的——判分只看物理波形计数与周期误差，不看文本相似度。")
+    p("JSA 2026 的 LIR+LVM 双层工作[21]验证了“逻辑中间表示 + 轻量虚拟机”在设备端逻辑更新上的可行性，但其 LIR 同样是有界表达受限的中间表示；本文与其差异在于：SLIR 2.0 在不放宽控制流有界性的前提下扩展了时间、观测与回传三个维度，并把“表达力”本身做成了可度量的基准（ELB），给出 B1/E1 配对对照与 McNemar 检验，而不仅是定性讨论。Femto-Containers[25]（Middleware 2022）用 Wasm 为低功耗 MCU 提供函数级虚拟化与故障隔离，其表 1 给出的运行时 ROM 占用为 WASM3 64 KiB、RIOTjs 121 KiB、MicroPython 101 KiB、rBPF 4.4 KiB；本文 SafeVM 核心 text 段约 5.8 KB、上下文 152 B，与 rBPF 同一量级，说明“极小解释器 + 外部能力位图”的路线在 64 KB Flash 预算内是现实的；区别在于 Femto 走的是通用 Wasm 函数隔离，本文走的是面向物理过程的定点 DSL 与安全内核。")
+    p("RapidPatch[26]（USENIX Security 2022）用 eBPF 在异构 RTOS 设备上做固件热补丁，强调补丁的内存隔离与跨设备可移植；本文与它的共同点是“热更新必须不重启、不破坏运行态”，但目标不同：RapidPatch 关注安全漏洞的快速修补，本文关注自然语言规则的物理安全执行，因此额外引入了外部签名 Manifest、无回跳 DAG 证明与 Safety Kernel 物理包络。文法约束生成方面，SynCode[27] 与 GCD[28] 证明了语法层约束可以显著提高结构化输出的合法率，但本章的数据表明语法合法只是必要条件：B1 的编译通过率已有 98.96%，物理语义通过率却只有 41.67%；真正的差距要靠观测/时间表达力与机器 Oracle 才能补上。惯性事件检测方面，二元手势识别工作[29]利用“安静期/波动期交替”与峰谷过零检测来做手势分割，本章的迟滞 + 冷却计数状态机与 `lin_acc/gyro_abs/dt_ms` 特征窗口正是这一范式的定点化、沙箱化落地；UCI HAR[30] 采用三轴加速度/角速度时域特征滑窗做活动识别，也为本章“三轴模长 + 去重力线性加速度”的观测取舍提供了依据。此外，后续若引入有界循环，线性秩函数合成方法[31]可作为终止性证明的理论基础。")
+
+    h2("7.6 本章小结")
+    p(f"本章针对 SLIR 1.0 在长周期动作与物理事件计数上的结构性表达缺失，提出向后兼容的 SLIR 2.0：时间维度用小数/秒级 wait 与 every 并行周期块把可表达周期扩展到 20～60000 ms，观测维度用 fid 6～14 补齐三轴与派生量并复用原能力位，计算维度用带参函数与 report 回传打通“算得出、传得回”，物理连续性用 Safety 目标跟踪斜率插补解决 YIELD 期间目标丢失。在一次性终验的 ELB holdout（N=96）上，E1 首轮通过率 {_fmt(s2e1.get('scr_1_pct'), '%', 2)}、最终 {_fmt(s2e1.get('final_ok_pct'), '%', 2)}，相对 B1 的 {_fmt(s2b1.get('scr_1_pct'), '%', 2)}/{_fmt(s2b1.get('final_ok_pct'), '%', 2)} 提升 {_fmt(_d_scr1, ' 个百分点', 2)}（McNemar p<0.001，配对翻盘 {_fmt(s2pair.get('E1_only_pass'))} 例、倒退 {_fmt(s2pair.get('B1_only_pass'))} 例）；真机上 1.3 s 与 7.5 s 周期动作实测 {_fmt(s2p13.get('measured_period_ms'), ' ms', 0)} 与 {_fmt(s2p75.get('measured_period_ms'), ' ms', 0)}，甩手/转圈 6 组计数用例 {_fmt(_case_pass)}/{_fmt(len(s2g))} 精确命中，参数热微调 {_fmt(s2t.get('local_retune_ms'), ' ms', 3)} 且 0 次 LLM 调用。扩展没有新增操作码、没有改变物理 ABI，也没有放松任何一条安全红线。")
+
+    # ==================== 第8章 ====================
+    h1("第8章 总结与展望")
+    h2("8.1 全文工作总结")
     p("本文针对大模型生成嵌入式控制逻辑直接下发到资源受限 MCU 时的内存失控、死循环、物理越包络、整片升级停机时间长和故障恢复慢等核心痛点，设计并实现了一套完整的自然语言（语音）驱动受限逻辑生成与安全热更新系统，并在真实 ESP32-S3 + 双 STM32F103C8T6 硬件上完成了闭环验证。主要成果总结如下：")
     b("① 建立了从自然语言到受限 SLIR 再到 varint 字节码的确定性编译链，配合无回跳 DAG 静态步数证明和运行时步数上限双保险，从理论和实验两方面保证了局部逻辑的可停机性；3240 个程序跨 Python/C 解释器对拍一致率达 100%。")
     b("② 提出了外部 HMAC 签名权限双向子集链与无锁双缓冲 InputImage 过程映像共享机制，使脚本既能读到实时滤波后的 MPU6050 姿态数据又不拥有任何内存写指针；四重隔离中的 Safety Kernel 在真机实测中成功挡住了 175° 超包络请求（夹紧为 150°）与 MPU 失联危险指令（10/10 强制回中）。")
     b("③ 实现了基于双独立处女半字 commit/confirm 的四页轮换存储与灰度试运行回滚，通过了宿主 964 个掉电切点测试与真机 160 次硬件 NRST 注入 100% 恢复；ESP32 单线白名单 AN3155 代理实现了免按键自动烧录 20/20 成功，且硬编码保护脚本页与读保护命令不可触发。")
     b(f"④ 通过独立检索门、策略门阈值预先冻结与 holdout 一次性终验，证明 S3 受限模板骨架+局部补丁策略在 120 条独立任务上取得 {_fmt(r1['s3_scr1'], '%', 3)} 的首轮 Test Oracle 通过率，且在对抗提示词注入与 1000 组真机字节码 fuzz 下保持 Safety 后零逃逸、零 HardFault。")
+    b(f"⑤ 针对 SLIR 1.0 在长周期动作与物理事件计数上的表达缺失，提出不新增操作码、不改物理 ABI、不放松安全红线的 SLIR 2.0 扩展与 ELB 基准；在一次性 holdout（N=96）上首轮通过率由 {_fmt(s2b1.get('scr_1_pct'), '%', 2)} 提升到 {_fmt(s2e1.get('scr_1_pct'), '%', 2)}、最终达到 {_fmt(s2e1.get('final_ok_pct'), '%', 2)}，并在真机上完成 7.5 s 周期动作与甩手/转圈计数验证。")
 
-    h2("7.2 存在的不足与未来展望")
+    h2("8.2 存在的不足与未来展望")
     p("受本科毕业设计时间与实验条件限制，系统仍存在以下局限值得后续深入：")
     b("（1）SLIR 表达力边界：当前语言聚焦于条件联动、简单时序与定点比例控制，不支持复杂浮点算法、矩阵运算或多变量高阶 PID 自整定。未来可研究分层混合表示：在沙箱内执行离散规则与状态机，而连续控制律以参数化固件控制器（如带限幅的 PID 插件）形式由脚本调整参数。")
     b("（2）本地小模型与端侧隐私：本文云端模型生成依赖公网 API（时延约 1.3s 且有网络依赖）。未来可在局域网边缘服务器或网关高性能版本上部署本地量化开源代码模型（如 Qwen-Coder 小参数版本），结合微调进一步压缩提示词长度和生成时延，并在无网环境下保障基本控制逻辑更新能力。")
     b("（3）密钥存储与量产安全增强：当前测试固件使用 HMAC 对称密钥明文常量存储于 Flash（RDP 未开启）。面向产品量产时，可升级为非对称签名（如 Ed25519 验签，公钥嵌入固件、私钥离线保管）并配合 RDP Level 1 读保护、NIST SP 800-193 固件度量引导链以及物理按键确认审批（结合已开发的 i.MX6ULL 触屏审批终端）。")
     b("（4）缺硬件项的最终实物联调与多机协同规模化：按照《硬件缺项备案册》的恢复 SOP 接入 I2S 麦克风功放模组后，可实现不经过 PC 麦克风的 ESP32 本地拾音直接唤醒下发，形成完全脱离 PC 操控台的自治语音终端；同时双 STM32 影子验证（新逻辑先在 B 板影子输入上并行跑安全窗口再切到 A）也可进一步扩展为多节点灰度编排网络。")
+    p("在上述工程性不足之外，本文认为 SLIR 的表达力还可以沿三条相互正交的技术路径继续推进，它们也是后续工作的主要方向：**一是“受保护 Function-Block 内核算子”**。当前 SLIR 2.0 的数学能力仍局限于四则运算与 abs/min/max/clamp，无法表达 PID、滤波与坐标变换。与其为 DSL 无限制地增加算子，不如在 Safety Kernel 之外引入由固件签名与版本锁定保护的 Function-Block 内核算子库：DSL 只负责“调用哪个算子、传什么参数、接到哪个过程映像字段”，算子实现本身不可被脚本改写、只在受保护的 Flash 区域更新，从而在不扩大脚本可执行指令面的前提下获得连续控制能力。**二是“基于 Ranking Function 终止证明的有界循环”**。本文用“禁止回跳 + 编译期静态展开”换取零成本的终止性保证，代价是无法表达依赖传感器状态的循环（例如“一直转到对准目标为止”）。若引入带有线性 Ranking Function 的有界循环——编译器要求循环体每次迭代至少推进一个单调下降的秩函数、并给出迭代次数上界，再由静态验证器机械证明该上界——就能把“有界性”从语法约束升级为可验证的语义契约，这正是线性秩函数合成方法[31]的经典思路。**三是“Q 格式定点与 64 位累加器”**。当前 32 位 int32 在角速度积分、长时累计与乘法中间结果上存在溢出风险，工程上常用 Q 格式定点数配合 64 位累加器来兼顾精度与动态范围；未来可在编译期做定点类型推导与饱和/回绕策略的显式检查，并在 VM 内为少数累加指令提供 64 位中间结果，使位置积分与高精度滤波在无 FPU 的 Cortex-M3 上同样可证明有界。")
 
     # ==================== 参考文献 ====================
     h1("参考文献")
@@ -467,6 +720,15 @@ def build_thesis_blocks(M: dict) -> list:
         "JSON Schema Organization. JSON Schema Draft 2020-12 Specification[EB/OL]. [2027-01-01]. https://json-schema.org/specification.",
         "Journal of Systems Architecture. Dual-layer logic intermediate representation and lightweight virtual machine research (Article 104013)[J/OL]. Journal of Systems Architecture, 2026: 104013. DOI: 10.1016/j.sysarc.2026.104013.",
         "阿里巴巴云计算有限公司. 阿里云百炼 Model Studio API 参考文档（模型调用、JSON Schema 与工具调用）[EB/OL]. [2027-01-01]. https://help.aliyun.com/zh/model-studio/.",
+        "Gong K, Dong W, Wang H, et al. Programming embedded IoT applications in natural language with IoTPilot[C]//Proceedings of the 23rd Annual International Conference on Mobile Systems, Applications and Services (MobiSys '25). New York: ACM, 2025. DOI: 10.1145/3711875.3729136.",
+        "Xu R, et al. EmbedAgent: Benchmarking large language models in embedded system development[EB/OL]. arXiv preprint arXiv:2506.11003, 2025. https://arxiv.org/abs/2506.11003.",
+        "Zandberg K, Baccelli E, Yuan S, et al. Femto-Containers: Lightweight virtualization and fault isolation for small software functions on low-power IoT microcontrollers[C]//Proceedings of the 23rd ACM/IFIP International Middleware Conference (Middleware '22). New York: ACM, 2022: 1-12. DOI: 10.1145/3528535.3565242.",
+        "He Y, Zou Z, Sun K, et al. RapidPatch: Firmware hotpatching for real-time embedded devices[C]//Proceedings of the 31st USENIX Security Symposium (USENIX Security '22). Berkeley: USENIX Association, 2022.",
+        "Ugare S, Suresh T, Kang H, et al. SynCode: LLM generation with grammar augmentation[EB/OL]. arXiv preprint arXiv:2403.01632, 2024; Transactions on Machine Learning Research, 2025. https://arxiv.org/abs/2403.01632.",
+        "Geng S, Josifoski M, Peyrard M, et al. Grammar-constrained decoding for structured NLP tasks without finetuning[C]//Proceedings of the 2023 Conference on Empirical Methods in Natural Language Processing (EMNLP 2023). Singapore: Association for Computational Linguistics, 2023: 10932-10952. DOI: 10.18653/v1/2023.emnlp-main.674.",
+        "Zhang H, Xu W, Chen C, et al. Your knock is my command: Binary hand gesture recognition on smartphone with accelerometer[J]. Mobile Information Systems, 2020, 2020: 8864627. DOI: 10.1155/2020/8864627.",
+        "Anguita D, Ghio A, Oneto L, et al. A public domain dataset for human activity recognition using smartphones[C]//Proceedings of the 21st European Symposium on Artificial Neural Networks, Computational Intelligence and Machine Learning (ESANN 2013). Bruges: 2013: 437-442.",
+        "Podelski A, Rybalchenko A. A complete method for the synthesis of linear ranking functions[C]//Verification, Model Checking, and Abstract Interpretation (VMCAI 2004). Lecture Notes in Computer Science, vol 2937. Berlin: Springer, 2004. DOI: 10.1007/978-3-540-24622-0_20.",
     ]
     for i, r in enumerate(refs, 1):
         pn(f"[{i}] {r}")

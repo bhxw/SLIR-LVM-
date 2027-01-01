@@ -49,9 +49,6 @@ void safety_init_state(SafetyState *st)
     st->tilt_warn_cdeg = 2000u; /* default 20.00 deg */
     st->reject_events = 0u;
     st->override_active = 0u;
-    st->target_s1_cdeg = (int32_t)SAFETY_SERVO_HOME_CDEG;
-    st->target_s2_cdeg = (int32_t)SAFETY_SERVO_HOME_CDEG;
-    st->use_vm_wr_mask = 0u;
 }
 
 void safety_apply(const InputImage *in, OutputImage *out, uint32_t now_ms,
@@ -108,8 +105,6 @@ void safety_apply(const InputImage *in, OutputImage *out, uint32_t now_ms,
     if (estop || stale || mpu_bad) {
         /* Interlock: force the safe pose but never jump discontinuously. */
         st->override_active = 1u;
-        st->target_s1_cdeg = (int32_t)SAFETY_SERVO_HOME_CDEG;
-        st->target_s2_cdeg = (int32_t)SAFETY_SERVO_HOME_CDEG;
         out->servo1_cdeg = clamp_slew((int32_t)SAFETY_SERVO_HOME_CDEG,
                                       st->last_servo1_cdeg, max_step);
         out->servo2_cdeg = clamp_slew((int32_t)SAFETY_SERVO_HOME_CDEG,
@@ -123,31 +118,10 @@ void safety_apply(const InputImage *in, OutputImage *out, uint32_t now_ms,
         /* Parameter change requests are ignored while interlocked. */
     } else {
         st->override_active = 0u;
-        if (st->use_vm_wr_mask != 0u) {
-            /* Script-driven goal tracking: update target only on channels the VM
-             * explicitly wrote this tick (or in the first tick). During YIELD waits
-             * with no new write, slew smoothly continues toward the last target
-             * instead of freezing after a single safety step. */
-            uint32_t m = svm_vm_tick_wr_mask;
-            /* Consume wr_mask so non-VM control ticks (e.g. 20ms safety tick vs 50ms VM tick)
-             * do NOT re-use yesterday's write mask and overwrite goals with clamped positions. */
-            svm_vm_tick_wr_mask = 0u;
-            if ((m & 1u) != 0u || st->target_s1_cdeg == st->last_servo1_cdeg) {
-                st->target_s1_cdeg = out->servo1_cdeg;
-            }
-            if ((m & 2u) != 0u) {
-                st->target_s2_cdeg = out->servo2_cdeg;
-            } else if (st->target_s2_cdeg == st->last_servo2_cdeg) {
-                st->target_s2_cdeg = out->servo2_cdeg;
-            }
-            out->servo1_cdeg = clamp_slew(st->target_s1_cdeg, st->last_servo1_cdeg, max_step);
-            out->servo2_cdeg = clamp_slew(st->target_s2_cdeg, st->last_servo2_cdeg, max_step);
-        } else {
-            out->servo1_cdeg = clamp_slew(out->servo1_cdeg,
-                                         st->last_servo1_cdeg, max_step);
-            out->servo2_cdeg = clamp_slew(out->servo2_cdeg,
-                                          st->last_servo2_cdeg, max_step);
-        }
+        out->servo1_cdeg = clamp_slew(out->servo1_cdeg,
+                                      st->last_servo1_cdeg, max_step);
+        out->servo2_cdeg = clamp_slew(out->servo2_cdeg,
+                                      st->last_servo2_cdeg, max_step);
         if (out->param_id == PARAM_TILT_WARN_CDEG) {
             st->tilt_warn_cdeg =
                 (uint32_t)clamp_i32(out->param_value,

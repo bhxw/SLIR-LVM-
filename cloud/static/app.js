@@ -174,9 +174,19 @@
     try {
       const data = await api("/api/v1/telemetry");
       applyTelemetry(data.nodes);
+      if (data.user_reports) applyUserReports(data.user_reports);
     } catch (err) {
       setOnline(false);
     }
+  }
+
+  function applyUserReports(ur) {
+    const a = ur["1"];
+    const b = ur["2"];
+    const elA = $("#stat-user-report-a");
+    const elB = $("#stat-user-report-b");
+    if (elA) elA.textContent = a && a.value !== undefined ? String(a.value) : "--";
+    if (elB) elB.textContent = b && b.value !== undefined ? String(b.value) : "--";
   }
 
   function applyTelemetry(nodes) {

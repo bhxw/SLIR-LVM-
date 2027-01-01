@@ -4,28 +4,28 @@
   "strategies": {
     "B1": {
       "n": 60,
-      "scr_1_pass": 23,
-      "scr_1_pct": 38.33,
+      "scr_1_pass": 9,
+      "scr_1_pct": 15.0,
       "scr_1_wilson95": [
-        0.2709,
-        0.5098
+        0.081,
+        0.2611
       ],
-      "final_ok_pass": 29,
-      "final_ok_pct": 48.33,
-      "compile_ok_pct": 98.33,
-      "total_cost_cny": 0.9265,
+      "final_ok_pass": 26,
+      "final_ok_pct": 43.33,
+      "compile_ok_pct": 100.0,
+      "total_cost_cny": 1.0643,
       "by_family": {
         "period_oscillate": {
           "n": 15,
-          "scr_1": 9,
-          "scr_1_pct": 60.0,
-          "final_ok_pct": 93.33
+          "scr_1": 8,
+          "scr_1_pct": 53.33,
+          "final_ok_pct": 100.0
         },
         "seq_loop": {
           "n": 15,
-          "scr_1": 14,
-          "scr_1_pct": 93.33,
-          "final_ok_pct": 100.0
+          "scr_1": 1,
+          "scr_1_pct": 6.67,
+          "final_ok_pct": 73.33
         },
         "shake_count": {
           "n": 15,
@@ -52,7 +52,7 @@
       "final_ok_pass": 60,
       "final_ok_pct": 100.0,
       "compile_ok_pct": 100.0,
-      "total_cost_cny": 0.5841,
+      "total_cost_cny": 0.628,
       "by_family": {
         "period_oscillate": {
           "n": 15,
@@ -82,12 +82,12 @@
     }
   },
   "paired": {
-    "E1_only_pass": 36,
+    "E1_only_pass": 50,
     "B1_only_pass": 0,
     "mcnemar_p": 0.0
   },
   "split": "eval",
-  "wall_s": 37.7,
+  "wall_s": 45.7,
   "strategies_tested": [
     "B1",
     "E1"
