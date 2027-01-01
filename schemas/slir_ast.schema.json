@@ -1,0 +1,252 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://trustlogic.local/schemas/slir_ast.schema.json",
+  "title": "TrustLogic SLIR JSON AST (v2 compatible with v1 ASTs)",
+  "description": "SafeVM 规则中间表示（v2 扩展兼容 v1 AST）。关键字集合保持 LLM 结构化输出子集：不使用 multipleOf / uniqueItems / patternProperties。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["task", "body"],
+  "properties": {
+    "task": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 48
+    },
+    "period_ms": {
+      "enum": [20, 50, 100, 200, 500, 1000]
+    },
+    "grammar_version": {
+      "enum": ["v1", "v2"]
+    },
+    "vars": {
+      "type": "array",
+      "maxItems": 16,
+      "items": { "$ref": "#/$defs/varDecl" }
+    },
+    "body": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 1200,
+      "items": { "$ref": "#/$defs/stmt" }
+    }
+  },
+  "$defs": {
+    "int32": {
+      "type": "number",
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "varDecl": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "init"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1, "maxLength": 24 },
+        "init": { "$ref": "#/$defs/int32" },
+        "hidden": { "type": "boolean" }
+      }
+    },
+    "expr": {
+      "oneOf": [
+        { "$ref": "#/$defs/exprNum" },
+        { "$ref": "#/$defs/exprVar" },
+        { "$ref": "#/$defs/exprCall" },
+        { "$ref": "#/$defs/exprCallArgs" },
+        { "$ref": "#/$defs/exprBin" },
+        { "$ref": "#/$defs/exprUn" }
+      ]
+    },
+    "exprNum": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["num"],
+      "properties": {
+        "num": { "$ref": "#/$defs/int32" }
+      }
+    },
+    "exprVar": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["var"],
+      "properties": {
+        "var": { "type": "string", "minLength": 1, "maxLength": 24 }
+      }
+    },
+    "exprCall": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["call"],
+      "properties": {
+        "call": {
+          "enum": [
+            "pitch", "roll", "acc", "gyro", "lux", "uptime_ms", "uptime",
+            "btn0", "btn1", "mpu_ok", "mpu_stale", "lux_ok",
+            "acc_x", "acc_y", "acc_z", "gyro_x", "gyro_y", "gyro_abs",
+            "lin_acc", "dt_ms", "acc_abs"
+          ]
+        }
+      }
+    },
+    "exprCallArgs": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["call", "args"],
+      "properties": {
+        "call": { "enum": ["abs", "min", "max", "clamp"] },
+        "args": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 3,
+          "items": { "$ref": "#/$defs/expr" }
+        }
+      }
+    },
+    "exprBin": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["bin", "l", "r"],
+      "properties": {
+        "bin": {
+          "enum": ["+", "-", "*", "/", "%", "<", "<=", ">", ">=", "==", "!=", "and", "or"]
+        },
+        "l": { "$ref": "#/$defs/expr" },
+        "r": { "$ref": "#/$defs/expr" }
+      }
+    },
+    "exprUn": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["un", "e"],
+      "properties": {
+        "un": { "enum": ["-", "not"] },
+        "e": { "$ref": "#/$defs/expr" }
+      }
+    },
+    "stmt": {
+      "oneOf": [
+        { "$ref": "#/$defs/stmtSet" },
+        { "$ref": "#/$defs/stmtWrite" },
+        { "$ref": "#/$defs/stmtSetTiltWarn" },
+        { "$ref": "#/$defs/stmtEmit" },
+        { "$ref": "#/$defs/stmtIf" },
+        { "$ref": "#/$defs/stmtRepeat" },
+        { "$ref": "#/$defs/stmtWait" },
+        { "$ref": "#/$defs/stmtStop" },
+        { "$ref": "#/$defs/stmtReport" },
+        { "$ref": "#/$defs/stmtEvery" }
+      ]
+    },
+    "stmtSet": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["op", "var", "expr"],
+      "properties": {
+        "op": { "const": "set" },
+        "var": { "type": "string", "minLength": 1, "maxLength": 24 },
+        "expr": { "$ref": "#/$defs/expr" }
+      }
+    },
+    "stmtWrite": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["op", "cap", "expr"],
+      "properties": {
+        "op": { "const": "write" },
+        "cap": { "enum": ["servo1", "servo2", "led_on", "led_blink", "alarm"] },
+        "expr": { "$ref": "#/$defs/expr" }
+      }
+    },
+    "stmtSetTiltWarn": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["op", "expr"],
+      "properties": {
+        "op": { "const": "set_tilt_warn" },
+        "expr": { "$ref": "#/$defs/expr" }
+      }
+    },
+    "stmtEmit": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["op", "event"],
+      "properties": {
+        "op": { "const": "emit" },
+        "event": { "type": "integer", "minimum": 0, "maximum": 63 }
+      }
+    },
+    "stmtIf": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["op", "cond", "then"],
+      "properties": {
+        "op": { "const": "if" },
+        "cond": { "$ref": "#/$defs/expr" },
+        "then": {
+          "type": "array",
+          "maxItems": 1200,
+          "items": { "$ref": "#/$defs/stmt" }
+        },
+        "else": {
+          "type": "array",
+          "maxItems": 1200,
+          "items": { "$ref": "#/$defs/stmt" }
+        }
+      }
+    },
+    "stmtRepeat": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["op", "times", "body"],
+      "properties": {
+        "op": { "const": "repeat" },
+        "times": { "type": "integer", "minimum": 1, "maximum": 32 },
+        "body": {
+          "type": "array",
+          "maxItems": 1200,
+          "items": { "$ref": "#/$defs/stmt" }
+        }
+      }
+    },
+    "stmtWait": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["op", "ms"],
+      "properties": {
+        "op": { "const": "wait" },
+        "ms": { "type": "integer", "minimum": 20, "maximum": 60000 }
+      }
+    },
+    "stmtStop": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["op"],
+      "properties": {
+        "op": { "const": "stop" }
+      }
+    },
+    "stmtReport": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["op", "expr"],
+      "properties": {
+        "op": { "const": "report" },
+        "expr": { "$ref": "#/$defs/expr" }
+      }
+    },
+    "stmtEvery": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["op", "ms", "body"],
+      "properties": {
+        "op": { "const": "every" },
+        "ms": { "type": "integer", "minimum": 20, "maximum": 60000 },
+        "slot": { "type": "integer", "minimum": 0, "maximum": 15 },
+        "body": {
+          "type": "array",
+          "maxItems": 1200,
+          "items": { "$ref": "#/$defs/stmt" }
+        }
+      }
+    }
+  }
+}

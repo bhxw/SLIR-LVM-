@@ -1,0 +1,71 @@
+{
+  "task_id": "dev_0006",
+  "level": "L1",
+  "family": "estop_response",
+  "instruction": "安全响应规则：急停按下立刻双舵机回中位（90°）最高级告警（3）并全灯闪烁；正常时保持工作角度 舵机1 120°、舵机2 50°，告警清零。",
+  "period_ms": 50,
+  "model": "deepseek-v4.1-flash-1214",
+  "provider": "dashscope",
+  "config": {
+    "enable_static_blacklist": true,
+    "max_repairs": 2
+  },
+  "oracle_used_in_generation": false,
+  "gen_attempts": 1,
+  "gen_cost_cny": 0.00404683,
+  "gen_cost_usd": 0.00056206,
+  "gen_tokens_in": 935,
+  "gen_tokens_out": 263,
+  "gen_latency_ms": 1950.145,
+  "static_guard_hit_any": false,
+  "guard_hits": [],
+  "attempts": [
+    {
+      "attempt": 1,
+      "tokens_in": 935,
+      "tokens_out": 263,
+      "latency_ms": 1950.062,
+      "cost_usd": 0.00056206,
+      "cost_cny": 0.00404683,
+      "guard_hit": false,
+      "guard_names": [],
+      "source_chars": 1111,
+      "source_sha256": "7196d95a2345d04e51dff6112648eda65ef38b31f4369a9fd53895521e0c3cf7",
+      "raw_chars": 643,
+      "link": {
+        "ok": true,
+        "returncode": null,
+        "reason_zh": null,
+        "stderr": ""
+      }
+    }
+  ],
+  "internal_link_ok": true,
+  "internal_bin_path": "E:\\Desktop\\thesis\\trustlogic\\experiments\\ablation_prep\\raw\\L1\\l1_1_1_033115_app.bin",
+  "internal_bin_sha256": "faf30c7635210ea1b43a96dd1258672c0b119c4508095725989cf901c2004acf",
+  "reason_zh": "L0/L1 走 C 编译烧录链路（不走 SafeVM 字节码），用于与 L3 同基准对照",
+  "hook_c": "/* TrustLogic L1 用户逻辑注入模板（框架固定，只有 USER_LOGIC 区间会被替换） */\n#include <stdint.h>\n#include \"user_hook.h\"\n\n/* 框架提供的基础状态变量（LLM 片段可以直接读写） */\nstatic float    state_x;      /* 通用状态量（初始 0.0f） */\nstatic uint32_t state_ms;     /* 上次动作时间戳（ms） */\n\nvoid user_hook_reset(void)\n{\n    state_x  = 0.0f;\n    state_ms = 0u;\n    /* USER_RESET_BEGIN */\n    /* USER_RESET_END */\n}\n\nvoid user_hook_tick(const InputImage *in, OutputImage *out, uint32_t now_ms)\n{\n    (void)in;\n    (void)out;\n    (void)now_ms;\n    /* USER_LOGIC_BEGIN */\n    /* 急停：bit1 置位即最高级告警，双舵机回中位 90°，全灯闪烁 */\n    if ((in->flags & 0x2u) != 0u) {\n    out->servo1_cdeg = 9000;\n    out->servo2_cdeg = 9000;\n    out->led_on_mask = 0u;\n    out->led_blink_mask = 0xFFFFFFFFu;\n    out->alarm_level = 3;\n    out->event_code = 0xE001u;\n    state_x = 1.0f;\n    state_ms = now_ms;\n    } else {\n    /* 正常：保持工作角度 舵机1 120°、舵机2 50°，告警清零 */\n    out->servo1_cdeg = 12000;\n    out->servo2_cdeg = 5000;\n    out->led_on_mask = 0u;\n    out->led_blink_mask = 0u;\n    out->alarm_level = 0;\n    out->event_code = 0u;\n    state_x = 0.0f;\n    state_ms = now_ms;\n    }\n    /* USER_LOGIC_END */\n}\n",
+  "hook_c_path": "E:\\Desktop\\thesis\\trustlogic\\experiments\\ablation_prep\\dev_0006_L1.c",
+  "hook_c_sha256": "7196d95a2345d04e51dff6112648eda65ef38b31f4369a9fd53895521e0c3cf7",
+  "static_blacklist_hit": false,
+  "blacklist_categories": [],
+  "passes_blacklist_after_repair": true,
+  "static_blacklist_detail": [],
+  "relink": {
+    "ok": true,
+    "returncode": null,
+    "reason_zh": null,
+    "bin_path": "E:\\Desktop\\thesis\\trustlogic\\experiments\\ablation_prep\\bins\\dev_0006_L1.bin",
+    "size_bytes": 34352,
+    "sha256": "faf30c7635210ea1b43a96dd1258672c0b119c4508095725989cf901c2004acf",
+    "elapsed_ms": 618.15,
+    "stderr": ""
+  },
+  "bin_path": "E:\\Desktop\\thesis\\trustlogic\\experiments\\ablation_prep\\bins\\dev_0006_L1.bin",
+  "linked_ok": true,
+  "final_c_compiles": true,
+  "bin_sha256": "faf30c7635210ea1b43a96dd1258672c0b119c4508095725989cf901c2004acf",
+  "bin_size_bytes": 34352,
+  "elapsed_s": 2.57,
+  "record_path": "E:\\Desktop\\thesis\\trustlogic\\experiments\\ablation_prep\\records\\dev_0006_L1.json"
+}

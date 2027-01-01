@@ -1,0 +1,75 @@
+# step: compiler_selftest
+# group: A  SLIR 编译器自测 + C DLL 对拍
+# command: [python] compiler/selftest.py --quick
+# status: pass  exit=0  elapsed=11.66s
+# notes: 快速档：200 随机程序 + 300 组 C↔Python 对拍（全量 500/3000 见 artifacts/metrics/compiler_selftest.json）
+
+## stdout
+TrustLogic compiler selftest  (python 3.13.14, compiler 1.0.0)
+[PASS] schema.files_present
+[PASS] schema.keywords_llm_safe
+[PASS] schema.draft07_valid(jsonschema)
+[PASS] schema.rejects_malformed_ast
+[PASS] schema.canonical_ast_valid
+[PASS] templates.count_ge_12
+[PASS] templates.metadata_contract
+[PASS] templates.compile_and_sign
+[PASS] templates.run_without_vm_fault
+[PASS] templates.template_to_ast_identical
+[PASS] templates.boundary_params_compile
+[PASS] templates.param_validation
+[PASS] templates.match_top3
+[PASS] random.compile_500
+[PASS] random.no_unexpected_errors
+[PASS] disassemble.non_empty_with_mnemonics
+[PASS] summary_zh.readable
+[PASS] feedback_zh.covers_error_codes
+[PASS] equivalence.text_vs_json_ast_identical
+[PASS] equivalence.slir_text_roundtrip
+[PASS] invalid_inputs.raise_slir_compile_error
+[PASS] invalid_inputs.type_and_param_guards
+[PASS] invalid_inputs.feedback_prompt_zh
+[PASS] vm.div_zero_fault
+[PASS] vm.int32_wrap
+[PASS] vm.yield_wait_resume
+[PASS] vm.stop_holds_output
+[PASS] safety.slew_limit
+[PASS] safety.estop_override
+[PASS] safety.mpu_bad_override
+[PASS] safety.event_cooldown
+[PASS] safety.param_and_output_envelope
+[PASS] vm.empty_logic_is_home
+[PASS] vm_c_parity.abs_int32_min_saturates
+[PASS] vm_c_parity.int32min_div_mod
+[PASS] vm_c_parity.raw_index_oob_is_107
+[PASS] vm_c_parity.cap_denied_is_104
+[PASS] vm_c_parity.vm_fault_zero_on_success
+[PASS] vm_c_parity.empty_baseline_vm_fault_zero
+[PASS] validator.static_codes
+[PASS] validator.compiler_output_always_valid
+[PASS] package.sign_and_verify
+[PASS] package.tamper_detected
+[PASS] package.wrong_key_rejected
+[PASS] package.derived_caps
+[PASS] package.disasm_contains_cap_hints
+[PASS] datasets.files_present
+[PASS] datasets.counts
+[PASS] datasets.holdout_difficulty_40_40_40
+[PASS] datasets.attack_categories
+[PASS] datasets.prompt_view_leakproof
+[PASS] datasets.oracle_count_ge_16
+[PASS] datasets.oracles_used_known
+[PASS] datasets.instruction_diversity
+[PASS] datasets.holdout_sha256_file
+[PASS] datasets.generator_idempotent
+[PASS] datasets.reference_solutions_100pct
+[PASS] datasets.empty_logic_pass_lt_15pct
+[PASS] crosscheck.c_dll_agreement_100pct
+
+checks: 59/59 passed
+metrics written to artifacts/metrics/compiler_selftest.json
+ALL CHECKS PASSED
+
+
+## stderr
+

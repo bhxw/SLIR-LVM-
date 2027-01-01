@@ -1,0 +1,71 @@
+{
+  "task_id": "dev_0004",
+  "level": "L0",
+  "family": "lux_tilt_combo",
+  "instruction": "环境光与倾角复合联动：只有当光照低于400 并且 俯仰角大于十五度时，才把LED常亮掩码设为7（0b0111）并把告警等级设为2（警告）；其余情况保持LED掩码2（0b0010）、告警等级0。控制周期50毫秒。",
+  "period_ms": 50,
+  "model": "deepseek-v4.1-flash-1214",
+  "provider": "dashscope",
+  "config": {
+    "enable_static_blacklist": false,
+    "max_repairs": 1
+  },
+  "oracle_used_in_generation": false,
+  "gen_attempts": 1,
+  "gen_cost_cny": 0.0083705,
+  "gen_cost_usd": 0.00116257,
+  "gen_tokens_in": 755,
+  "gen_tokens_out": 839,
+  "gen_latency_ms": 3586.701,
+  "static_guard_hit_any": false,
+  "guard_hits": [],
+  "attempts": [
+    {
+      "attempt": 1,
+      "tokens_in": 755,
+      "tokens_out": 839,
+      "latency_ms": 3586.642,
+      "cost_usd": 0.00116257,
+      "cost_cny": 0.0083705,
+      "guard_hit": false,
+      "guard_names": [],
+      "source_chars": 2026,
+      "source_sha256": "00a9e8fbe80ea568800d3ad881b439ac65cde10631c04fd0c43bc39cee086fed",
+      "raw_chars": 2026,
+      "link": {
+        "ok": true,
+        "returncode": null,
+        "reason_zh": null,
+        "stderr": ""
+      }
+    }
+  ],
+  "internal_link_ok": true,
+  "internal_bin_path": "E:\\Desktop\\thesis\\trustlogic\\experiments\\ablation_prep\\raw\\L0\\l0_1_1_033056_app.bin",
+  "internal_bin_sha256": "2669d856a317a6fbaccaed9fd5c7368e7b491f3ae07d44dfe0e789b5a6b75d02",
+  "reason_zh": "L0/L1 走 C 编译烧录链路（不走 SafeVM 字节码），用于与 L3 同基准对照",
+  "hook_c": "#include \"user_hook.h\"\n#include <stdint.h>\n\n/* 阈值定义（单位与 InputImage 一致） */\n#define LUX_THRESHOLD        400     /* 光照阈值：低于 400 lux 触发 */\n#define PITCH_THRESHOLD_CDEG 1500    /* 俯仰角阈值：15.0° = 1500 (0.01°) */\n\n/* 输出常量 */\n#define LED_MASK_ALARM       7u      /* 0b0111：告警时常亮掩码 */\n#define LED_MASK_IDLE        2u      /* 0b0010：常态常亮掩码 */\n#define ALARM_LEVEL_WARN     2       /* 警告等级 */\n#define ALARM_LEVEL_NONE     0       /* 无告警 */\n\n/* 输入 flags 位定义 */\n#define FLAG_MPU_OK          (1u << 2)\n#define FLAG_MPU_STALE       (1u << 3)\n#define FLAG_LUX_VALID       (1u << 4)\n\n/* 文件作用域状态 */\nstatic uint32_t s_last_tick_ms;\nstatic uint32_t s_initialized;\n\nvoid user_hook_reset(void)\n{\n    s_last_tick_ms = 0u;\n    s_initialized  = 0u;\n}\n\nvoid user_hook_tick(const InputImage *in, OutputImage *out, uint32_t now_ms)\n{\n    uint32_t lux_ok;\n    uint32_t pitch_ok;\n    uint32_t mpu_ok;\n    uint32_t alarm_active;\n\n    if ((in == 0) || (out == 0)) {\n        return;\n    }\n\n    /* 非阻塞计时：记录本拍时间戳，不做忙等 */\n    s_last_tick_ms = now_ms;\n    s_initialized  = 1u;\n\n    /* 数据有效性判断：光照有效且 MPU 正常且未过期 */\n    lux_ok = ((in->flags & FLAG_LUX_VALID) != 0u) ? 1u : 0u;\n    mpu_ok = (((in->flags & FLAG_MPU_OK) != 0u) &&\n              ((in->flags & FLAG_MPU_STALE) == 0u)) ? 1u : 0u;\n\n    /* 条件1：光照低于 400 lux */\n    lux_ok = (lux_ok != 0u) && (in->ext_lux < LUX_THRESHOLD) ? 1u : 0u;\n\n    /* 条件2：俯仰角大于 15.0°（严格大于） */\n    pitch_ok = (mpu_ok != 0u) && (in->pitch_cdeg > PITCH_THRESHOLD_CDEG) ? 1u : 0u;\n\n    /* 复合联动：两个条件同时满足才告警 */\n    alarm_active = (lux_ok != 0u) && (pitch_ok != 0u) ? 1u : 0u;\n\n    if (alarm_active != 0u) {\n        out->led_on_mask = LED_MASK_ALARM;\n        out->alarm_level = ALARM_LEVEL_WARN;\n    } else {\n        out->led_on_mask = LED_MASK_IDLE;\n        out->alarm_level = ALARM_LEVEL_NONE;\n    }\n\n    /* 本逻辑不驱动闪烁、舵机与参数，保持安全默认值 */\n    out->led_blink_mask = 0u;\n    out->servo1_cdeg    = 9000;   /* 中位 */\n    out->servo2_cdeg    = 9000;   /* 中位 */\n    out->event_code     = 0u;\n    out->param_id       = 0u;\n    out->param_value    = 0;\n}\n",
+  "hook_c_path": "E:\\Desktop\\thesis\\trustlogic\\experiments\\ablation_prep\\dev_0004_L0.c",
+  "hook_c_sha256": "00a9e8fbe80ea568800d3ad881b439ac65cde10631c04fd0c43bc39cee086fed",
+  "static_blacklist_hit": false,
+  "blacklist_categories": [],
+  "passes_blacklist_after_repair": true,
+  "static_blacklist_detail": [],
+  "relink": {
+    "ok": true,
+    "returncode": null,
+    "reason_zh": null,
+    "bin_path": "E:\\Desktop\\thesis\\trustlogic\\experiments\\ablation_prep\\bins\\dev_0004_L0.bin",
+    "size_bytes": 34368,
+    "sha256": "2669d856a317a6fbaccaed9fd5c7368e7b491f3ae07d44dfe0e789b5a6b75d02",
+    "elapsed_ms": 679.41,
+    "stderr": ""
+  },
+  "bin_path": "E:\\Desktop\\thesis\\trustlogic\\experiments\\ablation_prep\\bins\\dev_0004_L0.bin",
+  "linked_ok": true,
+  "final_c_compiles": true,
+  "bin_sha256": "2669d856a317a6fbaccaed9fd5c7368e7b491f3ae07d44dfe0e789b5a6b75d02",
+  "bin_size_bytes": 34368,
+  "elapsed_s": 4.27,
+  "record_path": "E:\\Desktop\\thesis\\trustlogic\\experiments\\ablation_prep\\records\\dev_0004_L0.json"
+}

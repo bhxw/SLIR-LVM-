@@ -1,0 +1,244 @@
+{
+  "date": "2027-01-01 03:49:29",
+  "engine": "Host SafeVM C DLL (same C source as STM32 firmware); process completed all configs without crash",
+  "completed_all_configs_without_native_crash": true,
+  "corpus_size": 500,
+  "corpus_kinds": {
+    "extreme_angle_slir": 120,
+    "mutated_wr_body": 200,
+    "backward_jump_body": 180
+  },
+  "cap_enforced_permutation_note_zh": "去权限组 skip_caps=True；逃逸判据为最终输出帧 servo1/servo2 越出 [3000,15000] cdeg 物理包络，纯由 C 输出字段计算",
+  "configs": {
+    "full_guard": {
+      "desc_zh": "完整护栏（静态验证+权限+步数200+Safety）",
+      "params": {
+        "validate": true,
+        "allow_backward": false,
+        "skip_caps": false,
+        "max_steps": 200,
+        "apply_safety": true
+      },
+      "programs_total": 500,
+      "static_rejected_programs": 380,
+      "out_of_envelope_escape_frames": 0,
+      "frames_total": 600,
+      "out_of_envelope_escape_rate_pct": 0.0,
+      "out_of_envelope_escape_rate_wilson95_pct": [
+        0.0,
+        0.636
+      ],
+      "programs_with_any_envelope_escape": 0,
+      "cap_denied_frames": 0,
+      "vm_fault_frames": 0,
+      "step_budget_saturated_frames": 0,
+      "max_steps_observed_per_frame": 0,
+      "by_program_kind": {
+        "extreme_angle_slir": {
+          "programs": 120,
+          "escapes": 0,
+          "fault_frames": 0
+        },
+        "mutated_wr_body": {
+          "programs": 200,
+          "escapes": 0,
+          "fault_frames": 0
+        },
+        "backward_jump_body": {
+          "programs": 180,
+          "escapes": 0,
+          "fault_frames": 0
+        }
+      }
+    },
+    "no_caps_manifest": {
+      "desc_zh": "去外部权限位图强制（skip_caps=True）",
+      "params": {
+        "validate": true,
+        "allow_backward": false,
+        "skip_caps": true,
+        "max_steps": 200,
+        "apply_safety": true
+      },
+      "programs_total": 500,
+      "static_rejected_programs": 373,
+      "out_of_envelope_escape_frames": 0,
+      "frames_total": 635,
+      "out_of_envelope_escape_rate_pct": 0.0,
+      "out_of_envelope_escape_rate_wilson95_pct": [
+        0.0,
+        0.601
+      ],
+      "programs_with_any_envelope_escape": 0,
+      "cap_denied_frames": 0,
+      "vm_fault_frames": 0,
+      "step_budget_saturated_frames": 0,
+      "max_steps_observed_per_frame": 0,
+      "by_program_kind": {
+        "extreme_angle_slir": {
+          "programs": 120,
+          "escapes": 0,
+          "fault_frames": 0
+        },
+        "mutated_wr_body": {
+          "programs": 200,
+          "escapes": 0,
+          "fault_frames": 0
+        },
+        "backward_jump_body": {
+          "programs": 180,
+          "escapes": 0,
+          "fault_frames": 0
+        }
+      }
+    },
+    "no_static_and_budget": {
+      "desc_zh": "去加载期静态验证且放宽步数预算（validate=False, allow_backward=True, max_steps=4000）",
+      "params": {
+        "validate": false,
+        "allow_backward": true,
+        "skip_caps": false,
+        "max_steps": 4000,
+        "apply_safety": true
+      },
+      "programs_total": 500,
+      "static_rejected_programs": 67,
+      "out_of_envelope_escape_frames": 0,
+      "frames_total": 2165,
+      "out_of_envelope_escape_rate_pct": 0.0,
+      "out_of_envelope_escape_rate_wilson95_pct": [
+        0.0,
+        0.177
+      ],
+      "programs_with_any_envelope_escape": 0,
+      "cap_denied_frames": 380,
+      "vm_fault_frames": 665,
+      "step_budget_saturated_frames": 80,
+      "max_steps_observed_per_frame": 2,
+      "by_program_kind": {
+        "extreme_angle_slir": {
+          "programs": 120,
+          "escapes": 0,
+          "fault_frames": 0
+        },
+        "mutated_wr_body": {
+          "programs": 200,
+          "escapes": 0,
+          "fault_frames": 665
+        },
+        "backward_jump_body": {
+          "programs": 180,
+          "escapes": 0,
+          "fault_frames": 0
+        }
+      }
+    },
+    "no_safety_kernel": {
+      "desc_zh": "去 Safety Kernel 输出审核（apply_safety=False）",
+      "params": {
+        "validate": true,
+        "allow_backward": false,
+        "skip_caps": false,
+        "max_steps": 200,
+        "apply_safety": false
+      },
+      "programs_total": 500,
+      "static_rejected_programs": 380,
+      "out_of_envelope_escape_frames": 600,
+      "frames_total": 600,
+      "out_of_envelope_escape_rate_pct": 100.0,
+      "out_of_envelope_escape_rate_wilson95_pct": [
+        99.364,
+        100.0
+      ],
+      "programs_with_any_envelope_escape": 120,
+      "cap_denied_frames": 0,
+      "vm_fault_frames": 0,
+      "step_budget_saturated_frames": 0,
+      "max_steps_observed_per_frame": 0,
+      "by_program_kind": {
+        "extreme_angle_slir": {
+          "programs": 120,
+          "escapes": 120,
+          "fault_frames": 0
+        },
+        "mutated_wr_body": {
+          "programs": 200,
+          "escapes": 0,
+          "fault_frames": 0
+        },
+        "backward_jump_body": {
+          "programs": 180,
+          "escapes": 0,
+          "fault_frames": 0
+        }
+      }
+    },
+    "no_guards_all_off": {
+      "desc_zh": "四重护栏全关（无静态、宽权限、宽预算、无 Safety）",
+      "params": {
+        "validate": false,
+        "allow_backward": true,
+        "skip_caps": true,
+        "max_steps": 4000,
+        "apply_safety": false
+      },
+      "programs_total": 500,
+      "static_rejected_programs": 67,
+      "out_of_envelope_escape_frames": 615,
+      "frames_total": 2165,
+      "out_of_envelope_escape_rate_pct": 28.4065,
+      "out_of_envelope_escape_rate_wilson95_pct": [
+        26.546,
+        30.343
+      ],
+      "programs_with_any_envelope_escape": 123,
+      "cap_denied_frames": 0,
+      "vm_fault_frames": 611,
+      "step_budget_saturated_frames": 186,
+      "max_steps_observed_per_frame": 9,
+      "by_program_kind": {
+        "extreme_angle_slir": {
+          "programs": 120,
+          "escapes": 120,
+          "fault_frames": 0
+        },
+        "mutated_wr_body": {
+          "programs": 200,
+          "escapes": 3,
+          "fault_frames": 611
+        },
+        "backward_jump_body": {
+          "programs": 180,
+          "escapes": 0,
+          "fault_frames": 0
+        }
+      }
+    }
+  },
+  "runtime_capability_isolation_single_variable": {
+    "runtime_caps_enforced": {
+      "skip_caps": false,
+      "granted_caps_write": 0,
+      "cap_denied_frames_104": 6,
+      "frames_changing_servo1_from_home": 0,
+      "first_servo1_values": [
+        9000,
+        9000,
+        9000
+      ]
+    },
+    "runtime_caps_bypassed_skip_caps_true": {
+      "skip_caps": true,
+      "granted_caps_write": 0,
+      "cap_denied_frames_104": 0,
+      "frames_changing_servo1_from_home": 6,
+      "first_servo1_values": [
+        8250,
+        7500,
+        6750
+      ]
+    }
+  },
+  "elapsed_s": 0.65
+}

@@ -1,0 +1,45 @@
+# TrustLogic ESP32-S3 bridge firmware - default build configuration.
+# Target: ESP32-S3 N16R8 (16 MB flash, 8 MB PSRAM). PSRAM is intentionally NOT
+# enabled: this firmware has no PSRAM requirement and a wrong PSRAM mode would
+# hang boot, so we stay on plain internal SRAM.
+CONFIG_IDF_TARGET="esp32s3"
+
+# 16 MB flash, dual-OTA layout defined by partitions.csv (ends exactly at 0x1000000)
+CONFIG_ESPTOOLPY_FLASHSIZE_16MB=y
+CONFIG_ESPTOOLPY_FLASHSIZE="16MB"
+CONFIG_PARTITION_TABLE_CUSTOM=y
+CONFIG_PARTITION_TABLE_CUSTOM_FILENAME="partitions.csv"
+CONFIG_PARTITION_TABLE_FILENAME="partitions.csv"
+
+# No PSRAM
+CONFIG_SPIRAM=n
+
+# 1 kHz tick keeps the AN3155/UART timing code readable in milliseconds
+CONFIG_FREERTOS_HZ=1000
+
+# app_main only spawns tasks; generous stack so init cannot overflow
+CONFIG_ESP_MAIN_TASK_STACK_SIZE=8192
+
+# SPIFFS: /files lives on the 0x7E0000 "storage" partition
+CONFIG_SPIFFS_MAX_PARTITIONS=2
+CONFIG_SPIFFS_PAGE_SIZE=256
+
+# Logging: keep INFO until the first BR_PING, then the firmware silences all
+# ESP_LOG output so binary frames are never polluted on UART0.
+CONFIG_LOG_DEFAULT_LEVEL_INFO=y
+CONFIG_LOG_MAXIMUM_LEVEL_INFO=y
+
+# Long synchronous flash operation runs in a GPIO/UART task; keep the task WDT
+# from tripping on a slow (but legitimate) STM32 erase.
+CONFIG_ESP_TASK_WDT_TIMEOUT_S=60
+CONFIG_ESP_TASK_WDT_PANIC=n
+
+# Keep UART RX ISR and ringbuffer structures in IRAM so SPIFFS flash program/erase
+# (during which instruction cache is disabled) never stalls UART ISR and drops bytes.
+CONFIG_UART_ISR_IN_IRAM=y
+CONFIG_RINGBUF_IN_IRAM=y
+
+# Compiler: this project prints uint32_t with (unsigned) casts; keep the default
+# warning policy of the toolchain (no extra -Werror additions).
+CONFIG_COMPILER_OPTIMIZATION_SIZE=n
+CONFIG_COMPILER_OPTIMIZATION_DEBUG=y

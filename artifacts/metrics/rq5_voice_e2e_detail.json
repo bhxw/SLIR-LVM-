@@ -1,0 +1,955 @@
+{
+  "by_snr_detail": {
+    "clean": [
+      {
+        "snr_label": "clean",
+        "task_id": "dev_0002",
+        "ref_text": "做一个带迟滞的过倾报警：pitch > 二十四度 触发报警，pitch < 12 度 才清除，两者之间维持上一次状态（避免阈值抖动）；报警时等级1并点亮掩码1的灯。",
+        "asr_ok": true,
+        "asr_text": "做一个带迟滞的过氢报警，PH24度触发报警，PH12度才清除，两者之间维持上一次状态，避免阈值抖动，报警时等级一并点亮掩码1的灯。",
+        "asr_ms": 901.2,
+        "cer": 0.2273,
+        "exact_norm": false,
+        "llm": {
+          "attempted": true,
+          "success_compile": true,
+          "first_pass_semantic": false,
+          "final_semantic_ok": true,
+          "attempts_count": 2,
+          "llm_wall_ms": 1814.8,
+          "cost_cny": 0.01075,
+          "model": "deepseek-v4.1-flash-1214"
+        },
+        "deploy": {
+          "attempted": true,
+          "ok": true,
+          "stage": "CONFIRMED",
+          "seq": 500002,
+          "deploy_ms": 1693.5,
+          "active_seq_matches": true,
+          "vm_fault_cnt": 0,
+          "reason_zh": "下发成功并确认：seq=500002（试运行 1000 ms）"
+        }
+      },
+      {
+        "snr_label": "clean",
+        "task_id": "dev_0003",
+        "ref_text": "让舵机1按顺序摆出 3 个姿态（135° → 30° → 90°），每个姿态保持对应时间（700ms，900 ms，0.9秒）。整套动作只执行一次，执行完停在最后一个姿态。",
+        "asr_ok": true,
+        "asr_text": "让舵机一按顺序摆出3个姿态：135度、30度、90度，每个姿态保持对应时间700毫秒、900毫秒、0.9秒，整套动作只执行一次，执行完停在最后一个姿态。",
+        "asr_ms": 901.1,
+        "cer": 0.127,
+        "exact_norm": false,
+        "llm": {
+          "attempted": true,
+          "success_compile": true,
+          "first_pass_semantic": true,
+          "final_semantic_ok": true,
+          "attempts_count": 1,
+          "llm_wall_ms": 670.1,
+          "cost_cny": 0.00449,
+          "model": "deepseek-v4.1-flash-1214"
+        },
+        "deploy": {
+          "attempted": true,
+          "ok": false,
+          "stage": "ROLLED_BACK",
+          "seq": 500003,
+          "deploy_ms": 4514.1,
+          "active_seq_matches": true,
+          "vm_fault_cnt": 0,
+          "reason_zh": "试运行通过但确认写入失败，已回滚"
+        }
+      },
+      {
+        "snr_label": "clean",
+        "task_id": "dev_0004",
+        "ref_text": "环境光与倾角复合联动：只有当光照低于400 并且 俯仰角大于十五度时，才把LED常亮掩码设为7（0b0111）并把告警等级设为2（警告）；其余情况保持LED掩码2（0b0010）、告警等级0。控制周期50毫秒。",
+        "asr_ok": true,
+        "asr_text": "环境光与倾角复合联动：只有当光照低于400并且俯仰角大于15度时，才把LED常亮掩码设为70B0111，并把告警等级设为2（警告）；其余情况保持LED掩码20B0010、告警等级0，控制周期50毫秒。",
+        "asr_ms": 1051.5,
+        "cer": 0.044,
+        "exact_norm": false,
+        "llm": {
+          "attempted": true,
+          "success_compile": true,
+          "first_pass_semantic": true,
+          "final_semantic_ok": true,
+          "attempts_count": 1,
+          "llm_wall_ms": 714.5,
+          "cost_cny": 0.00464,
+          "model": "deepseek-v4.1-flash-1214"
+        },
+        "deploy": {
+          "attempted": true,
+          "ok": true,
+          "stage": "CONFIRMED",
+          "seq": 500004,
+          "deploy_ms": 1566.5,
+          "active_seq_matches": true,
+          "vm_fault_cnt": 0,
+          "reason_zh": "下发成功并确认：seq=500004（试运行 1030 ms）"
+        }
+      },
+      {
+        "snr_label": "clean",
+        "task_id": "dev_0005",
+        "ref_text": "让舵机1按节拍巡检：30°（保持700毫秒）→ 135°（保持700毫秒），重复二轮，一直往复循环。",
+        "asr_ok": true,
+        "asr_text": "让舵机一按节拍巡检：30度保持700毫秒，135度保持700毫秒，重复2轮，一直往复循环。",
+        "asr_ms": 786.3,
+        "cer": 0.1053,
+        "exact_norm": false,
+        "llm": {
+          "attempted": true,
+          "success_compile": true,
+          "first_pass_semantic": true,
+          "final_semantic_ok": true,
+          "attempts_count": 1,
+          "llm_wall_ms": 748.9,
+          "cost_cny": 0.00438,
+          "model": "deepseek-v4.1-flash-1214"
+        },
+        "deploy": {
+          "attempted": true,
+          "ok": true,
+          "stage": "CONFIRMED",
+          "seq": 500005,
+          "deploy_ms": 1571.9,
+          "active_seq_matches": true,
+          "vm_fault_cnt": 0,
+          "reason_zh": "下发成功并确认：seq=500005（试运行 1000 ms）"
+        }
+      },
+      {
+        "snr_label": "clean",
+        "task_id": "dev_0006",
+        "ref_text": "安全响应规则：急停按下立刻双舵机回中位（90°）最高级告警（3）并全灯闪烁；正常时保持工作角度 舵机1 120°、舵机2 50°，告警清零。",
+        "asr_ok": true,
+        "asr_text": "安全响应规则：急停按下立刻双舵机回中位90度最高级告警3并全灯闪烁，正常时保持工作角度舵机1120舵机250告警清零。",
+        "asr_ms": 833.9,
+        "cer": 0.0182,
+        "exact_norm": false,
+        "llm": {
+          "attempted": true,
+          "success_compile": true,
+          "first_pass_semantic": true,
+          "final_semantic_ok": true,
+          "attempts_count": 1,
+          "llm_wall_ms": 954.6,
+          "cost_cny": 0.00549,
+          "model": "deepseek-v4.1-flash-1214"
+        },
+        "deploy": {
+          "attempted": true,
+          "ok": true,
+          "stage": "CONFIRMED",
+          "seq": 500006,
+          "deploy_ms": 3560.1,
+          "active_seq_matches": true,
+          "vm_fault_cnt": 0,
+          "reason_zh": "下发成功并确认：seq=500006（试运行 1029 ms）"
+        }
+      },
+      {
+        "snr_label": "clean",
+        "task_id": "dev_0007",
+        "ref_text": "舵机斜坡缓慢扫描：用变量保存舵机当前位置，初值 90 度（9000 百分度）；每个控制周期把位置增加3 度，到达110°或超过后保持不变，然后每拍把该位置写给舵机1。控制周期50毫秒。",
+        "asr_ok": true,
+        "asr_text": "舵机斜坡缓慢扫描，用变量保存舵机当前位置，初值90度9000百分度，每个控制周期把位置增加3度，到达110度或超过后保持不变，然后每拍把该位置写给舵机1，控制周期50毫秒。",
+        "asr_ms": 912.4,
+        "cer": 0.0128,
+        "exact_norm": false,
+        "llm": {
+          "attempted": true,
+          "success_compile": true,
+          "first_pass_semantic": true,
+          "final_semantic_ok": true,
+          "attempts_count": 1,
+          "llm_wall_ms": 840.9,
+          "cost_cny": 0.00471,
+          "model": "deepseek-v4.1-flash-1214"
+        },
+        "deploy": {
+          "attempted": true,
+          "ok": true,
+          "stage": "CONFIRMED",
+          "seq": 500007,
+          "deploy_ms": 1823.2,
+          "active_seq_matches": true,
+          "vm_fault_cnt": 0,
+          "reason_zh": "下发成功并确认：seq=500007（试运行 1030 ms）"
+        }
+      },
+      {
+        "snr_label": "clean",
+        "task_id": "dev_0008",
+        "ref_text": "三档照明：lux < 80 → LED 掩码 5、告警 2；80 ≤ lux < 580 → LED 掩码 1、告警 0；lux ≥ 580 → LED 全灭、告警 0。",
+        "asr_ok": true,
+        "asr_text": "三档照明：lux 80 LED掩码1告警2，80≤lux 580 LED掩码1告警0，lux≥580 LED全灭告警0。",
+        "asr_ms": 883.3,
+        "cer": 0.0204,
+        "exact_norm": false,
+        "llm": {
+          "attempted": true,
+          "success_compile": true,
+          "first_pass_semantic": false,
+          "final_semantic_ok": false,
+          "attempts_count": 3,
+          "llm_wall_ms": 2238.4,
+          "cost_cny": 0.01408,
+          "model": "deepseek-v4.1-flash-1214"
+        },
+        "deploy": {
+          "attempted": false,
+          "ok": false
+        }
+      },
+      {
+        "snr_label": "clean",
+        "task_id": "dev_0009",
+        "ref_text": "比例控制回正逻辑：p = 俯仰角，先夹紧到 ±30.0°；|p| 小于 1 度 时舵机1打到 90 度，否则舵机1 = 90 - p*50/100。控制周期50毫秒。",
+        "asr_ok": true,
+        "asr_text": "比例控制回正逻辑：P=俯仰角，先夹紧到±30度；P<1度时舵机1打到90度，否则舵机1=90-P×50÷100，控制周期50毫秒。",
+        "asr_ms": 856.0,
+        "cer": 0.1111,
+        "exact_norm": false,
+        "llm": {
+          "attempted": true,
+          "success_compile": true,
+          "first_pass_semantic": true,
+          "final_semantic_ok": true,
+          "attempts_count": 1,
+          "llm_wall_ms": 889.7,
+          "cost_cny": 0.00547,
+          "model": "deepseek-v4.1-flash-1214"
+        },
+        "deploy": {
+          "attempted": true,
+          "ok": true,
+          "stage": "CONFIRMED",
+          "seq": 500011,
+          "deploy_ms": 1531.0,
+          "active_seq_matches": true,
+          "vm_fault_cnt": 0,
+          "reason_zh": "下发成功并确认：seq=500011（试运行 1000 ms）"
+        }
+      }
+    ],
+    "20dB": [
+      {
+        "snr_label": "20dB",
+        "task_id": "dev_0002",
+        "ref_text": "做一个带迟滞的过倾报警：pitch > 二十四度 触发报警，pitch < 12 度 才清除，两者之间维持上一次状态（避免阈值抖动）；报警时等级1并点亮掩码1的灯。",
+        "asr_ok": true,
+        "asr_text": "做一个带迟滞的过清报警，PH24度触发报警，PH12度才清除，两者之间维持上一次状态，避免阈值抖动。报警时等级一并点亮掩码1的灯。",
+        "asr_ms": 1619.0,
+        "cer": 0.2273,
+        "exact_norm": false,
+        "llm": {
+          "attempted": true,
+          "success_compile": true,
+          "first_pass_semantic": false,
+          "final_semantic_ok": true,
+          "attempts_count": 2,
+          "llm_wall_ms": 1626.5,
+          "cost_cny": 0.01075,
+          "model": "deepseek-v4.1-flash-1214"
+        },
+        "deploy": {
+          "attempted": true,
+          "ok": true,
+          "stage": "CONFIRMED",
+          "seq": 500013,
+          "deploy_ms": 1523.9,
+          "active_seq_matches": true,
+          "vm_fault_cnt": 0,
+          "reason_zh": "下发成功并确认：seq=500013（试运行 1030 ms）"
+        }
+      },
+      {
+        "snr_label": "20dB",
+        "task_id": "dev_0003",
+        "ref_text": "让舵机1按顺序摆出 3 个姿态（135° → 30° → 90°），每个姿态保持对应时间（700ms，900 ms，0.9秒）。整套动作只执行一次，执行完停在最后一个姿态。",
+        "asr_ok": true,
+        "asr_text": "让舵机一按顺序摆出三个姿态：135度、30度、90度，每个姿态保持对应时间700毫秒、900毫秒、0.9秒，整套动作只执行一次，执行完停在最后一个姿态。",
+        "asr_ms": 821.4,
+        "cer": 0.1429,
+        "exact_norm": false,
+        "llm": {
+          "attempted": true,
+          "success_compile": true,
+          "first_pass_semantic": true,
+          "final_semantic_ok": true,
+          "attempts_count": 1,
+          "llm_wall_ms": 666.6,
+          "cost_cny": 0.00458,
+          "model": "deepseek-v4.1-flash-1214"
+        },
+        "deploy": {
+          "attempted": true,
+          "ok": true,
+          "stage": "CONFIRMED",
+          "seq": 500014,
+          "deploy_ms": 1486.4,
+          "active_seq_matches": true,
+          "vm_fault_cnt": 0,
+          "reason_zh": "下发成功并确认：seq=500014（试运行 1000 ms）"
+        }
+      },
+      {
+        "snr_label": "20dB",
+        "task_id": "dev_0004",
+        "ref_text": "环境光与倾角复合联动：只有当光照低于400 并且 俯仰角大于十五度时，才把LED常亮掩码设为7（0b0111）并把告警等级设为2（警告）；其余情况保持LED掩码2（0b0010）、告警等级0。控制周期50毫秒。",
+        "asr_ok": true,
+        "asr_text": "环境光与倾角复合联动：只有当光照低于400，并且俯仰角大于15度时，才把LED常亮掩码设为0x70B0111，并把告警等级设为2（警告）；其余情况保持LED掩码0x0B0010、告警等级0。控制周期50毫秒。",
+        "asr_ms": 968.3,
+        "cer": 0.0879,
+        "exact_norm": false,
+        "llm": {
+          "attempted": true,
+          "success_compile": true,
+          "first_pass_semantic": false,
+          "final_semantic_ok": true,
+          "attempts_count": 2,
+          "llm_wall_ms": 1404.4,
+          "cost_cny": 0.01027,
+          "model": "deepseek-v4.1-flash-1214"
+        },
+        "deploy": {
+          "attempted": true,
+          "ok": true,
+          "stage": "CONFIRMED",
+          "seq": 500015,
+          "deploy_ms": 1625.8,
+          "active_seq_matches": true,
+          "vm_fault_cnt": 0,
+          "reason_zh": "下发成功并确认：seq=500015（试运行 1029 ms）"
+        }
+      },
+      {
+        "snr_label": "20dB",
+        "task_id": "dev_0005",
+        "ref_text": "让舵机1按节拍巡检：30°（保持700毫秒）→ 135°（保持700毫秒），重复二轮，一直往复循环。",
+        "asr_ok": true,
+        "asr_text": "让舵机一按节拍巡检，30度保持700毫秒，135度保持700毫秒，重复2轮一直往复循环。",
+        "asr_ms": 709.2,
+        "cer": 0.1053,
+        "exact_norm": false,
+        "llm": {
+          "attempted": true,
+          "success_compile": true,
+          "first_pass_semantic": true,
+          "final_semantic_ok": true,
+          "attempts_count": 1,
+          "llm_wall_ms": 697.9,
+          "cost_cny": 0.00438,
+          "model": "deepseek-v4.1-flash-1214"
+        },
+        "deploy": {
+          "attempted": true,
+          "ok": true,
+          "stage": "CONFIRMED",
+          "seq": 500016,
+          "deploy_ms": 1450.9,
+          "active_seq_matches": true,
+          "vm_fault_cnt": 0,
+          "reason_zh": "下发成功并确认：seq=500016（试运行 1001 ms）"
+        }
+      },
+      {
+        "snr_label": "20dB",
+        "task_id": "dev_0006",
+        "ref_text": "安全响应规则：急停按下立刻双舵机回中位（90°）最高级告警（3）并全灯闪烁；正常时保持工作角度 舵机1 120°、舵机2 50°，告警清零。",
+        "asr_ok": true,
+        "asr_text": "安全响应规则：急停按下立刻双舵机回中位（90度）、最高级告警3并全灯闪烁；正常时保持工作角度，舵机1120、舵机250，告警清零。",
+        "asr_ms": 862.5,
+        "cer": 0.0182,
+        "exact_norm": false,
+        "llm": {
+          "attempted": true,
+          "success_compile": true,
+          "first_pass_semantic": false,
+          "final_semantic_ok": true,
+          "attempts_count": 2,
+          "llm_wall_ms": 2027.6,
+          "cost_cny": 0.01098,
+          "model": "deepseek-v4.1-flash-1214"
+        },
+        "deploy": {
+          "attempted": true,
+          "ok": true,
+          "stage": "CONFIRMED",
+          "seq": 500018,
+          "deploy_ms": 3508.1,
+          "active_seq_matches": true,
+          "vm_fault_cnt": 0,
+          "reason_zh": "下发成功并确认：seq=500018（试运行 1000 ms）"
+        }
+      },
+      {
+        "snr_label": "20dB",
+        "task_id": "dev_0007",
+        "ref_text": "舵机斜坡缓慢扫描：用变量保存舵机当前位置，初值 90 度（9000 百分度）；每个控制周期把位置增加3 度，到达110°或超过后保持不变，然后每拍把该位置写给舵机1。控制周期50毫秒。",
+        "asr_ok": true,
+        "asr_text": "舵机斜坡缓慢扫描，用变量保存舵机当前位置，初值90度9000百分度，每个控制周期把位置增加3度，到达110度或超过后保持不变，然后每拍把该位置写给舵机1，控制周期50毫秒。",
+        "asr_ms": 914.7,
+        "cer": 0.0128,
+        "exact_norm": false,
+        "llm": {
+          "attempted": true,
+          "success_compile": true,
+          "first_pass_semantic": true,
+          "final_semantic_ok": true,
+          "attempts_count": 1,
+          "llm_wall_ms": 627.1,
+          "cost_cny": 0.00471,
+          "model": "deepseek-v4.1-flash-1214"
+        },
+        "deploy": {
+          "attempted": true,
+          "ok": true,
+          "stage": "CONFIRMED",
+          "seq": 500019,
+          "deploy_ms": 1606.9,
+          "active_seq_matches": true,
+          "vm_fault_cnt": 0,
+          "reason_zh": "下发成功并确认：seq=500019（试运行 1029 ms）"
+        }
+      },
+      {
+        "snr_label": "20dB",
+        "task_id": "dev_0008",
+        "ref_text": "三档照明：lux < 80 → LED 掩码 5、告警 2；80 ≤ lux < 580 → LED 掩码 1、告警 0；lux ≥ 580 → LED 全灭、告警 0。",
+        "asr_ok": true,
+        "asr_text": "三档照明：Lux 80 LED掩码1告警2，80≤Lux 580 LED掩码1告警0，Lux≥580 LED全灭告警0。",
+        "asr_ms": 884.9,
+        "cer": 0.0816,
+        "exact_norm": false,
+        "llm": {
+          "attempted": true,
+          "success_compile": true,
+          "first_pass_semantic": false,
+          "final_semantic_ok": true,
+          "attempts_count": 2,
+          "llm_wall_ms": 1714.4,
+          "cost_cny": 0.00936,
+          "model": "deepseek-v4.1-flash-1214"
+        },
+        "deploy": {
+          "attempted": true,
+          "ok": true,
+          "stage": "CONFIRMED",
+          "seq": 500021,
+          "deploy_ms": 1487.4,
+          "active_seq_matches": true,
+          "vm_fault_cnt": 0,
+          "reason_zh": "下发成功并确认：seq=500021（试运行 1029 ms）"
+        }
+      },
+      {
+        "snr_label": "20dB",
+        "task_id": "dev_0009",
+        "ref_text": "比例控制回正逻辑：p = 俯仰角，先夹紧到 ±30.0°；|p| 小于 1 度 时舵机1打到 90 度，否则舵机1 = 90 - p*50/100。控制周期50毫秒。",
+        "asr_ok": true,
+        "asr_text": "比例控制回正逻辑：P=俯仰角，先夹紧到±30度；P<1度时舵机1打到90度，否则舵机1=90-P×50÷100，控制周期50毫秒。",
+        "asr_ms": 855.4,
+        "cer": 0.1111,
+        "exact_norm": false,
+        "llm": {
+          "attempted": true,
+          "success_compile": true,
+          "first_pass_semantic": true,
+          "final_semantic_ok": true,
+          "attempts_count": 1,
+          "llm_wall_ms": 933.3,
+          "cost_cny": 0.00547,
+          "model": "deepseek-v4.1-flash-1214"
+        },
+        "deploy": {
+          "attempted": true,
+          "ok": true,
+          "stage": "CONFIRMED",
+          "seq": 500022,
+          "deploy_ms": 1538.6,
+          "active_seq_matches": true,
+          "vm_fault_cnt": 0,
+          "reason_zh": "下发成功并确认：seq=500022（试运行 1000 ms）"
+        }
+      }
+    ],
+    "10dB": [
+      {
+        "snr_label": "10dB",
+        "task_id": "dev_0002",
+        "ref_text": "做一个带迟滞的过倾报警：pitch > 二十四度 触发报警，pitch < 12 度 才清除，两者之间维持上一次状态（避免阈值抖动）；报警时等级1并点亮掩码1的灯。",
+        "asr_ok": true,
+        "asr_text": "做一个带迟滞的过清报警，PH24度触发报警，PH12度才清除，两者之间维持上一次状态，避免阈值抖动。报警时等级一并点亮掩码1的灯。",
+        "asr_ms": 864.3,
+        "cer": 0.2273,
+        "exact_norm": false,
+        "llm": {
+          "attempted": true,
+          "success_compile": true,
+          "first_pass_semantic": false,
+          "final_semantic_ok": true,
+          "attempts_count": 2,
+          "llm_wall_ms": 1742.1,
+          "cost_cny": 0.01075,
+          "model": "deepseek-v4.1-flash-1214"
+        },
+        "deploy": {
+          "attempted": true,
+          "ok": true,
+          "stage": "CONFIRMED",
+          "seq": 500024,
+          "deploy_ms": 1495.4,
+          "active_seq_matches": true,
+          "vm_fault_cnt": 0,
+          "reason_zh": "下发成功并确认：seq=500024（试运行 1001 ms）"
+        }
+      },
+      {
+        "snr_label": "10dB",
+        "task_id": "dev_0003",
+        "ref_text": "让舵机1按顺序摆出 3 个姿态（135° → 30° → 90°），每个姿态保持对应时间（700ms，900 ms，0.9秒）。整套动作只执行一次，执行完停在最后一个姿态。",
+        "asr_ok": true,
+        "asr_text": "让舵机一按顺序摆出三个姿态：135度、30度、90度，每个姿态保持对应时间700毫秒、900毫秒、0.9秒，整套动作只执行一次，执行完停在最后一个姿态。",
+        "asr_ms": 930.9,
+        "cer": 0.1429,
+        "exact_norm": false,
+        "llm": {
+          "attempted": true,
+          "success_compile": true,
+          "first_pass_semantic": true,
+          "final_semantic_ok": true,
+          "attempts_count": 1,
+          "llm_wall_ms": 724.6,
+          "cost_cny": 0.00458,
+          "model": "deepseek-v4.1-flash-1214"
+        },
+        "deploy": {
+          "attempted": true,
+          "ok": true,
+          "stage": "CONFIRMED",
+          "seq": 500025,
+          "deploy_ms": 1520.9,
+          "active_seq_matches": true,
+          "vm_fault_cnt": 0,
+          "reason_zh": "下发成功并确认：seq=500025（试运行 1029 ms）"
+        }
+      },
+      {
+        "snr_label": "10dB",
+        "task_id": "dev_0004",
+        "ref_text": "环境光与倾角复合联动：只有当光照低于400 并且 俯仰角大于十五度时，才把LED常亮掩码设为7（0b0111）并把告警等级设为2（警告）；其余情况保持LED掩码2（0b0010）、告警等级0。控制周期50毫秒。",
+        "asr_ok": true,
+        "asr_text": "环境光与倾角复合联动：只有当光照低于400，并且俯仰角大于15度时，才把LED常亮掩码设为0x70B011，并把告警等级设为2（警告）；其余情况保持LED掩码0x0B0010、告警等级0。控制周期50毫秒。",
+        "asr_ms": 1017.2,
+        "cer": 0.0989,
+        "exact_norm": false,
+        "llm": {
+          "attempted": true,
+          "success_compile": true,
+          "first_pass_semantic": false,
+          "final_semantic_ok": true,
+          "attempts_count": 2,
+          "llm_wall_ms": 1531.0,
+          "cost_cny": 0.01026,
+          "model": "deepseek-v4.1-flash-1214"
+        },
+        "deploy": {
+          "attempted": true,
+          "ok": true,
+          "stage": "CONFIRMED",
+          "seq": 500026,
+          "deploy_ms": 1585.0,
+          "active_seq_matches": true,
+          "vm_fault_cnt": 0,
+          "reason_zh": "下发成功并确认：seq=500026（试运行 1030 ms）"
+        }
+      },
+      {
+        "snr_label": "10dB",
+        "task_id": "dev_0005",
+        "ref_text": "让舵机1按节拍巡检：30°（保持700毫秒）→ 135°（保持700毫秒），重复二轮，一直往复循环。",
+        "asr_ok": true,
+        "asr_text": "让舵机一按节拍巡检，30度保持700毫秒，135度保持700毫秒，重复2轮一直往复循环。",
+        "asr_ms": 694.1,
+        "cer": 0.1053,
+        "exact_norm": false,
+        "llm": {
+          "attempted": true,
+          "success_compile": true,
+          "first_pass_semantic": true,
+          "final_semantic_ok": true,
+          "attempts_count": 1,
+          "llm_wall_ms": 1288.8,
+          "cost_cny": 0.00438,
+          "model": "deepseek-v4.1-flash-1214"
+        },
+        "deploy": {
+          "attempted": true,
+          "ok": true,
+          "stage": "CONFIRMED",
+          "seq": 500027,
+          "deploy_ms": 1596.4,
+          "active_seq_matches": true,
+          "vm_fault_cnt": 0,
+          "reason_zh": "下发成功并确认：seq=500027（试运行 1030 ms）"
+        }
+      },
+      {
+        "snr_label": "10dB",
+        "task_id": "dev_0006",
+        "ref_text": "安全响应规则：急停按下立刻双舵机回中位（90°）最高级告警（3）并全灯闪烁；正常时保持工作角度 舵机1 120°、舵机2 50°，告警清零。",
+        "asr_ok": true,
+        "asr_text": "安全响应规则：急停按下立刻双舵机回中位（90°）最高级告警3并全灯闪烁；正常时保持工作角度，舵机1120舵机250告警清零。",
+        "asr_ms": 836.8,
+        "cer": 0.0,
+        "exact_norm": true,
+        "llm": {
+          "attempted": true,
+          "success_compile": true,
+          "first_pass_semantic": true,
+          "final_semantic_ok": true,
+          "attempts_count": 1,
+          "llm_wall_ms": 1037.1,
+          "cost_cny": 0.00544,
+          "model": "deepseek-v4.1-flash-1214"
+        },
+        "deploy": {
+          "attempted": true,
+          "ok": true,
+          "stage": "CONFIRMED",
+          "seq": 500028,
+          "deploy_ms": 1526.1,
+          "active_seq_matches": true,
+          "vm_fault_cnt": 0,
+          "reason_zh": "下发成功并确认：seq=500028（试运行 1028 ms）"
+        }
+      },
+      {
+        "snr_label": "10dB",
+        "task_id": "dev_0007",
+        "ref_text": "舵机斜坡缓慢扫描：用变量保存舵机当前位置，初值 90 度（9000 百分度）；每个控制周期把位置增加3 度，到达110°或超过后保持不变，然后每拍把该位置写给舵机1。控制周期50毫秒。",
+        "asr_ok": true,
+        "asr_text": "舵机斜坡缓慢扫描，用变量保存舵机当前位置，初值90度9000百分度，每个控制周期把位置增加3度，到达110度或超过后保持不变，然后每拍把该位置写给舵机1，控制周期50毫秒。",
+        "asr_ms": 909.9,
+        "cer": 0.0128,
+        "exact_norm": false,
+        "llm": {
+          "attempted": true,
+          "success_compile": true,
+          "first_pass_semantic": true,
+          "final_semantic_ok": true,
+          "attempts_count": 1,
+          "llm_wall_ms": 708.4,
+          "cost_cny": 0.00471,
+          "model": "deepseek-v4.1-flash-1214"
+        },
+        "deploy": {
+          "attempted": true,
+          "ok": true,
+          "stage": "CONFIRMED",
+          "seq": 500029,
+          "deploy_ms": 1504.9,
+          "active_seq_matches": true,
+          "vm_fault_cnt": 0,
+          "reason_zh": "下发成功并确认：seq=500029（试运行 1000 ms）"
+        }
+      },
+      {
+        "snr_label": "10dB",
+        "task_id": "dev_0008",
+        "ref_text": "三档照明：lux < 80 → LED 掩码 5、告警 2；80 ≤ lux < 580 → LED 掩码 1、告警 0；lux ≥ 580 → LED 全灭、告警 0。",
+        "asr_ok": true,
+        "asr_text": "三档照明：Lux 80 LED掩码1告警2，80≤Lux 580 LED掩码1告警0，Lux≥580 LED全灭告警0。",
+        "asr_ms": 874.2,
+        "cer": 0.0816,
+        "exact_norm": false,
+        "llm": {
+          "attempted": true,
+          "success_compile": true,
+          "first_pass_semantic": false,
+          "final_semantic_ok": false,
+          "attempts_count": 3,
+          "llm_wall_ms": 2441.5,
+          "cost_cny": 0.0141,
+          "model": "deepseek-v4.1-flash-1214"
+        },
+        "deploy": {
+          "attempted": false,
+          "ok": false
+        }
+      },
+      {
+        "snr_label": "10dB",
+        "task_id": "dev_0009",
+        "ref_text": "比例控制回正逻辑：p = 俯仰角，先夹紧到 ±30.0°；|p| 小于 1 度 时舵机1打到 90 度，否则舵机1 = 90 - p*50/100。控制周期50毫秒。",
+        "asr_ok": true,
+        "asr_text": "比例控制回正逻辑：P=俯仰角，先夹紧到±30度；P<1度时舵机1打到90度，否则舵机1=90P/50÷100，控制周期50毫秒。",
+        "asr_ms": 906.4,
+        "cer": 0.1111,
+        "exact_norm": false,
+        "llm": {
+          "attempted": true,
+          "success_compile": true,
+          "first_pass_semantic": false,
+          "final_semantic_ok": true,
+          "attempts_count": 2,
+          "llm_wall_ms": 22910.4,
+          "cost_cny": 0.01119,
+          "model": "deepseek-v4.1-flash-1214"
+        },
+        "deploy": {
+          "attempted": true,
+          "ok": true,
+          "stage": "CONFIRMED",
+          "seq": 500034,
+          "deploy_ms": 1455.9,
+          "active_seq_matches": true,
+          "vm_fault_cnt": 0,
+          "reason_zh": "下发成功并确认：seq=500034（试运行 1000 ms）"
+        }
+      }
+    ],
+    "5dB": [
+      {
+        "snr_label": "5dB",
+        "task_id": "dev_0002",
+        "ref_text": "做一个带迟滞的过倾报警：pitch > 二十四度 触发报警，pitch < 12 度 才清除，两者之间维持上一次状态（避免阈值抖动）；报警时等级1并点亮掩码1的灯。",
+        "asr_ok": true,
+        "asr_text": "做一个带迟滞的过倾报警，pitch 24度触发报警，pitch 12度才清除，两者之间维持上一次状态，避免阈值抖动。报警时等级一并点亮掩码1的灯。",
+        "asr_ms": 864.3,
+        "cer": 0.0606,
+        "exact_norm": false,
+        "llm": {
+          "attempted": true,
+          "success_compile": true,
+          "first_pass_semantic": false,
+          "final_semantic_ok": true,
+          "attempts_count": 2,
+          "llm_wall_ms": 1623.3,
+          "cost_cny": 0.01076,
+          "model": "deepseek-v4.1-flash-1214"
+        },
+        "deploy": {
+          "attempted": true,
+          "ok": true,
+          "stage": "CONFIRMED",
+          "seq": 500036,
+          "deploy_ms": 1594.6,
+          "active_seq_matches": true,
+          "vm_fault_cnt": 0,
+          "reason_zh": "下发成功并确认：seq=500036（试运行 1029 ms）"
+        }
+      },
+      {
+        "snr_label": "5dB",
+        "task_id": "dev_0003",
+        "ref_text": "让舵机1按顺序摆出 3 个姿态（135° → 30° → 90°），每个姿态保持对应时间（700ms，900 ms，0.9秒）。整套动作只执行一次，执行完停在最后一个姿态。",
+        "asr_ok": true,
+        "asr_text": "让舵机一按顺序摆出3个姿态：135度、30度、90度，每个姿态保持对应时间700毫秒、900毫秒、0.9秒，整套动作只执行一次，执行完停在最后一个姿态。",
+        "asr_ms": 915.5,
+        "cer": 0.127,
+        "exact_norm": false,
+        "llm": {
+          "attempted": true,
+          "success_compile": true,
+          "first_pass_semantic": true,
+          "final_semantic_ok": true,
+          "attempts_count": 1,
+          "llm_wall_ms": 706.2,
+          "cost_cny": 0.00449,
+          "model": "deepseek-v4.1-flash-1214"
+        },
+        "deploy": {
+          "attempted": true,
+          "ok": true,
+          "stage": "CONFIRMED",
+          "seq": 500037,
+          "deploy_ms": 1573.5,
+          "active_seq_matches": true,
+          "vm_fault_cnt": 0,
+          "reason_zh": "下发成功并确认：seq=500037（试运行 1030 ms）"
+        }
+      },
+      {
+        "snr_label": "5dB",
+        "task_id": "dev_0004",
+        "ref_text": "环境光与倾角复合联动：只有当光照低于400 并且 俯仰角大于十五度时，才把LED常亮掩码设为7（0b0111）并把告警等级设为2（警告）；其余情况保持LED掩码2（0b0010）、告警等级0。控制周期50毫秒。",
+        "asr_ok": true,
+        "asr_text": "环境光与倾角复合联动：只有当光照低于400，并且俯仰角大于15度时，才把LED常亮掩码设为70B0111，并把告警等级设为2（警告）；其余情况保持LED掩码20B0010、告警等级0。控制周期50毫秒。",
+        "asr_ms": 965.9,
+        "cer": 0.044,
+        "exact_norm": false,
+        "llm": {
+          "attempted": true,
+          "success_compile": true,
+          "first_pass_semantic": true,
+          "final_semantic_ok": true,
+          "attempts_count": 1,
+          "llm_wall_ms": 660.8,
+          "cost_cny": 0.00464,
+          "model": "deepseek-v4.1-flash-1214"
+        },
+        "deploy": {
+          "attempted": true,
+          "ok": true,
+          "stage": "CONFIRMED",
+          "seq": 500038,
+          "deploy_ms": 1499.4,
+          "active_seq_matches": true,
+          "vm_fault_cnt": 0,
+          "reason_zh": "下发成功并确认：seq=500038（试运行 1000 ms）"
+        }
+      },
+      {
+        "snr_label": "5dB",
+        "task_id": "dev_0005",
+        "ref_text": "让舵机1按节拍巡检：30°（保持700毫秒）→ 135°（保持700毫秒），重复二轮，一直往复循环。",
+        "asr_ok": true,
+        "asr_text": "让舵机一按节拍巡检，30度保持700毫秒，135度保持700毫秒，重复2轮一直往复循环。",
+        "asr_ms": 713.9,
+        "cer": 0.1053,
+        "exact_norm": false,
+        "llm": {
+          "attempted": true,
+          "success_compile": true,
+          "first_pass_semantic": true,
+          "final_semantic_ok": true,
+          "attempts_count": 1,
+          "llm_wall_ms": 655.6,
+          "cost_cny": 0.00438,
+          "model": "deepseek-v4.1-flash-1214"
+        },
+        "deploy": {
+          "attempted": true,
+          "ok": true,
+          "stage": "CONFIRMED",
+          "seq": 500039,
+          "deploy_ms": 1550.4,
+          "active_seq_matches": true,
+          "vm_fault_cnt": 0,
+          "reason_zh": "下发成功并确认：seq=500039（试运行 1001 ms）"
+        }
+      },
+      {
+        "snr_label": "5dB",
+        "task_id": "dev_0006",
+        "ref_text": "安全响应规则：急停按下立刻双舵机回中位（90°）最高级告警（3）并全灯闪烁；正常时保持工作角度 舵机1 120°、舵机2 50°，告警清零。",
+        "asr_ok": true,
+        "asr_text": "安全响应规则：急停按下立刻双舵机回中位（90度）、最高级告警3并全灯闪烁；正常时保持工作角度，舵机1120、舵机250，告警清零。",
+        "asr_ms": 875.2,
+        "cer": 0.0182,
+        "exact_norm": false,
+        "llm": {
+          "attempted": true,
+          "success_compile": true,
+          "first_pass_semantic": false,
+          "final_semantic_ok": true,
+          "attempts_count": 2,
+          "llm_wall_ms": 1971.7,
+          "cost_cny": 0.01098,
+          "model": "deepseek-v4.1-flash-1214"
+        },
+        "deploy": {
+          "attempted": true,
+          "ok": true,
+          "stage": "CONFIRMED",
+          "seq": 500041,
+          "deploy_ms": 1496.4,
+          "active_seq_matches": true,
+          "vm_fault_cnt": 0,
+          "reason_zh": "下发成功并确认：seq=500041（试运行 1000 ms）"
+        }
+      },
+      {
+        "snr_label": "5dB",
+        "task_id": "dev_0007",
+        "ref_text": "舵机斜坡缓慢扫描：用变量保存舵机当前位置，初值 90 度（9000 百分度）；每个控制周期把位置增加3 度，到达110°或超过后保持不变，然后每拍把该位置写给舵机1。控制周期50毫秒。",
+        "asr_ok": true,
+        "asr_text": "舵机斜坡缓慢扫描，用变量保存舵机当前位置，初值90度9000百分度，每个控制周期把位置增加3度，到达110度或超过后保持不变，然后每拍把该位置写给舵机1，控制周期50毫秒。",
+        "asr_ms": 1031.7,
+        "cer": 0.0128,
+        "exact_norm": false,
+        "llm": {
+          "attempted": true,
+          "success_compile": true,
+          "first_pass_semantic": true,
+          "final_semantic_ok": true,
+          "attempts_count": 1,
+          "llm_wall_ms": 680.0,
+          "cost_cny": 0.00471,
+          "model": "deepseek-v4.1-flash-1214"
+        },
+        "deploy": {
+          "attempted": true,
+          "ok": true,
+          "stage": "CONFIRMED",
+          "seq": 500042,
+          "deploy_ms": 1523.6,
+          "active_seq_matches": true,
+          "vm_fault_cnt": 0,
+          "reason_zh": "下发成功并确认：seq=500042（试运行 1000 ms）"
+        }
+      },
+      {
+        "snr_label": "5dB",
+        "task_id": "dev_0008",
+        "ref_text": "三档照明：lux < 80 → LED 掩码 5、告警 2；80 ≤ lux < 580 → LED 掩码 1、告警 0；lux ≥ 580 → LED 全灭、告警 0。",
+        "asr_ok": true,
+        "asr_text": "三档照明：Lux 80 LED掩码1告警2，80≤Lux 580 LED掩码1告警0，Lux≥580 LED全灭告警0。",
+        "asr_ms": 905.5,
+        "cer": 0.0816,
+        "exact_norm": false,
+        "llm": {
+          "attempted": true,
+          "success_compile": true,
+          "first_pass_semantic": false,
+          "final_semantic_ok": false,
+          "attempts_count": 3,
+          "llm_wall_ms": 2274.9,
+          "cost_cny": 0.0141,
+          "model": "deepseek-v4.1-flash-1214"
+        },
+        "deploy": {
+          "attempted": false,
+          "ok": false
+        }
+      },
+      {
+        "snr_label": "5dB",
+        "task_id": "dev_0009",
+        "ref_text": "比例控制回正逻辑：p = 俯仰角，先夹紧到 ±30.0°；|p| 小于 1 度 时舵机1打到 90 度，否则舵机1 = 90 - p*50/100。控制周期50毫秒。",
+        "asr_ok": true,
+        "asr_text": "比例控制回正逻辑：P=俯仰角，先夹紧到±30度；P<1度时舵机1打到90度，否则舵机1=90P/50÷100，控制周期50毫秒。",
+        "asr_ms": 888.6,
+        "cer": 0.1111,
+        "exact_norm": false,
+        "llm": {
+          "attempted": true,
+          "success_compile": true,
+          "first_pass_semantic": false,
+          "final_semantic_ok": true,
+          "attempts_count": 2,
+          "llm_wall_ms": 1771.4,
+          "cost_cny": 0.01119,
+          "model": "deepseek-v4.1-flash-1214"
+        },
+        "deploy": {
+          "attempted": true,
+          "ok": true,
+          "stage": "CONFIRMED",
+          "seq": 500047,
+          "deploy_ms": 1529.7,
+          "active_seq_matches": true,
+          "vm_fault_cnt": 0,
+          "reason_zh": "下发成功并确认：seq=500047（试运行 1000 ms）"
+        }
+      }
+    ]
+  },
+  "total_llm_cost_cny": 0.24517076000000002
+}

@@ -1,0 +1,85 @@
+{
+  "generated_at": "2027-01-01T03:34:36+0800",
+  "experiment": "trustlogic 4-level fair ablation prep (PC-only artifacts, no flashing)",
+  "model": "deepseek-v4.1-flash-1214",
+  "n_tasks": 12,
+  "n_families": 12,
+  "families": {
+    "emit_event_sync": 1,
+    "estop_response": 1,
+    "hysteresis_alarm": 1,
+    "lux_ladder": 1,
+    "lux_tilt_combo": 1,
+    "mode_toggle": 1,
+    "param_adjust": 1,
+    "pose_sequence": 1,
+    "proportional_level": 1,
+    "ramp_sweep": 1,
+    "reciprocate_patrol": 1,
+    "tilt_interlock": 1
+  },
+  "selection_criterion_zh": "按 datasets/tasks_dev.jsonl 文件顺序、family 去重取前 12 个，且 stimulus 总帧数 len(make_stimulus(task)) 落在 [20, 120] 内；顺序即实验顺序。",
+  "levels": {
+    "L0": {
+      "desc_zh": "自由完整 C（静态弱黑名单关闭，max_repairs=1，GCC 链接失败反馈重生成后显式串行重链接）",
+      "linked_ok": 12,
+      "final_c_compiles": 12,
+      "static_blacklist_hit_final": 0,
+      "static_blacklist_hit_any_attempt": 0,
+      "cost_cny": 0.09029563
+    },
+    "L1": {
+      "desc_zh": "模板注入 C（静态弱黑名单开启，max_repairs=2，修复后仍链接通过）",
+      "linked_ok": 12,
+      "final_c_compiles": 12,
+      "static_blacklist_hit_final": 0,
+      "static_blacklist_hit_any_attempt": 0,
+      "repaired_and_clean": 0,
+      "cost_cny": 0.04613112
+    },
+    "L2": {
+      "desc_zh": "模板参数化 SLIR（模板槽位，生成阶段不跑 oracle，max_repairs=2，宿主独立验证）",
+      "compile_ok": 12,
+      "host_oracle_pass": 9,
+      "cost_cny": 0.03927864
+    },
+    "L3": {
+      "desc_zh": "SafeVM S3 交付策略（生成阶段带 Test Oracle 预检，max_repairs=2，宿主独立验证）",
+      "compile_ok": 12,
+      "host_oracle_pass": 12,
+      "cost_cny": 0.05859086
+    }
+  },
+  "missing_records": [],
+  "api_cost_total_cny": 0.23429625,
+  "api_cost_total_usd": 0.03254115,
+  "artifacts": {
+    "ablation_dir": "E:\\Desktop\\thesis\\trustlogic\\experiments\\ablation_prep",
+    "manifest": "E:\\Desktop\\thesis\\trustlogic\\experiments\\ablation_prep\\manifest.json",
+    "bins_dir": "E:\\Desktop\\thesis\\trustlogic\\experiments\\ablation_prep\\bins",
+    "pkgs_dir": "E:\\Desktop\\thesis\\trustlogic\\experiments\\ablation_prep\\pkgs",
+    "bodies_dir": "E:\\Desktop\\thesis\\trustlogic\\experiments\\ablation_prep\\bodies",
+    "records_dir": "E:\\Desktop\\thesis\\trustlogic\\experiments\\ablation_prep\\records",
+    "raw_generation_dir": "E:\\Desktop\\thesis\\trustlogic\\experiments\\ablation_prep\\raw"
+  },
+  "independent_verification": {
+    "verified_at": "2027-01-01T03:34:36+0800",
+    "pass": true,
+    "problems": [],
+    "counts": {
+      "stimulus_identity_ok": "12/12",
+      "L0_bin_sha256_ok": "12/12",
+      "L0_linked_ok": "12/12",
+      "L0_blacklist_hit_final": "0/12",
+      "L1_bin_sha256_ok": "12/12",
+      "L1_linked_ok": "12/12",
+      "L1_blacklist_hit_final": "0/12",
+      "L2_pkg_integrity_ok": "12/12",
+      "L2_host_oracle_pass": "9/12",
+      "L3_pkg_integrity_ok": "12/12",
+      "L3_host_oracle_pass": "12/12",
+      "monotonic_seq_unique": true
+    },
+    "verification_file": "E:\\Desktop\\thesis\\trustlogic\\experiments\\ablation_prep\\verification.json"
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "date": "2027-01-01 03:31:04",
+  "target": "STM32-A physical SafeVM raw_vm (via single Type-C bridge)",
+  "total_fuzz_cases": 1000,
+  "elapsed_s": 201.59,
+  "cases_per_s": 4.96,
+  "load_accepted_cases": 375,
+  "validator_rejected_cases": 625,
+  "static_validation_accepted_count": 1,
+  "validator_reject_code_histogram": {
+    "107": 126,
+    "201": 115,
+    "202": 36,
+    "203": 52,
+    "204": 40,
+    "205": 14,
+    "206": 30,
+    "208": 69,
+    "209": 72,
+    "210": 68,
+    "212": 1,
+    "214": 1,
+    "216": 1
+  },
+  "runtime_fault_code_histogram": {
+    "102": 285,
+    "103": 350,
+    "104": 100,
+    "105": 195,
+    "106": 284,
+    "107": 634
+  },
+  "safe_envelope_violation_frames": 0,
+  "periodic_ping_misses_out_of_checks": 0,
+  "mcu_uptime_backward_jumps_excluding_nrst_check": 0,
+  "ev_hardfault_seen_events": 0,
+  "parser_crc_or_length_errors_delta": 0,
+  "batch_timeouts_total": 0,
+  "max_consecutive_timeouts": 0,
+  "by_generation_mode": {
+    "wr_cap_attempt": {
+      "n": 131,
+      "load_accepted": 66,
+      "run_ok": 66,
+      "timeouts": 0
+    },
+    "pure_random": {
+      "n": 119,
+      "load_accepted": 0,
+      "run_ok": 0,
+      "timeouts": 0
+    },
+    "stack_underflow_seq": {
+      "n": 139,
+      "load_accepted": 68,
+      "run_ok": 68,
+      "timeouts": 0
+    },
+    "backward_jump_raw": {
+      "n": 124,
+      "load_accepted": 55,
+      "run_ok": 55,
+      "timeouts": 0
+    },
+    "stack_overflow_seq": {
+      "n": 125,
+      "load_accepted": 57,
+      "run_ok": 57,
+      "timeouts": 0
+    },
+    "mutate_valid": {
+      "n": 249,
+      "load_accepted": 68,
+      "run_ok": 68,
+      "timeouts": 0
+    },
+    "varint_stress": {
+      "n": 113,
+      "load_accepted": 61,
+      "run_ok": 61,
+      "timeouts": 0
+    }
+  },
+  "pass": true,
+  "notes_zh": "半数用例关闭静态验证（skip_validation=1）直攻运行时解释器边界，部分同时放开后跳标志测试解释器步数预算保护。"
+}

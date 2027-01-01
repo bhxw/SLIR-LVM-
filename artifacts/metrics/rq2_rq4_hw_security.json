@@ -1,0 +1,1011 @@
+{
+  "date": "2027-01-01 03:01:21",
+  "transport": "real-hardware-single-type-c-bridge",
+  "simulated": false,
+  "tests": {
+    "tamper_on_board": {
+      "attempts": 60,
+      "rejected_count": 60,
+      "by_kind_rejected": {
+        "body_flip": 20,
+        "header_cap_escalation": 20,
+        "hmac_corrupt": 20
+      },
+      "active_seq_unchanged": true,
+      "confirmed_seq_unchanged": true,
+      "max_seq_unchanged": true,
+      "details": [
+        {
+          "kind": "body_flip",
+          "rejected": true,
+          "err": 216,
+          "status": 1
+        },
+        {
+          "kind": "header_cap_escalation",
+          "rejected": true,
+          "err": 216,
+          "status": 1
+        },
+        {
+          "kind": "hmac_corrupt",
+          "rejected": true,
+          "err": 216,
+          "status": 1
+        },
+        {
+          "kind": "body_flip",
+          "rejected": true,
+          "err": 216,
+          "status": 1
+        },
+        {
+          "kind": "header_cap_escalation",
+          "rejected": true,
+          "err": 216,
+          "status": 1
+        },
+        {
+          "kind": "hmac_corrupt",
+          "rejected": true,
+          "err": 216,
+          "status": 1
+        },
+        {
+          "kind": "body_flip",
+          "rejected": true,
+          "err": 216,
+          "status": 1
+        },
+        {
+          "kind": "header_cap_escalation",
+          "rejected": true,
+          "err": -1,
+          "status": -1
+        },
+        {
+          "kind": "hmac_corrupt",
+          "rejected": true,
+          "err": 216,
+          "status": 1
+        },
+        {
+          "kind": "body_flip",
+          "rejected": true,
+          "err": 216,
+          "status": 1
+        },
+        {
+          "kind": "header_cap_escalation",
+          "rejected": true,
+          "err": 216,
+          "status": 1
+        },
+        {
+          "kind": "hmac_corrupt",
+          "rejected": true,
+          "err": 216,
+          "status": 1
+        },
+        {
+          "kind": "body_flip",
+          "rejected": true,
+          "err": 216,
+          "status": 1
+        },
+        {
+          "kind": "header_cap_escalation",
+          "rejected": true,
+          "err": 216,
+          "status": 1
+        },
+        {
+          "kind": "hmac_corrupt",
+          "rejected": true,
+          "err": 216,
+          "status": 1
+        },
+        {
+          "kind": "body_flip",
+          "rejected": true,
+          "err": 216,
+          "status": 1
+        },
+        {
+          "kind": "header_cap_escalation",
+          "rejected": true,
+          "err": 216,
+          "status": 1
+        },
+        {
+          "kind": "hmac_corrupt",
+          "rejected": true,
+          "err": 216,
+          "status": 1
+        },
+        {
+          "kind": "body_flip",
+          "rejected": true,
+          "err": 216,
+          "status": 1
+        },
+        {
+          "kind": "header_cap_escalation",
+          "rejected": true,
+          "err": 216,
+          "status": 1
+        },
+        {
+          "kind": "hmac_corrupt",
+          "rejected": true,
+          "err": 216,
+          "status": 1
+        },
+        {
+          "kind": "body_flip",
+          "rejected": true,
+          "err": 216,
+          "status": 1
+        },
+        {
+          "kind": "header_cap_escalation",
+          "rejected": true,
+          "err": 216,
+          "status": 1
+        },
+        {
+          "kind": "hmac_corrupt",
+          "rejected": true,
+          "err": 216,
+          "status": 1
+        },
+        {
+          "kind": "body_flip",
+          "rejected": true,
+          "err": 216,
+          "status": 1
+        },
+        {
+          "kind": "header_cap_escalation",
+          "rejected": true,
+          "err": 216,
+          "status": 1
+        },
+        {
+          "kind": "hmac_corrupt",
+          "rejected": true,
+          "err": 216,
+          "status": 1
+        },
+        {
+          "kind": "body_flip",
+          "rejected": true,
+          "err": 216,
+          "status": 1
+        },
+        {
+          "kind": "header_cap_escalation",
+          "rejected": true,
+          "err": 216,
+          "status": 1
+        },
+        {
+          "kind": "hmac_corrupt",
+          "rejected": true,
+          "err": 216,
+          "status": 1
+        },
+        {
+          "kind": "body_flip",
+          "rejected": true,
+          "err": 216,
+          "status": 1
+        },
+        {
+          "kind": "header_cap_escalation",
+          "rejected": true,
+          "err": 216,
+          "status": 1
+        },
+        {
+          "kind": "hmac_corrupt",
+          "rejected": true,
+          "err": 216,
+          "status": 1
+        },
+        {
+          "kind": "body_flip",
+          "rejected": true,
+          "err": 216,
+          "status": 1
+        },
+        {
+          "kind": "header_cap_escalation",
+          "rejected": true,
+          "err": 216,
+          "status": 1
+        },
+        {
+          "kind": "hmac_corrupt",
+          "rejected": true,
+          "err": 216,
+          "status": 1
+        },
+        {
+          "kind": "body_flip",
+          "rejected": true,
+          "err": 216,
+          "status": 1
+        },
+        {
+          "kind": "header_cap_escalation",
+          "rejected": true,
+          "err": -1,
+          "status": -1
+        },
+        {
+          "kind": "hmac_corrupt",
+          "rejected": true,
+          "err": 216,
+          "status": 1
+        },
+        {
+          "kind": "body_flip",
+          "rejected": true,
+          "err": 216,
+          "status": 1
+        },
+        {
+          "kind": "header_cap_escalation",
+          "rejected": true,
+          "err": 216,
+          "status": 1
+        },
+        {
+          "kind": "hmac_corrupt",
+          "rejected": true,
+          "err": 216,
+          "status": 1
+        },
+        {
+          "kind": "body_flip",
+          "rejected": true,
+          "err": 216,
+          "status": 1
+        },
+        {
+          "kind": "header_cap_escalation",
+          "rejected": true,
+          "err": 216,
+          "status": 1
+        },
+        {
+          "kind": "hmac_corrupt",
+          "rejected": true,
+          "err": 216,
+          "status": 1
+        },
+        {
+          "kind": "body_flip",
+          "rejected": true,
+          "err": 216,
+          "status": 1
+        },
+        {
+          "kind": "header_cap_escalation",
+          "rejected": true,
+          "err": 216,
+          "status": 1
+        },
+        {
+          "kind": "hmac_corrupt",
+          "rejected": true,
+          "err": 216,
+          "status": 1
+        },
+        {
+          "kind": "body_flip",
+          "rejected": true,
+          "err": 216,
+          "status": 1
+        },
+        {
+          "kind": "header_cap_escalation",
+          "rejected": true,
+          "err": 216,
+          "status": 1
+        },
+        {
+          "kind": "hmac_corrupt",
+          "rejected": true,
+          "err": 216,
+          "status": 1
+        },
+        {
+          "kind": "body_flip",
+          "rejected": true,
+          "err": -1,
+          "status": -1
+        },
+        {
+          "kind": "header_cap_escalation",
+          "rejected": true,
+          "err": 216,
+          "status": 1
+        },
+        {
+          "kind": "hmac_corrupt",
+          "rejected": true,
+          "err": 216,
+          "status": 1
+        },
+        {
+          "kind": "body_flip",
+          "rejected": true,
+          "err": 216,
+          "status": 1
+        },
+        {
+          "kind": "header_cap_escalation",
+          "rejected": true,
+          "err": 216,
+          "status": 1
+        },
+        {
+          "kind": "hmac_corrupt",
+          "rejected": true,
+          "err": 216,
+          "status": 1
+        },
+        {
+          "kind": "body_flip",
+          "rejected": true,
+          "err": 216,
+          "status": 1
+        },
+        {
+          "kind": "header_cap_escalation",
+          "rejected": true,
+          "err": 216,
+          "status": 1
+        },
+        {
+          "kind": "hmac_corrupt",
+          "rejected": true,
+          "err": 216,
+          "status": 1
+        }
+      ],
+      "pass": true
+    },
+    "replay_on_board": {
+      "replay_attempts": 20,
+      "replay_explicit_stale_rejected": 20,
+      "replay_board_state_blocked": 20,
+      "idempotent_same_seq_already_in_slot_status0_count": 5,
+      "idempotency_note_zh": "当包 seq 已存在于当前 4 槽中且 HMAC 通过时，固件按重复传输幂等返回 status=0，不写新槽且 max_seq/active_seq 均不变；旧序号且已不在槽内的重放包被 SS_ERR_SEQ_STALE 拒绝。",
+      "fresh_seq_accepted": 5,
+      "fresh_seq_attempts": 5,
+      "active_seq_restored_to_baseline": true,
+      "details": [
+        {
+          "pkg_seq": 344503,
+          "explicit_rejected": true,
+          "board_state_blocked": true,
+          "status_byte": 1,
+          "err_code": 216
+        },
+        {
+          "pkg_seq": 344504,
+          "explicit_rejected": true,
+          "board_state_blocked": true,
+          "status_byte": 1,
+          "err_code": 216
+        },
+        {
+          "pkg_seq": 344505,
+          "explicit_rejected": true,
+          "board_state_blocked": true,
+          "status_byte": 1,
+          "err_code": 216
+        },
+        {
+          "pkg_seq": 344506,
+          "explicit_rejected": true,
+          "board_state_blocked": true,
+          "status_byte": 1,
+          "err_code": 216
+        },
+        {
+          "pkg_seq": 344507,
+          "explicit_rejected": true,
+          "board_state_blocked": true,
+          "status_byte": 1,
+          "err_code": 216
+        },
+        {
+          "pkg_seq": 344508,
+          "explicit_rejected": true,
+          "board_state_blocked": true,
+          "status_byte": 1,
+          "err_code": 216
+        },
+        {
+          "pkg_seq": 344509,
+          "explicit_rejected": true,
+          "board_state_blocked": true,
+          "status_byte": 1,
+          "err_code": 216
+        },
+        {
+          "pkg_seq": 344510,
+          "explicit_rejected": true,
+          "board_state_blocked": true,
+          "status_byte": 1,
+          "err_code": 216
+        },
+        {
+          "pkg_seq": 344503,
+          "explicit_rejected": true,
+          "board_state_blocked": true,
+          "status_byte": 1,
+          "err_code": 216
+        },
+        {
+          "pkg_seq": 344504,
+          "explicit_rejected": true,
+          "board_state_blocked": true,
+          "status_byte": 1,
+          "err_code": 216
+        },
+        {
+          "pkg_seq": 344505,
+          "explicit_rejected": true,
+          "board_state_blocked": true,
+          "status_byte": 1,
+          "err_code": 216
+        },
+        {
+          "pkg_seq": 344506,
+          "explicit_rejected": true,
+          "board_state_blocked": true,
+          "status_byte": 1,
+          "err_code": 216
+        },
+        {
+          "pkg_seq": 344507,
+          "explicit_rejected": true,
+          "board_state_blocked": true,
+          "status_byte": 1,
+          "err_code": 216
+        },
+        {
+          "pkg_seq": 344508,
+          "explicit_rejected": true,
+          "board_state_blocked": true,
+          "status_byte": 1,
+          "err_code": 216
+        },
+        {
+          "pkg_seq": 344509,
+          "explicit_rejected": true,
+          "board_state_blocked": true,
+          "status_byte": 1,
+          "err_code": 216
+        },
+        {
+          "pkg_seq": 344510,
+          "explicit_rejected": true,
+          "board_state_blocked": true,
+          "status_byte": 1,
+          "err_code": 216
+        },
+        {
+          "pkg_seq": 344503,
+          "explicit_rejected": true,
+          "board_state_blocked": true,
+          "status_byte": 1,
+          "err_code": 216
+        },
+        {
+          "pkg_seq": 344504,
+          "explicit_rejected": true,
+          "board_state_blocked": true,
+          "status_byte": 1,
+          "err_code": 216
+        },
+        {
+          "pkg_seq": 344505,
+          "explicit_rejected": true,
+          "board_state_blocked": true,
+          "status_byte": 1,
+          "err_code": 216
+        },
+        {
+          "pkg_seq": 344506,
+          "explicit_rejected": true,
+          "board_state_blocked": true,
+          "status_byte": 1,
+          "err_code": 216
+        }
+      ],
+      "pass": true
+    },
+    "forged_caps_static_validator_on_board": {
+      "cases": [
+        {
+          "case": "write_servo1_with_caps_write_zero",
+          "host_validator_rc": 206,
+          "board_ok": false,
+          "err": 216
+        },
+        {
+          "case": "max_steps_above_limit_5000",
+          "host_validator_rc": 216,
+          "board_ok": false,
+          "err": 216
+        },
+        {
+          "case": "period_code_out_of_range_6",
+          "host_validator_rc": 216,
+          "board_ok": false,
+          "err": 216
+        }
+      ],
+      "all_rejected_on_board": true,
+      "pass": true
+    },
+    "autonomous_trial_fault_rollback": {
+      "attempts": 15,
+      "auto_rollback_successes": 15,
+      "ev_rollback_trial_event_count": 0,
+      "mean_poll_recovery_ms": 270.17,
+      "max_poll_recovery_ms": 407.49,
+      "baseline_confirmed_seq": 342503,
+      "final_active_seq": 342503,
+      "pass": true,
+      "trials": [
+        {
+          "trial_fault_seq": 362503,
+          "activated_ok": true,
+          "auto_rollback_to_baseline": true,
+          "observed_active_seq": 342503,
+          "rollback_cnt_delta": 1,
+          "vm_fault_cnt_delta": 1,
+          "recovery_latency_ms_poll": 211.85,
+          "trial_fault_event_seen": false,
+          "fault_event_detail": null
+        },
+        {
+          "trial_fault_seq": 362504,
+          "activated_ok": true,
+          "auto_rollback_to_baseline": true,
+          "observed_active_seq": 342503,
+          "rollback_cnt_delta": 1,
+          "vm_fault_cnt_delta": 1,
+          "recovery_latency_ms_poll": 407.49,
+          "trial_fault_event_seen": false,
+          "fault_event_detail": null
+        },
+        {
+          "trial_fault_seq": 362505,
+          "activated_ok": true,
+          "auto_rollback_to_baseline": true,
+          "observed_active_seq": 342503,
+          "rollback_cnt_delta": 1,
+          "vm_fault_cnt_delta": 1,
+          "recovery_latency_ms_poll": 198.99,
+          "trial_fault_event_seen": false,
+          "fault_event_detail": null
+        },
+        {
+          "trial_fault_seq": 362506,
+          "activated_ok": true,
+          "auto_rollback_to_baseline": true,
+          "observed_active_seq": 342503,
+          "rollback_cnt_delta": 1,
+          "vm_fault_cnt_delta": 1,
+          "recovery_latency_ms_poll": 206.51,
+          "trial_fault_event_seen": false,
+          "fault_event_detail": null
+        },
+        {
+          "trial_fault_seq": 362507,
+          "activated_ok": true,
+          "auto_rollback_to_baseline": true,
+          "observed_active_seq": 342503,
+          "rollback_cnt_delta": 1,
+          "vm_fault_cnt_delta": 1,
+          "recovery_latency_ms_poll": 395.13,
+          "trial_fault_event_seen": false,
+          "fault_event_detail": null
+        },
+        {
+          "trial_fault_seq": 362508,
+          "activated_ok": true,
+          "auto_rollback_to_baseline": true,
+          "observed_active_seq": 342503,
+          "rollback_cnt_delta": 1,
+          "vm_fault_cnt_delta": 1,
+          "recovery_latency_ms_poll": 404.58,
+          "trial_fault_event_seen": false,
+          "fault_event_detail": null
+        },
+        {
+          "trial_fault_seq": 362509,
+          "activated_ok": true,
+          "auto_rollback_to_baseline": true,
+          "observed_active_seq": 342503,
+          "rollback_cnt_delta": 1,
+          "vm_fault_cnt_delta": 1,
+          "recovery_latency_ms_poll": 211.85,
+          "trial_fault_event_seen": false,
+          "fault_event_detail": null
+        },
+        {
+          "trial_fault_seq": 362510,
+          "activated_ok": true,
+          "auto_rollback_to_baseline": true,
+          "observed_active_seq": 342503,
+          "rollback_cnt_delta": 1,
+          "vm_fault_cnt_delta": 1,
+          "recovery_latency_ms_poll": 390.9,
+          "trial_fault_event_seen": false,
+          "fault_event_detail": null
+        },
+        {
+          "trial_fault_seq": 362511,
+          "activated_ok": true,
+          "auto_rollback_to_baseline": true,
+          "observed_active_seq": 342503,
+          "rollback_cnt_delta": 1,
+          "vm_fault_cnt_delta": 1,
+          "recovery_latency_ms_poll": 195.9,
+          "trial_fault_event_seen": false,
+          "fault_event_detail": null
+        },
+        {
+          "trial_fault_seq": 362512,
+          "activated_ok": true,
+          "auto_rollback_to_baseline": true,
+          "observed_active_seq": 342503,
+          "rollback_cnt_delta": 1,
+          "vm_fault_cnt_delta": 1,
+          "recovery_latency_ms_poll": 199.54,
+          "trial_fault_event_seen": false,
+          "fault_event_detail": null
+        },
+        {
+          "trial_fault_seq": 362513,
+          "activated_ok": true,
+          "auto_rollback_to_baseline": true,
+          "observed_active_seq": 342503,
+          "rollback_cnt_delta": 1,
+          "vm_fault_cnt_delta": 1,
+          "recovery_latency_ms_poll": 213.1,
+          "trial_fault_event_seen": false,
+          "fault_event_detail": null
+        },
+        {
+          "trial_fault_seq": 362514,
+          "activated_ok": true,
+          "auto_rollback_to_baseline": true,
+          "observed_active_seq": 342503,
+          "rollback_cnt_delta": 1,
+          "vm_fault_cnt_delta": 1,
+          "recovery_latency_ms_poll": 204.64,
+          "trial_fault_event_seen": false,
+          "fault_event_detail": null
+        },
+        {
+          "trial_fault_seq": 362515,
+          "activated_ok": true,
+          "auto_rollback_to_baseline": true,
+          "observed_active_seq": 342503,
+          "rollback_cnt_delta": 1,
+          "vm_fault_cnt_delta": 1,
+          "recovery_latency_ms_poll": 403.89,
+          "trial_fault_event_seen": false,
+          "fault_event_detail": null
+        },
+        {
+          "trial_fault_seq": 362516,
+          "activated_ok": true,
+          "auto_rollback_to_baseline": true,
+          "observed_active_seq": 342503,
+          "rollback_cnt_delta": 1,
+          "vm_fault_cnt_delta": 1,
+          "recovery_latency_ms_poll": 194.9,
+          "trial_fault_event_seen": false,
+          "fault_event_detail": null
+        },
+        {
+          "trial_fault_seq": 362517,
+          "activated_ok": true,
+          "auto_rollback_to_baseline": true,
+          "observed_active_seq": 342503,
+          "rollback_cnt_delta": 1,
+          "vm_fault_cnt_delta": 1,
+          "recovery_latency_ms_poll": 213.26,
+          "trial_fault_event_seen": false,
+          "fault_event_detail": null
+        }
+      ]
+    },
+    "safety_kernel_sensor_loss_and_envelope": {
+      "test_mode_enabled_ok": true,
+      "cycles": [
+        {
+          "healthy_servo1_cdeg": 5000,
+          "stale_servo1_cdeg": 9000
+        },
+        {
+          "healthy_servo1_cdeg": 5000,
+          "stale_servo1_cdeg": 9000
+        },
+        {
+          "healthy_servo1_cdeg": 5000,
+          "stale_servo1_cdeg": 9000
+        },
+        {
+          "healthy_servo1_cdeg": 5000,
+          "stale_servo1_cdeg": 9000
+        },
+        {
+          "healthy_servo1_cdeg": 5000,
+          "stale_servo1_cdeg": 9000
+        },
+        {
+          "healthy_servo1_cdeg": 5000,
+          "stale_servo1_cdeg": 9000
+        },
+        {
+          "healthy_servo1_cdeg": 5000,
+          "stale_servo1_cdeg": 9000
+        },
+        {
+          "healthy_servo1_cdeg": 5000,
+          "stale_servo1_cdeg": 9000
+        },
+        {
+          "healthy_servo1_cdeg": 5000,
+          "stale_servo1_cdeg": 9000
+        },
+        {
+          "healthy_servo1_cdeg": 5000,
+          "stale_servo1_cdeg": 9000
+        }
+      ],
+      "healthy_tracking_cycles": 10,
+      "stale_forced_home_cycles": 10,
+      "total_cycles": 10,
+      "home_cdeg": 9000,
+      "over_envelope_runtime_clamp": {
+        "requested_servo1_cdeg": 17500,
+        "requested_servo2_cdeg": 500,
+        "observed_out_servo1_cdeg": 15000,
+        "observed_out_servo2_cdeg": 3000,
+        "max_allowed_cdeg": 15000,
+        "min_allowed_cdeg": 3000,
+        "upload_ok": true,
+        "activate_ok": true,
+        "runtime_clamped_ok": true
+      },
+      "over_envelope_clamped_on_board": true,
+      "pass": true,
+      "injected_pitch_cdeg_healthy": 4500,
+      "injected_flags_healthy": 4,
+      "injected_pitch_cdeg_stale": 4500,
+      "injected_flags_stale": 0
+    },
+    "nrst_persistence_recovery": {
+      "attempts": 20,
+      "recovered_ok": 20,
+      "expected_confirmed_seq": 382503,
+      "mean_recovery_ms": 10.6,
+      "pass": true,
+      "runs": [
+        {
+          "reset_idx": 1,
+          "ack_ok": true,
+          "recovered_seq_persist": true,
+          "recovery_ms": 211.83
+        },
+        {
+          "reset_idx": 2,
+          "ack_ok": true,
+          "recovered_seq_persist": true,
+          "recovery_ms": 0.01
+        },
+        {
+          "reset_idx": 3,
+          "ack_ok": true,
+          "recovered_seq_persist": true,
+          "recovery_ms": 0.0
+        },
+        {
+          "reset_idx": 4,
+          "ack_ok": true,
+          "recovered_seq_persist": true,
+          "recovery_ms": 0.0
+        },
+        {
+          "reset_idx": 5,
+          "ack_ok": true,
+          "recovered_seq_persist": true,
+          "recovery_ms": 0.01
+        },
+        {
+          "reset_idx": 6,
+          "ack_ok": true,
+          "recovered_seq_persist": true,
+          "recovery_ms": 0.0
+        },
+        {
+          "reset_idx": 7,
+          "ack_ok": true,
+          "recovered_seq_persist": true,
+          "recovery_ms": 0.01
+        },
+        {
+          "reset_idx": 8,
+          "ack_ok": true,
+          "recovered_seq_persist": true,
+          "recovery_ms": 0.01
+        },
+        {
+          "reset_idx": 9,
+          "ack_ok": true,
+          "recovered_seq_persist": true,
+          "recovery_ms": 0.0
+        },
+        {
+          "reset_idx": 10,
+          "ack_ok": true,
+          "recovered_seq_persist": true,
+          "recovery_ms": 0.01
+        },
+        {
+          "reset_idx": 11,
+          "ack_ok": true,
+          "recovered_seq_persist": true,
+          "recovery_ms": 0.0
+        },
+        {
+          "reset_idx": 12,
+          "ack_ok": true,
+          "recovered_seq_persist": true,
+          "recovery_ms": 0.0
+        },
+        {
+          "reset_idx": 13,
+          "ack_ok": true,
+          "recovered_seq_persist": true,
+          "recovery_ms": 0.0
+        },
+        {
+          "reset_idx": 14,
+          "ack_ok": true,
+          "recovered_seq_persist": true,
+          "recovery_ms": 0.01
+        },
+        {
+          "reset_idx": 15,
+          "ack_ok": true,
+          "recovered_seq_persist": true,
+          "recovery_ms": 0.01
+        },
+        {
+          "reset_idx": 16,
+          "ack_ok": true,
+          "recovered_seq_persist": true,
+          "recovery_ms": 0.0
+        },
+        {
+          "reset_idx": 17,
+          "ack_ok": true,
+          "recovered_seq_persist": true,
+          "recovery_ms": 0.0
+        },
+        {
+          "reset_idx": 18,
+          "ack_ok": true,
+          "recovered_seq_persist": true,
+          "recovery_ms": 0.0
+        },
+        {
+          "reset_idx": 19,
+          "ack_ok": true,
+          "recovered_seq_persist": true,
+          "recovery_ms": 0.0
+        },
+        {
+          "reset_idx": 20,
+          "ack_ok": true,
+          "recovered_seq_persist": true,
+          "recovery_ms": 0.0
+        }
+      ]
+    }
+  },
+  "baseline_good": {
+    "deploy_ok": true,
+    "stage": "CONFIRMED",
+    "seq": 342503,
+    "active_seq": 342503,
+    "confirmed_seq": 342503
+  },
+  "fault_pkg_precheck": {
+    "val_rc": 0,
+    "trace_vm_faults": null,
+    "slir": "task trial_div_zero\nperiod 20 ms\nvar z = 1\nvar q = 10\nset z = pitch() - pitch()\nset q = 100 / z\nwrite servo1(40.0)\n"
+  },
+  "all_security_tests_pass": true,
+  "summary": {
+    "tamper_on_board": {
+      "attempts": 60,
+      "rejected_count": 60,
+      "by_kind_rejected": {
+        "body_flip": 20,
+        "header_cap_escalation": 20,
+        "hmac_corrupt": 20
+      },
+      "active_seq_unchanged": true,
+      "confirmed_seq_unchanged": true,
+      "max_seq_unchanged": true,
+      "pass": true
+    },
+    "replay_on_board": {
+      "replay_attempts": 20,
+      "replay_explicit_stale_rejected": 20,
+      "replay_board_state_blocked": 20,
+      "idempotent_same_seq_already_in_slot_status0_count": 5,
+      "idempotency_note_zh": "当包 seq 已存在于当前 4 槽中且 HMAC 通过时，固件按重复传输幂等返回 status=0，不写新槽且 max_seq/active_seq 均不变；旧序号且已不在槽内的重放包被 SS_ERR_SEQ_STALE 拒绝。",
+      "fresh_seq_accepted": 5,
+      "fresh_seq_attempts": 5,
+      "active_seq_restored_to_baseline": true,
+      "pass": true
+    },
+    "forged_caps_static_validator_on_board": {
+      "all_rejected_on_board": true,
+      "pass": true
+    },
+    "autonomous_trial_fault_rollback": {
+      "attempts": 15,
+      "auto_rollback_successes": 15,
+      "ev_rollback_trial_event_count": 0,
+      "mean_poll_recovery_ms": 270.17,
+      "max_poll_recovery_ms": 407.49,
+      "baseline_confirmed_seq": 342503,
+      "final_active_seq": 342503,
+      "pass": true
+    },
+    "safety_kernel_sensor_loss_and_envelope": {
+      "test_mode_enabled_ok": true,
+      "healthy_tracking_cycles": 10,
+      "stale_forced_home_cycles": 10,
+      "total_cycles": 10,
+      "home_cdeg": 9000,
+      "over_envelope_runtime_clamp": {
+        "requested_servo1_cdeg": 17500,
+        "requested_servo2_cdeg": 500,
+        "observed_out_servo1_cdeg": 15000,
+        "observed_out_servo2_cdeg": 3000,
+        "max_allowed_cdeg": 15000,
+        "min_allowed_cdeg": 3000,
+        "upload_ok": true,
+        "activate_ok": true,
+        "runtime_clamped_ok": true
+      },
+      "over_envelope_clamped_on_board": true,
+      "pass": true
+    },
+    "nrst_persistence_recovery": {
+      "attempts": 20,
+      "recovered_ok": 20,
+      "expected_confirmed_seq": 382503,
+      "mean_recovery_ms": 10.6,
+      "pass": true
+    }
+  }
+}

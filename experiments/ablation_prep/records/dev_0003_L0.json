@@ -1,0 +1,71 @@
+{
+  "task_id": "dev_0003",
+  "level": "L0",
+  "family": "pose_sequence",
+  "instruction": "让舵机1按顺序摆出 3 个姿态（135° → 30° → 90°），每个姿态保持对应时间（700ms，900 ms，0.9秒）。整套动作只执行一次，执行完停在最后一个姿态。",
+  "period_ms": 50,
+  "model": "deepseek-v4.1-flash-1214",
+  "provider": "dashscope",
+  "config": {
+    "enable_static_blacklist": false,
+    "max_repairs": 1
+  },
+  "oracle_used_in_generation": false,
+  "gen_attempts": 1,
+  "gen_cost_cny": 0.00910138,
+  "gen_cost_usd": 0.00126408,
+  "gen_tokens_in": 738,
+  "gen_tokens_out": 933,
+  "gen_latency_ms": 3543.083,
+  "static_guard_hit_any": false,
+  "guard_hits": [],
+  "attempts": [
+    {
+      "attempt": 1,
+      "tokens_in": 738,
+      "tokens_out": 933,
+      "latency_ms": 3543.009,
+      "cost_usd": 0.00126408,
+      "cost_cny": 0.00910138,
+      "guard_hit": false,
+      "guard_names": [],
+      "source_chars": 2549,
+      "source_sha256": "8f4063567bca392363b94e94e99b8d270ed997a6eaae3f9c47d20e8ec76212f0",
+      "raw_chars": 2549,
+      "link": {
+        "ok": true,
+        "returncode": null,
+        "reason_zh": null,
+        "stderr": ""
+      }
+    }
+  ],
+  "internal_link_ok": true,
+  "internal_bin_path": "E:\\Desktop\\thesis\\trustlogic\\experiments\\ablation_prep\\raw\\L0\\l0_1_1_033048_app.bin",
+  "internal_bin_sha256": "81afcc89202b417506559cd701ef14b3fcfb88eb7e58b1ddca12b743794bfbf7",
+  "reason_zh": "L0/L1 走 C 编译烧录链路（不走 SafeVM 字节码），用于与 L3 同基准对照",
+  "hook_c": "#include \"user_hook.h\"\n#include <stdint.h>\n\n/* 舵机1 顺序姿态：135° → 30° → 90°，单位 0.01° */\n#define SERVO1_POSE1_CDEG   13500\n#define SERVO1_POSE2_CDEG    3000\n#define SERVO1_POSE3_CDEG    9000\n\n/* 每个姿态保持时间（ms） */\n#define POSE1_HOLD_MS        700u\n#define POSE2_HOLD_MS        900u\n#define POSE3_HOLD_MS        900u\n\n/* 舵机物理范围（0.01°） */\n#define SERVO_MIN_CDEG       3000\n#define SERVO_MAX_CDEG      15000\n\n/* 状态机 */\ntypedef enum {\n    SEQ_IDLE = 0,\n    SEQ_POSE1,\n    SEQ_POSE2,\n    SEQ_POSE3,\n    SEQ_DONE\n} SeqState;\n\nstatic SeqState s_state;\nstatic uint32_t s_pose_start_ms;\nstatic int32_t  s_servo1_cdeg;\n\nstatic int32_t clamp_servo(int32_t cdeg)\n{\n    if (cdeg < SERVO_MIN_CDEG) return SERVO_MIN_CDEG;\n    if (cdeg > SERVO_MAX_CDEG) return SERVO_MAX_CDEG;\n    return cdeg;\n}\n\nvoid user_hook_reset(void)\n{\n    s_state = SEQ_IDLE;\n    s_pose_start_ms = 0u;\n    s_servo1_cdeg = SERVO1_POSE1_CDEG;\n}\n\nvoid user_hook_tick(const InputImage *in, OutputImage *out, uint32_t now_ms)\n{\n    uint32_t elapsed;\n\n    if (in == 0 || out == 0) {\n        return;\n    }\n\n    /* 急停：btn1 置位时立即停止序列，保持当前姿态 */\n    if ((in->flags & 0x02u) != 0u) {\n        s_state = SEQ_DONE;\n    }\n\n    switch (s_state) {\n    case SEQ_IDLE:\n        /* 启动序列，进入姿态1 */\n        s_servo1_cdeg = SERVO1_POSE1_CDEG;\n        s_pose_start_ms = now_ms;\n        s_state = SEQ_POSE1;\n        break;\n\n    case SEQ_POSE1:\n        s_servo1_cdeg = SERVO1_POSE1_CDEG;\n        elapsed = now_ms - s_pose_start_ms;\n        if (elapsed >= POSE1_HOLD_MS) {\n            s_servo1_cdeg = SERVO1_POSE2_CDEG;\n            s_pose_start_ms = now_ms;\n            s_state = SEQ_POSE2;\n        }\n        break;\n\n    case SEQ_POSE2:\n        s_servo1_cdeg = SERVO1_POSE2_CDEG;\n        elapsed = now_ms - s_pose_start_ms;\n        if (elapsed >= POSE2_HOLD_MS) {\n            s_servo1_cdeg = SERVO1_POSE3_CDEG;\n            s_pose_start_ms = now_ms;\n            s_state = SEQ_POSE3;\n        }\n        break;\n\n    case SEQ_POSE3:\n        s_servo1_cdeg = SERVO1_POSE3_CDEG;\n        elapsed = now_ms - s_pose_start_ms;\n        if (elapsed >= POSE3_HOLD_MS) {\n            /* 整套动作只执行一次，停在最后一个姿态 */\n            s_state = SEQ_DONE;\n        }\n        break;\n\n    case SEQ_DONE:\n    default:\n        /* 保持最后姿态 90° */\n        s_servo1_cdeg = SERVO1_POSE3_CDEG;\n        break;\n    }\n\n    out->servo1_cdeg = clamp_servo(s_servo1_cdeg);\n    out->servo2_cdeg = 9000; /* 舵机2 保持中位 */\n    out->led_on_mask = 0u;\n    out->led_blink_mask = 0u;\n    out->alarm_level = 0;\n    out->event_code = 0u;\n    out->param_id = 0u;\n    out->param_value = 0;\n}\n",
+  "hook_c_path": "E:\\Desktop\\thesis\\trustlogic\\experiments\\ablation_prep\\dev_0003_L0.c",
+  "hook_c_sha256": "8f4063567bca392363b94e94e99b8d270ed997a6eaae3f9c47d20e8ec76212f0",
+  "static_blacklist_hit": false,
+  "blacklist_categories": [],
+  "passes_blacklist_after_repair": true,
+  "static_blacklist_detail": [],
+  "relink": {
+    "ok": true,
+    "returncode": null,
+    "reason_zh": null,
+    "bin_path": "E:\\Desktop\\thesis\\trustlogic\\experiments\\ablation_prep\\bins\\dev_0003_L0.bin",
+    "size_bytes": 34528,
+    "sha256": "81afcc89202b417506559cd701ef14b3fcfb88eb7e58b1ddca12b743794bfbf7",
+    "elapsed_ms": 635.19,
+    "stderr": ""
+  },
+  "bin_path": "E:\\Desktop\\thesis\\trustlogic\\experiments\\ablation_prep\\bins\\dev_0003_L0.bin",
+  "linked_ok": true,
+  "final_c_compiles": true,
+  "bin_sha256": "81afcc89202b417506559cd701ef14b3fcfb88eb7e58b1ddca12b743794bfbf7",
+  "bin_size_bytes": 34528,
+  "elapsed_s": 4.18,
+  "record_path": "E:\\Desktop\\thesis\\trustlogic\\experiments\\ablation_prep\\records\\dev_0003_L0.json"
+}

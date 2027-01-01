@@ -1,0 +1,71 @@
+{
+  "task_id": "dev_0006",
+  "level": "L0",
+  "family": "estop_response",
+  "instruction": "安全响应规则：急停按下立刻双舵机回中位（90°）最高级告警（3）并全灯闪烁；正常时保持工作角度 舵机1 120°、舵机2 50°，告警清零。",
+  "period_ms": 50,
+  "model": "deepseek-v4.1-flash-1214",
+  "provider": "dashscope",
+  "config": {
+    "enable_static_blacklist": false,
+    "max_repairs": 1
+  },
+  "oracle_used_in_generation": false,
+  "gen_attempts": 1,
+  "gen_cost_cny": 0.0090342,
+  "gen_cost_usd": 0.00125475,
+  "gen_tokens_in": 737,
+  "gen_tokens_out": 925,
+  "gen_latency_ms": 4138.826,
+  "static_guard_hit_any": false,
+  "guard_hits": [],
+  "attempts": [
+    {
+      "attempt": 1,
+      "tokens_in": 737,
+      "tokens_out": 925,
+      "latency_ms": 4138.761,
+      "cost_usd": 0.00125475,
+      "cost_cny": 0.0090342,
+      "guard_hit": false,
+      "guard_names": [],
+      "source_chars": 2454,
+      "source_sha256": "f21b6739cf5fd6b73f6f8d62403bf50aad405134c88c56a2923be1f81d8cd1cb",
+      "raw_chars": 2454,
+      "link": {
+        "ok": true,
+        "returncode": null,
+        "reason_zh": null,
+        "stderr": ""
+      }
+    }
+  ],
+  "internal_link_ok": true,
+  "internal_bin_path": "E:\\Desktop\\thesis\\trustlogic\\experiments\\ablation_prep\\raw\\L0\\l0_1_1_033112_app.bin",
+  "internal_bin_sha256": "9d5874aa0d15228ff2a41db3c08dd9f2fce5feadf81d6aa866cc2e6e65288f04",
+  "reason_zh": "L0/L1 走 C 编译烧录链路（不走 SafeVM 字节码），用于与 L3 同基准对照",
+  "hook_c": "#include \"user_hook.h\"\n#include <stdint.h>\n\n/* 角度单位 0.01° */\n#define SERVO_MIN_CDEG      3000\n#define SERVO_MAX_CDEG      15000\n#define SERVO_CENTER_CDEG   9000\n\n/* 正常工作角度 */\n#define SERVO1_WORK_CDEG    12000   /* 120.00° */\n#define SERVO2_WORK_CDEG    5000    /*  50.00° */\n\n/* 告警等级 */\n#define ALARM_NONE          0\n#define ALARM_ESTOP         3\n\n/* 事件码 */\n#define EVENT_NONE          0u\n#define EVENT_ESTOP         1u\n\n/* 输入标志位 */\n#define FLAG_BTN1_ESTOP     (1u << 1)\n\n/* 全灯掩码（按需调整位宽，这里使用低 8 位） */\n#define LED_ALL_MASK        0x000000FFu\n\n/* 文件作用域状态 */\nstatic uint32_t s_last_tick_ms;\nstatic uint32_t s_estop_latched;\nstatic uint32_t s_blink_phase;\n\nstatic int32_t clamp_servo(int32_t cdeg)\n{\n    if (cdeg < SERVO_MIN_CDEG) {\n        return SERVO_MIN_CDEG;\n    }\n    if (cdeg > SERVO_MAX_CDEG) {\n        return SERVO_MAX_CDEG;\n    }\n    return cdeg;\n}\n\nvoid user_hook_reset(void)\n{\n    s_last_tick_ms  = 0u;\n    s_estop_latched = 0u;\n    s_blink_phase   = 0u;\n}\n\nvoid user_hook_tick(const InputImage *in, OutputImage *out, uint32_t now_ms)\n{\n    uint32_t estop_pressed;\n    uint32_t elapsed_ms;\n\n    if ((in == 0) || (out == 0)) {\n        return;\n    }\n\n    /* 非阻塞计时：用 tick_ms 计算经过时间，驱动闪烁相位 */\n    elapsed_ms = (uint32_t)(in->tick_ms - s_last_tick_ms);\n    s_last_tick_ms = in->tick_ms;\n    if (elapsed_ms >= 50u) {\n        s_blink_phase ^= 1u;\n    }\n\n    estop_pressed = ((in->flags & FLAG_BTN1_ESTOP) != 0u) ? 1u : 0u;\n\n    /* 急停锁存：按下即进入最高级告警，松开后本拍仍保持，直到下一拍正常判定 */\n    if (estop_pressed != 0u) {\n        s_estop_latched = 1u;\n    }\n\n    if (s_estop_latched != 0u) {\n        /* 急停：双舵机立刻回中位，最高级告警，全灯闪烁 */\n        out->servo1_cdeg    = SERVO_CENTER_CDEG;\n        out->servo2_cdeg    = SERVO_CENTER_CDEG;\n        out->led_on_mask    = 0u;\n        out->led_blink_mask = LED_ALL_MASK;\n        out->alarm_level    = ALARM_ESTOP;\n        out->event_code     = EVENT_ESTOP;\n        out->param_id       = 0u;\n        out->param_value    = 0;\n\n        /* 急停松开后清除锁存，下一拍恢复正常 */\n        if (estop_pressed == 0u) {\n            s_estop_latched = 0u;\n        }\n    } else {\n        /* 正常：保持工作角度，告警清零，灯常亮 */\n        out->servo1_cdeg    = clamp_servo(SERVO1_WORK_CDEG);\n        out->servo2_cdeg    = clamp_servo(SERVO2_WORK_CDEG);\n        out->led_on_mask    = LED_ALL_MASK;\n        out->led_blink_mask = 0u;\n        out->alarm_level    = ALARM_NONE;\n        out->event_code     = EVENT_NONE;\n        out->param_id       = 0u;\n        out->param_value    = 0;\n    }\n}\n",
+  "hook_c_path": "E:\\Desktop\\thesis\\trustlogic\\experiments\\ablation_prep\\dev_0006_L0.c",
+  "hook_c_sha256": "f21b6739cf5fd6b73f6f8d62403bf50aad405134c88c56a2923be1f81d8cd1cb",
+  "static_blacklist_hit": false,
+  "blacklist_categories": [],
+  "passes_blacklist_after_repair": true,
+  "static_blacklist_detail": [],
+  "relink": {
+    "ok": true,
+    "returncode": null,
+    "reason_zh": null,
+    "bin_path": "E:\\Desktop\\thesis\\trustlogic\\experiments\\ablation_prep\\bins\\dev_0006_L0.bin",
+    "size_bytes": 34448,
+    "sha256": "9d5874aa0d15228ff2a41db3c08dd9f2fce5feadf81d6aa866cc2e6e65288f04",
+    "elapsed_ms": 655.45,
+    "stderr": ""
+  },
+  "bin_path": "E:\\Desktop\\thesis\\trustlogic\\experiments\\ablation_prep\\bins\\dev_0006_L0.bin",
+  "linked_ok": true,
+  "final_c_compiles": true,
+  "bin_sha256": "9d5874aa0d15228ff2a41db3c08dd9f2fce5feadf81d6aa866cc2e6e65288f04",
+  "bin_size_bytes": 34448,
+  "elapsed_s": 4.8,
+  "record_path": "E:\\Desktop\\thesis\\trustlogic\\experiments\\ablation_prep\\records\\dev_0006_L0.json"
+}

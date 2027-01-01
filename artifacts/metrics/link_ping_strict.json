@@ -1,0 +1,11 @@
+{
+  "date": "2027-01-01 03:04:28",
+  "app_baud": 115200,
+  "clock": "HSE 8MHz PLL 72MHz",
+  "usart_rx_isr_priority": 4,
+  "ping_A_strict_seq": "48/50",
+  "ping_B_strict_seq": "30/30",
+  "ping_A_rtt_ms_mean": 145.3,
+  "ping_A_rtt_ms_p95": 204.03,
+  "all_pass": false
+}

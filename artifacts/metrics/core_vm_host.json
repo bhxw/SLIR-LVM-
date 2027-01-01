@@ -1,0 +1,263 @@
+{
+  "date": "2027-01-01T00:35:24+08:00",
+  "suite": "safevm_core_runtime_c_host",
+  "tests_total": 70,
+  "tests_passed": 70,
+  "tests_failed": 0,
+  "tests_elapsed_s": 0.79,
+  "test_detail": {
+    "crc_random_buffers": 1000,
+    "sha_vectors": 213,
+    "hmac_matrix_cases": 88,
+    "safety_random_sequences": 5000,
+    "safety_random_ticks": 17664,
+    "differential_programs": 1200,
+    "differential_frames": 3600,
+    "differential_faulting_programs": 43
+  },
+  "c_selftest": "C self-test: 36 checks, 0 failures",
+  "fuzz_ran": 200000,
+  "fuzz_crashes": 0,
+  "fuzz_batches": 20,
+  "fuzz_frames_executed": 1200403,
+  "fuzz_load_rejected": 42823,
+  "fuzz_val_rejected": 99151,
+  "fuzz_runtime_faults": 55172,
+  "fuzz_seed": 20240101,
+  "fuzz_jobs": 8,
+  "fuzz_batch_size": 10000,
+  "fuzz_elapsed_s": 5.59,
+  "fuzz_crash_details": [],
+  "c_sizeof_svm_context": 152,
+  "c_sizeof_input_image": 32,
+  "c_sizeof_output_image": 32,
+  "svm_context_budget_bytes": 256,
+  "dll_file_bytes": 62441,
+  "static_bss_kb": 2.438,
+  "static_bss_bytes": 2496,
+  "validator_static_workspace_bytes": 2496,
+  "arm_object_sizes": {
+    "safevm.o": {
+      "text": 2516,
+      "data": 0,
+      "bss": 0,
+      "dec": 2516,
+      "hex": "9d4"
+    },
+    "validator.o": {
+      "text": 1480,
+      "data": 0,
+      "bss": 2496,
+      "dec": 3976,
+      "hex": "f88"
+    },
+    "safety.o": {
+      "text": 524,
+      "data": 0,
+      "bss": 0,
+      "dec": 524,
+      "hex": "20c"
+    },
+    "crypto_mini.o": {
+      "text": 1276,
+      "data": 0,
+      "bss": 0,
+      "dec": 1276,
+      "hex": "4fc"
+    }
+  },
+  "arm_object_sizes_total": {
+    "text": 5796,
+    "data": 0,
+    "bss": 2496
+  },
+  "arm_stack_usage": {
+    "safevm.c": {
+      "functions": {
+        "svm_alu_binary": 8,
+        "svm_encode_uvarint": 8,
+        "svm_encode_svarint": 0,
+        "svm_decode_uvarint": 20,
+        "svm_decode_svarint": 16,
+        "safevm_reset_state": 0,
+        "safevm_load": 24,
+        "safevm_init_vars": 56,
+        "safevm_run_tick": 72
+      },
+      "max_bytes": 72
+    },
+    "validator.c": {
+      "functions": {
+        "val_stack_effect": 8,
+        "val_decode": 32,
+        "bit_get": 0,
+        "val_merge": 24,
+        "safevm_validate_body": 72,
+        "safevm_validate_pkg_fields": 32
+      },
+      "max_bytes": 72
+    },
+    "safety.c": {
+      "functions": {
+        "safety_init_state": 0,
+        "safety_apply": 64
+      },
+      "max_bytes": 64
+    },
+    "crypto_mini.c": {
+      "functions": {
+        "sha256_compress": 336,
+        "sha256_init": 0,
+        "sha256_update.part.0": 24,
+        "sha256_update": 0,
+        "sha256_final": 16,
+        "sha256_digest": 128,
+        "hmac_sha256": 232,
+        "crc32_ieee": 12,
+        "const_time_eq": 16
+      },
+      "max_bytes": 336
+    }
+  },
+  "arm_stack_usage_max_bytes": {
+    "safevm.c": 72,
+    "validator.c": 72,
+    "safety.c": 64,
+    "crypto_mini.c": 336
+  },
+  "vm_tick_stack_frame_bytes": 72,
+  "validator_stack_frame_bytes": 72,
+  "dynamic_memory_calls": [],
+  "integration_cross_check": {
+    "programs_compiled": 8,
+    "programs_total": 8,
+    "trace_frames_compared": 80,
+    "trace_failures": 0,
+    "c_validator_rejections": 0,
+    "mutation_cases": 300,
+    "mutation_validator_mismatch": 6,
+    "mutation_c_stricter": 5,
+    "mutation_c_looser_product_mode": 0,
+    "mutation_c_looser_allow_backward_ablation": 1,
+    "validator_agreement": 302,
+    "failures": [],
+    "warnings": [
+      {
+        "kind": "mutation_validator_disagree",
+        "c": 212,
+        "ref": 0,
+        "max_steps": 50,
+        "allow_backward": false,
+        "caps_read": 4294967295,
+        "caps_write": null,
+        "body_hex": "000001a846400033f40301d08cbe40003f"
+      },
+      {
+        "kind": "mutation_validator_disagree",
+        "c": 212,
+        "ref": 0,
+        "max_steps": 200,
+        "allow_backward": false,
+        "caps_read": null,
+        "caps_write": null,
+        "body_hex": "0000018246400033f40301d08cc70d003f"
+      },
+      {
+        "kind": "mutation_validator_disagree",
+        "c": 0,
+        "ref": 212,
+        "max_steps": 20,
+        "allow_backward": true,
+        "caps_read": null,
+        "caps_write": 4294967295,
+        "body_hex": "04000100030004050300040401c8013f3008010840020500300e01f02e4000320c01b0ea014000020001061440043f"
+      },
+      {
+        "kind": "mutation_validator_disagree",
+        "c": 212,
+        "ref": 0,
+        "max_steps": 200,
+        "allow_backward": false,
+        "caps_read": null,
+        "caps_write": null,
+        "body_hex": "000001a846400033c30301d00701bc003f"
+      },
+      {
+        "kind": "mutation_validator_disagree",
+        "c": 212,
+        "ref": 0,
+        "max_steps": 50,
+        "allow_backward": false,
+        "caps_read": null,
+        "caps_write": null,
+        "body_hex": "000001a846400033f40301a08ca740003f"
+      },
+      {
+        "kind": "mutation_validator_disagree",
+        "c": 212,
+        "ref": 0,
+        "max_steps": 50,
+        "allow_backward": false,
+        "caps_read": 269370583,
+        "caps_write": null,
+        "body_hex": "000001a846400033f40301d08c8340003f"
+      }
+    ],
+    "passed": true,
+    "exit_code": 0
+  },
+  "arm_undefined_symbols": {
+    "validator.o": [
+      "memset",
+      "svm_decode_svarint",
+      "svm_decode_uvarint"
+    ],
+    "crypto_mini.o": [
+      "memcpy",
+      "memset"
+    ]
+  },
+  "host_build": {
+    "gcc": "C:\\mingw64\\bin\\gcc.exe",
+    "gcc_version": "gcc.exe (MinGW-W64 x86_64-ucrt-posix-seh, built by Brecht Sanders, r2) 16.1.0",
+    "flags": [
+      "-std=c99",
+      "-O2",
+      "-Wall",
+      "-Wextra"
+    ],
+    "sources": [
+      "runtime_c\\src\\safevm.c",
+      "runtime_c\\src\\validator.c",
+      "runtime_c\\src\\safety.c",
+      "runtime_c\\src\\crypto_mini.c",
+      "runtime_c\\proto\\cobs.c",
+      "runtime_c\\proto\\crc16.c"
+    ]
+  },
+  "arm_build": {
+    "gcc": "E:\\tools\\arm-gnu\\xpack-arm-none-eabi-gcc-13.3.1-1.1\\bin\\arm-none-eabi-gcc.exe",
+    "gcc_version": "arm-none-eabi-gcc.exe (xPack GNU Arm Embedded GCC x86_64) 13.3.1 20240614",
+    "flags": [
+      "-mcpu=cortex-m3",
+      "-mthumb",
+      "-Os",
+      "-std=c99",
+      "-ffreestanding",
+      "-fno-builtin",
+      "-Wall",
+      "-Wextra"
+    ],
+    "note": "objects only, not linked; .bss is the static RAM cost"
+  },
+  "commands": [
+    "python runtime_c/host/test_host.py",
+    "python runtime_c/host/fuzz_host.py --n 200000 --jobs 8",
+    "python runtime_c/host/build_host.py --arm"
+  ],
+  "passed": true,
+  "notes": [
+    "Fuzz bodies are executed through the real host path (safevm_load + safevm_init_vars + safevm_run_tick + safety_apply) in isolated child processes; a child crash would be counted and bisected to a reproducible case.",
+    "ARM sizes are from arm-none-eabi-gcc -mcpu=cortex-m3 -mthumb -Os -ffreestanding -fno-builtin object files measured with arm-none-eabi-size."
+  ]
+}

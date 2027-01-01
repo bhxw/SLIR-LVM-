@@ -1,0 +1,74 @@
+{
+  "_meta": {
+    "version": 2,
+    "updated": "2027-01-01",
+    "note_zh": "模型 ID 不写死在业务代码里，全部从本文件读；环境变量优先覆盖。默认主路径 = 百炼 DashScope 兼容模式 + 用户指定的托管快照 deepseek-v4.1-flash-1214（root 实测可用、默认开箱可跑）；DeepSeek 官方直连（api.deepseek.com）是可选备用路径，需要单独的 DEEPSEEK_API_KEY。",
+    "verified_by_lead_2027_01_01_zh": "百炼 GET /compatible-mode/v1/models 200；账号含 deepseek-v4.1-flash / -1214 / -1017 与 qwen-plus 等；deepseek-v4.1-flash-1214 默认开思考模式，必须 enable_thinking=false 且 max_tokens 不能太小。",
+    "sources": [
+      "https://api-docs.deepseek.com/zh-cn/api/list-models",
+      "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/",
+      "https://help.aliyun.com/zh/model-studio/compatibility-of-openai-with-dashscope",
+      "https://help.aliyun.com/zh/model-studio/non-realtime-speech-recognition-user-guide",
+      "https://help.aliyun.com/zh/model-studio/cosyvoice-tts-http-api"
+    ]
+  },
+  "default_provider": "dashscope",
+  "default_provider_comment_zh": "默认走百炼（DASHSCOPE_API_KEY 已由用户配置）；可用 TRUSTLOGIC_PROVIDER 覆盖，或调用方显式传 provider。",
+  "dashscope": {
+    "base_url": "https://dashscope.aliyuncs.com/compatible-mode/v1",
+    "base_url_env": "DASHSCOPE_BASE_URL",
+    "chat_model": "deepseek-v4.1-flash-1214",
+    "chat_model_env": "TRUSTLOGIC_QWEN_MODEL",
+    "code_model": "deepseek-v4.1-flash-1214",
+    "code_model_env": "TRUSTLOGIC_QWEN_CODE_MODEL",
+    "models_env_alias_zh": "环境变量沿用 TRUSTLOGIC_QWEN_MODEL/TRUSTLOGIC_QWEN_CODE_MODEL 以保持兼容；新名 TRUSTLOGIC_DASHSCOPE_MODEL 也支持。",
+    "candidate_models": [
+      "deepseek-v4.1-flash-1214",
+      "deepseek-v4.1-flash",
+      "deepseek-v4.1-flash-1017",
+      "qwen-plus",
+      "qwen3-max"
+    ],
+    "enable_thinking": false,
+    "enable_thinking_comment_zh": "百炼托管 deepseek 默认开思考模式，max_tokens 小时 reasoning_tokens 会吃光预算导致 content 为空；默认关闭（TRUSTLOGIC_ENABLE_THINKING=1 可全局打开做对照）。",
+    "asr_model": "qwen-audio-4-asr",
+    "asr_model_env": "TRUSTLOGIC_ASR_MODEL",
+    "tts_model": "cosyvoice-v3-flash",
+    "tts_model_env": "TRUSTLOGIC_TTS_MODEL",
+    "tts_voice": "longanyang",
+    "tts_voice_env": "TRUSTLOGIC_TTS_VOICE",
+    "asr_url_env": "ASR_URL",
+    "tts_url_env": "TTS_URL",
+    "comment_zh": "原始 DashScope 原生端点（ASR/TTS）默认 https://dashscope.aliyuncs.com/api/v1；新版控制台按业务空间给出 {WorkspaceId}.cn-beijing.maas.aliyuncs.com，用 ASR_URL/TTS_URL 覆盖。"
+  },
+  "bailian_deepseek": {
+    "alias_of": "dashscope",
+    "comment_zh": "provider 名兼容别名：bailian_deepseek / bailian / qwen / aliyun 都会走 dashscope 适配器。"
+  },
+  "deepseek": {
+    "base_url": "https://api.deepseek.com",
+    "base_url_env": "DEEPSEEK_BASE_URL",
+    "chat_model": "deepseek-flash",
+    "chat_model_env": "TRUSTLOGIC_DEEPSEEK_MODEL",
+    "code_model": "deepseek-flash",
+    "code_model_env": "TRUSTLOGIC_DEEPSEEK_CODE_MODEL",
+    "candidate_models": ["deepseek-flash", "deepseek-v4-pro"],
+    "legacy_aliases": ["deepseek-chat", "deepseek-v4-flash"],
+    "comment_zh": "可选备用路径：官方直连需要 DEEPSEEK_API_KEY（用户未提供，默认不走）。旧模型名仍可调用但已由 V4.1-Flash 提供服务。"
+  },
+  "generation_defaults": {
+    "strategy": "S2",
+    "level": "L3",
+    "provider": "dashscope",
+    "temperature": 0.2,
+    "max_repairs": 2,
+    "period_ms": 50,
+    "timeout_s": 60,
+    "output_format": "text",
+    "enable_thinking": false
+  },
+  "experiment_modes_zh": {
+    "RQ5": "同一模型 deepseek-v4.1-flash-1214 上比较 response_format 约束：text / json_object / json_schema(strict) / tools(function calling, strict=true)。实测 tools 模式的参数包装额外约 304 tokens 开销，成本表需如实注明。"
+  },
+  "secrets_policy_zh": "本文件不得写入任何 API Key；key 只来自环境变量或 trustlogic/.env。"
+}

@@ -1,0 +1,233 @@
+{
+  "component": "edge_imx6ull",
+  "description": "i.MX6ULL (ATK ALPHA, kernel 4.1.15, 512MB) pure-Go static edge HMI terminal",
+  "generated_at": "2027-01-01T00:48:09+0800",
+  "build_ok": true,
+  "go_version": "go version go1.27.5 windows/amd64",
+  "target": "linux/arm GOARM=7 CGO_ENABLED=0",
+  "module": "trustlogic/edge_imx6ull",
+  "third_party_deps": [],
+  "cgo_enabled": false,
+  "vet_ok": true,
+  "tests": {
+    "available": true,
+    "packages_ok": 4,
+    "failures": 0,
+    "package_list": [
+      "ok  \ttrustlogic/edge_imx6ull/internal/api\t1.743s",
+      "ok  \ttrustlogic/edge_imx6ull/internal/fb\t0.627s",
+      "ok  \ttrustlogic/edge_imx6ull/internal/touch\t0.710s",
+      "ok  \ttrustlogic/edge_imx6ull/internal/ui\t0.828s"
+    ],
+    "log_tail": "?   \ttrustlogic/edge_imx6ull/cmd/edge\t[no test files]\nok  \ttrustlogic/edge_imx6ull/internal/api\t1.743s\nok  \ttrustlogic/edge_imx6ull/internal/fb\t0.627s\nok  \ttrustlogic/edge_imx6ull/internal/touch\t0.710s\nok  \ttrustlogic/edge_imx6ull/internal/ui\t0.828s"
+  },
+  "bitmap_font": {
+    "path": "E:\\Desktop\\thesis\\trustlogic\\edge_imx6ull\\internal\\fb\\font_bitmap_gen.go",
+    "exists": true,
+    "bytes": 101269,
+    "runes": 481,
+    "glyphs_small": 481,
+    "glyphs_large": 481,
+    "source_font": "simhei.ttf 16px/24px",
+    "ok": true
+  },
+  "source": {
+    "go_files": 26,
+    "test_files": 6,
+    "lines_of_code": 5655,
+    "test_functions": 61,
+    "vendored_files": 0,
+    "ok": true
+  },
+  "preview_png": [
+    {
+      "name": "page0_dashboard.png",
+      "path": "E:\\Desktop\\thesis\\trustlogic\\edge_imx6ull\\out\\page0_dashboard.png",
+      "exists": true,
+      "bytes": 30903,
+      "sha256": "52bf9d2c256c9ed3bb6603acd85ec0caf339bf85b8719c2e72f7f09b1194e863",
+      "width": 1024,
+      "height": 600,
+      "sha256_prefix": "52bf9d2c256c9ed3",
+      "ok": true
+    },
+    {
+      "name": "page1_approve.png",
+      "path": "E:\\Desktop\\thesis\\trustlogic\\edge_imx6ull\\out\\page1_approve.png",
+      "exists": true,
+      "bytes": 28566,
+      "sha256": "a6b1a57ad61a9a0544a5ee6393e91aa1716d9a406943714ab38a189b4e2f18d0",
+      "width": 1024,
+      "height": 600,
+      "sha256_prefix": "a6b1a57ad61a9a05",
+      "ok": true
+    },
+    {
+      "name": "page2_versions.png",
+      "path": "E:\\Desktop\\thesis\\trustlogic\\edge_imx6ull\\out\\page2_versions.png",
+      "exists": true,
+      "bytes": 35476,
+      "sha256": "3e8fba5a7f0854de3c8c6332820db0ec097f6cccd74ded23695e3aba507aceca",
+      "width": 1024,
+      "height": 600,
+      "sha256_prefix": "3e8fba5a7f0854de",
+      "ok": true
+    },
+    {
+      "name": "page3_security.png",
+      "path": "E:\\Desktop\\thesis\\trustlogic\\edge_imx6ull\\out\\page3_security.png",
+      "exists": true,
+      "bytes": 29795,
+      "sha256": "86a6091ae6c5cdf911a74fbac87d211820c9afe1768ae93b6472ca37c1350880",
+      "width": 1024,
+      "height": 600,
+      "sha256_prefix": "86a6091ae6c5cdf9",
+      "ok": true
+    }
+  ],
+  "cross_binary": {
+    "path": "E:\\Desktop\\thesis\\trustlogic\\edge_imx6ull\\out\\edge_linux_arm",
+    "bytes": 7143584,
+    "sha256": "3167f9c8be166e2a6010da1bc34b03e234146dbe1891cac21f7706a9ac2f1c96",
+    "e_machine": 40,
+    "e_machine_name": "EM_ARM",
+    "elf_type": 2,
+    "elf_type_name": "ET_EXEC",
+    "elf_class": "ELF32",
+    "endianness": "little",
+    "e_version": 1,
+    "interp": null,
+    "has_pt_dynamic": false,
+    "program_header_count": 6,
+    "static_linked": true,
+    "checks": {
+      "magic": true,
+      "class32": true,
+      "little_endian": true,
+      "machine_arm": true,
+      "elf_type_exec": true,
+      "no_pt_interp": true,
+      "no_pt_dynamic": true,
+      "size_plausible": true
+    },
+    "checks_all_ok": true
+  },
+  "checks": [
+    {
+      "name": "elf_magic",
+      "ok": true,
+      "detail": "magic=True"
+    },
+    {
+      "name": "elf_class32",
+      "ok": true,
+      "detail": "class32=True"
+    },
+    {
+      "name": "elf_little_endian",
+      "ok": true,
+      "detail": "little_endian=True"
+    },
+    {
+      "name": "elf_machine_arm",
+      "ok": true,
+      "detail": "machine_arm=True"
+    },
+    {
+      "name": "elf_elf_type_exec",
+      "ok": true,
+      "detail": "elf_type_exec=True"
+    },
+    {
+      "name": "elf_no_pt_interp",
+      "ok": true,
+      "detail": "no_pt_interp=True"
+    },
+    {
+      "name": "elf_no_pt_dynamic",
+      "ok": true,
+      "detail": "no_pt_dynamic=True"
+    },
+    {
+      "name": "elf_size_plausible",
+      "ok": true,
+      "detail": "size_plausible=True"
+    },
+    {
+      "name": "elf_static_linked",
+      "ok": true,
+      "detail": "PT_INTERP=None PT_DYNAMIC=False"
+    },
+    {
+      "name": "elf_machine_is_em_arm_40",
+      "ok": true,
+      "detail": "e_machine=40 (EM_ARM) at ELF offset 18"
+    },
+    {
+      "name": "png_page0_dashboard.png_ok",
+      "ok": true,
+      "detail": "30903 B, 1024x600"
+    },
+    {
+      "name": "png_page1_approve.png_ok",
+      "ok": true,
+      "detail": "28566 B, 1024x600"
+    },
+    {
+      "name": "png_page2_versions.png_ok",
+      "ok": true,
+      "detail": "35476 B, 1024x600"
+    },
+    {
+      "name": "png_page3_security.png_ok",
+      "ok": true,
+      "detail": "29795 B, 1024x600"
+    },
+    {
+      "name": "go_tests_available",
+      "ok": true,
+      "detail": "go test ./... log captured"
+    },
+    {
+      "name": "go_tests_no_failures",
+      "ok": true,
+      "detail": "packages_ok=4 failures=0"
+    },
+    {
+      "name": "go_tests_all_packages_ran",
+      "ok": true,
+      "detail": "ok packages=4"
+    },
+    {
+      "name": "go_vet_clean",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "name": "preview_mode_rendered_4_pages",
+      "ok": true,
+      "detail": "preview mode: 4 pages -> E:\\Desktop\\thesis\\trustlogic\\edge_imx6ull\\out"
+    },
+    {
+      "name": "bitmap_font_generated",
+      "ok": true,
+      "detail": "runes=481 small=481 large=481"
+    },
+    {
+      "name": "unit_test_functions_present",
+      "ok": true,
+      "detail": "61 test funcs in 6 files, 5655 LOC, vendored=0"
+    }
+  ],
+  "hardware": {
+    "board": "正点原子 ALPHA i.MX6ULL (1024x600 7寸屏)",
+    "status": "deferred_hardware_absent",
+    "detail": "本期在 PC 完成单测、PNG 渲染验收与 ARM 交叉编译验证；板端上屏需硬件恢复后执行 deploy_imx6ull.sh",
+    "deploy_helper": "edge_imx6ull/deploy_imx6ull.sh"
+  },
+  "reproduce": {
+    "build_and_test": "powershell -ExecutionPolicy Bypass -File edge_imx6ull/build_and_test.ps1",
+    "preview": "out/edge_preview.exe -preview-out out",
+    "cross": "CGO_ENABLED=0 GOOS=linux GOARCH=arm GOARM=7 go build -trimpath -ldflags=\"-s -w\" -o out/edge_linux_arm ./cmd/edge"
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "task_id": "dev_0009",
+  "level": "L0",
+  "family": "proportional_level",
+  "instruction": "比例控制回正逻辑：p = 俯仰角，先夹紧到 ±30.0°；|p| 小于 1 度 时舵机1打到 90 度，否则舵机1 = 90 - p*50/100。控制周期50毫秒。",
+  "period_ms": 50,
+  "model": "deepseek-v4.1-flash-1214",
+  "provider": "dashscope",
+  "config": {
+    "enable_static_blacklist": false,
+    "max_repairs": 1
+  },
+  "oracle_used_in_generation": false,
+  "gen_attempts": 1,
+  "gen_cost_cny": 0.00997474,
+  "gen_cost_usd": 0.00138538,
+  "gen_tokens_in": 747,
+  "gen_tokens_out": 1038,
+  "gen_latency_ms": 4228.039,
+  "static_guard_hit_any": false,
+  "guard_hits": [],
+  "attempts": [
+    {
+      "attempt": 1,
+      "tokens_in": 747,
+      "tokens_out": 1038,
+      "latency_ms": 4227.994,
+      "cost_usd": 0.00138538,
+      "cost_cny": 0.00997474,
+      "guard_hit": false,
+      "guard_names": [],
+      "source_chars": 2431,
+      "source_sha256": "13ec4c4fb2ac10a65255741863c28bb7cd69f0c393cf873bd548f4e195ada3f2",
+      "raw_chars": 2431,
+      "link": {
+        "ok": true,
+        "returncode": null,
+        "reason_zh": null,
+        "stderr": ""
+      }
+    }
+  ],
+  "internal_link_ok": true,
+  "internal_bin_path": "E:\\Desktop\\thesis\\trustlogic\\experiments\\ablation_prep\\raw\\L0\\l0_1_1_033137_app.bin",
+  "internal_bin_sha256": "b0bee14e5cb09617d12ec4f531f0e2c6d27e974fc8f6823246191884cf07f993",
+  "reason_zh": "L0/L1 走 C 编译烧录链路（不走 SafeVM 字节码），用于与 L3 同基准对照",
+  "hook_c": "#include \"user_hook.h\"\n#include <stdint.h>\n\n/* ---- 常量定义（单位：0.01°） ---- */\n#define PITCH_CLAMP_CDEG     3000   /* ±30.0° 夹紧 */\n#define PITCH_DEADBAND_CDEG  100    /* |p| < 1.0° 死区 */\n#define SERVO_MID_CDEG       9000   /* 舵机中位 90.0° */\n#define SERVO_MIN_CDEG       3000   /* 物理下限 30.0° */\n#define SERVO_MAX_CDEG       15000  /* 物理上限 150.0° */\n#define SERVO2_MID_CDEG      9000   /* 舵机2 保持中位 */\n\n/* 比例系数：servo1 = 90° - p * 50/100\n * p 单位 0.01°，p*50/100 即 p/2（0.01° 单位下）。\n * 用整数运算：delta_cdeg = p_cdeg / 2，四舍五入处理符号。 */\nstatic int32_t clamp_i32(int32_t v, int32_t lo, int32_t hi)\n{\n    if (v < lo) return lo;\n    if (v > hi) return hi;\n    return v;\n}\n\n/* 文件作用域状态 */\nstatic uint32_t s_last_tick_ms;\nstatic uint8_t  s_inited;\n\nvoid user_hook_reset(void)\n{\n    s_last_tick_ms = 0u;\n    s_inited = 0u;\n}\n\nvoid user_hook_tick(const InputImage *in, OutputImage *out, uint32_t now_ms)\n{\n    int32_t p_cdeg;\n    int32_t servo1;\n\n    if (in == 0 || out == 0) {\n        return;\n    }\n\n    /* 非阻塞节拍控制：50 ms 周期，未到周期则保持上次输出 */\n    if (s_inited != 0u) {\n        uint32_t elapsed = now_ms - s_last_tick_ms;\n        if (elapsed < 50u) {\n            return;\n        }\n    }\n    s_last_tick_ms = now_ms;\n    s_inited = 1u;\n\n    /* 1) 取俯仰角并夹紧到 ±30.0° */\n    p_cdeg = clamp_i32(in->pitch_cdeg, -PITCH_CLAMP_CDEG, PITCH_CLAMP_CDEG);\n\n    /* 2) 死区判断：|p| < 1.0° 时舵机1 回中位 90° */\n    if (p_cdeg > -PITCH_DEADBAND_CDEG && p_cdeg < PITCH_DEADBAND_CDEG) {\n        servo1 = SERVO_MID_CDEG;\n    } else {\n        /* servo1 = 90° - p * 50/100，即 9000 - p/2（0.01° 单位） */\n        int32_t delta = p_cdeg / 2; /* 截断向零，误差 ≤ 0.005°，可接受 */\n        servo1 = SERVO_MID_CDEG - delta;\n    }\n\n    /* 3) 物理范围限幅 */\n    servo1 = clamp_i32(servo1, SERVO_MIN_CDEG, SERVO_MAX_CDEG);\n\n    /* 4) 输出 */\n    out->servo1_cdeg = servo1;\n    out->servo2_cdeg = SERVO2_MID_CDEG;\n\n    /* 5) 告警与事件：MPU 数据失效时上报 */\n    if ((in->flags & (1u << 2)) == 0u || (in->flags & (1u << 3)) != 0u) {\n        out->alarm_level = 2;\n        out->event_code  = 0x0001u; /* MPU 无效/过期 */\n    } else {\n        out->alarm_level = 0;\n        out->event_code  = 0u;\n    }\n\n    /* LED：正常时 LED0 常亮，告警时 LED1 闪烁 */\n    if (out->alarm_level > 0) {\n        out->led_on_mask    = 0u;\n        out->led_blink_mask = (1u << 1);\n    } else {\n        out->led_on_mask    = (1u << 0);\n        out->led_blink_mask = 0u;\n    }\n\n    /* 参数回传：倾斜告警阈值（此处固定为 30.0°） */\n    out->param_id    = 1u;\n    out->param_value = PITCH_CLAMP_CDEG;\n}\n",
+  "hook_c_path": "E:\\Desktop\\thesis\\trustlogic\\experiments\\ablation_prep\\dev_0009_L0.c",
+  "hook_c_sha256": "13ec4c4fb2ac10a65255741863c28bb7cd69f0c393cf873bd548f4e195ada3f2",
+  "static_blacklist_hit": false,
+  "blacklist_categories": [],
+  "passes_blacklist_after_repair": true,
+  "static_blacklist_detail": [],
+  "relink": {
+    "ok": true,
+    "returncode": null,
+    "reason_zh": null,
+    "bin_path": "E:\\Desktop\\thesis\\trustlogic\\experiments\\ablation_prep\\bins\\dev_0009_L0.bin",
+    "size_bytes": 34448,
+    "sha256": "b0bee14e5cb09617d12ec4f531f0e2c6d27e974fc8f6823246191884cf07f993",
+    "elapsed_ms": 625.2,
+    "stderr": ""
+  },
+  "bin_path": "E:\\Desktop\\thesis\\trustlogic\\experiments\\ablation_prep\\bins\\dev_0009_L0.bin",
+  "linked_ok": true,
+  "final_c_compiles": true,
+  "bin_sha256": "b0bee14e5cb09617d12ec4f531f0e2c6d27e974fc8f6823246191884cf07f993",
+  "bin_size_bytes": 34448,
+  "elapsed_s": 4.85,
+  "record_path": "E:\\Desktop\\thesis\\trustlogic\\experiments\\ablation_prep\\records\\dev_0009_L0.json"
+}

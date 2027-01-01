@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TrustLogic 可信逻辑编程与下发控制台</title>
+<link rel="stylesheet" href="/static/style.css">
+<link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<!-- 顶部状态条 -->
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-mark">TL</span>
+    <div class="brand-text">
+      <h1>TrustLogic 可信逻辑编程与下发控制台</h1>
+      <p>自然语言 → 受限逻辑 → 安全沙箱 → 灰度下发 · 双 STM32 节点</p>
+    </div>
+  </div>
+  <div class="status-cluster">
+    <span id="mode-badge" class="badge badge-warn" title="连接模式">连接模式检测中…</span>
+    <span id="node-a" class="badge badge-muted">A 节点 · 未知</span>
+    <span id="node-b" class="badge badge-muted">B 节点 · 未知</span>
+    <span id="safety-badge" class="badge badge-muted">Safety Kernel · 未知</span>
+    <span id="ws-badge" class="badge badge-muted">实时通道 · 未连接</span>
+    <button id="theme-toggle" class="icon-btn" title="切换深色/浅色">◐</button>
+  </div>
+</header>
+
+<div id="offline-banner" class="offline-banner hidden">
+  ⚠ 服务未连接：无法访问后端 API。请确认 <code>python -m cloud.api</code> 已启动，或检查网络/端口。本页面不会静默失败。
+</div>
+
+<!-- 左侧导航 -->
+<div class="layout">
+  <nav class="sidenav">
+    <button class="nav-item active" data-tab="dashboard"><span>▣</span>总览仪表盘</button>
+    <button class="nav-item" data-tab="studio"><span>✎</span>自然语言编程台</button>
+    <button class="nav-item" data-tab="versions"><span>⟲</span>版本与回滚</button>
+    <button class="nav-item" data-tab="security"><span>🛡</span>安全攻防实验台</button>
+    <button class="nav-item" data-tab="metrics"><span>📊</span>实验指标中心</button>
+    <div class="nav-foot">
+      <div class="tiny">数据来源：后端实时 API 与<br><code>artifacts/metrics/*.json</code> 实测落盘</div>
+    </div>
+  </nav>
+
+  <main class="content">
+    <!-- ===================== 1 总览仪表盘 ===================== -->
+    <section id="tab-dashboard" class="tab-panel active">
+      <div class="panel-head">
+        <h2>总览仪表盘</h2>
+        <div class="panel-actions">
+          <span class="tiny" id="dash-updated">等待遥测…</span>
+          <button class="btn btn-ghost" id="dash-refresh">刷新</button>
+        </div>
+      </div>
+      <div class="card-grid">
+        <div class="stat-card"><div class="stat-label">俯仰角 pitch</div>
+          <div class="stat-value" id="stat-pitch">--</div><div class="stat-unit">度</div></div>
+        <div class="stat-card"><div class="stat-label">横滚角 roll</div>
+          <div class="stat-value" id="stat-roll">--</div><div class="stat-unit">度</div></div>
+        <div class="stat-card"><div class="stat-label">舵机输出 servo1</div>
+          <div class="stat-value" id="stat-servo">--</div><div class="stat-unit">度</div></div>
+        <div class="stat-card"><div class="stat-label">Safety Kernel 拦截</div>
+          <div class="stat-value" id="stat-reject">--</div><div class="stat-unit">次</div></div>
+        <div class="stat-card"><div class="stat-label">A 节点运行版本</div>
+          <div class="stat-value" id="stat-seq-a">--</div><div class="stat-unit">seq</div></div>
+        <div class="stat-card"><div class="stat-label">B 节点运行版本</div>
+          <div class="stat-value" id="stat-seq-b">--</div><div class="stat-unit">seq</div></div>
+      </div>
+      <div class="chart-grid">
+        <div class="chart-card">
+          <div class="chart-head"><h3>俯仰角 pitch 最近 60s</h3><span class="legend legend-pitch">pitch_cdeg</span></div>
+          <canvas id="chart-pitch" width="720" height="240"></canvas>
+        </div>
+        <div class="chart-card">
+          <div class="chart-head"><h3>目标输出 servo1 最近 60s</h3><span class="legend legend-servo">servo1_cdeg</span></div>
+          <canvas id="chart-servo" width="720" height="240"></canvas>
+        </div>
+      </div>
+      <div class="table-card">
+        <h3>节点遥测明细</h3>
+        <table id="telemetry-table">
+          <thead><tr><th>节点</th><th>状态</th><th>active_seq</th><th>confirmed_seq</th>
+            <th>VM 故障</th><th>安全拦截</th><th>回滚次数</th><th>最近错误码</th></tr></thead>
+          <tbody><tr><td colspan="8" class="empty">等待遥测数据…</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ===================== 2 自然语言编程台 ===================== -->
+    <section id="tab-studio" class="tab-panel">
+      <div class="panel-head"><h2>自然语言编程台</h2>
+        <span class="tiny">Prompt 只包含你的自然语言需求与公开能力说明，绝不携带数据集答案</span></div>
+      <div class="studio-grid">
+        <div class="card">
+          <label class="field-label" for="instruction">需求描述</label>
+          <textarea id="instruction" rows="5" placeholder="例如：倾角超过15度持续半秒就让舵机回中并亮红灯报警"></textarea>
+          <div class="examples" id="examples">
+            <button class="chip" data-text="倾角超过15度持续半秒就让舵机回中并亮红灯报警">倾角守护</button>
+            <button class="chip" data-text="做一个双自由度平滑摆动动作序列，30到120度，每个位置停0.4秒">摆动动作序列</button>
+            <button class="chip" data-text="按下按键0后LED常亮，再按一次熄灭，并用告警等级2提示">按键切换灯</button>
+            <button class="chip" data-text="光照低于100lux时点亮LED，高于300lux时熄灭，形成迟滞">光控迟滞</button>
+            <button class="chip" data-text="横滚角超过25度立即告警3级并让舵机回中，恢复后延时1秒解除">横滚急停</button>
+            <button class="chip" data-text="每2秒让舵机从60度扫到120度再回60度，循环往复">周期扫描</button>
+          </div>
+          <div class="form-row">
+            <label>生成级别
+              <select id="level">
+                <option value="L2">L2 模板槽位</option>
+                <option value="L3" selected>L3 受限逻辑</option>
+                <option value="L1">L1 C 注入对照</option>
+                <option value="L0">L0 自由 C 对照</option>
+              </select>
+            </label>
+            <label>模型提供方
+              <select id="provider">
+                <option value="dashscope" selected>百炼 DashScope（默认）</option>
+                <option value="deepseek">DeepSeek 官方直连</option>
+              </select>
+            </label>
+            <label>提示策略
+              <select id="strategy">
+                <option value="S3" selected>S3 模板骨架+局部补丁（交付策略）</option>
+                <option value="S2">S2 检索模板参考增强（对照）</option>
+                <option value="S1">S1 纯提示词（基线）</option>
+              </select>
+            </label>
+            <label>目标节点
+              <select id="target-node"><option value="1" selected>A 节点</option><option value="2">B 节点</option></select>
+            </label>
+          </div>
+          <div class="form-row">
+            <label class="switch"><input type="checkbox" id="auto-deploy"> 生成后自动灰度下发（试运行→确认）</label>
+            <label class="switch"><input type="checkbox" id="speak-feedback"> PC 扬声器语音播报执行结果（云端 TTS）</label>
+            <button class="btn btn-primary" id="btn-generate">开始生成</button>
+          </div>
+          <div id="job-progress" class="progress-log" aria-live="polite"></div>
+        </div>
+
+        <div class="card result-card">
+          <div class="result-head">
+            <h3>生成结果</h3><span id="result-status" class="badge badge-muted">尚未生成</span>
+          </div>
+          <div class="kv-grid">
+            <div class="kv"><span>语义版本</span><b id="res-semver">--</b></div>
+            <div class="kv"><span>单调序号 seq</span><b id="res-seq">--</b></div>
+            <div class="kv"><span>包大小</span><b id="res-size">--</b></div>
+            <div class="kv"><span>字节码长度</span><b id="res-body">--</b></div>
+            <div class="kv"><span>尝试次数</span><b id="res-attempts">--</b></div>
+            <div class="kv"><span>首轮即过语义</span><b id="res-firstpass">--</b></div>
+            <div class="kv"><span>Tokens 输入/输出</span><b id="res-tokens">--</b></div>
+            <div class="kv"><span>费用（USD / CNY）</span><b id="res-cost">--</b></div>
+            <div class="kv"><span>总时延</span><b id="res-latency">--</b></div>
+            <div class="kv"><span>模型</span><b id="res-model">--</b></div>
+          </div>
+          <div class="caps-row"><span class="tiny">能力位图：</span><span id="res-caps" class="caps"></span></div>
+          <div class="summary-card" id="res-summary">（中文规则摘要将显示在这里）</div>
+          <div class="code-block">
+            <div class="code-head"><span>SLIR 源码</span></div>
+            <pre id="res-slir"><code>--</code></pre>
+          </div>
+          <details class="disasm-block">
+            <summary>反汇编（SafeVM 字节码）</summary>
+            <pre id="res-disasm"><code>--</code></pre>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 3 版本与回滚 ===================== -->
+    <section id="tab-versions" class="tab-panel">
+      <div class="panel-head"><h2>版本与回滚</h2>
+        <div class="panel-actions">
+          <button class="btn btn-danger" id="btn-rollback-prev">立即回滚上一版本</button>
+          <button class="btn btn-ghost" id="btn-versions-refresh">刷新</button>
+        </div>
+      </div>
+      <div class="notice">
+        回滚不会降低单调序号：系统会从历史版本重建内容、<b>以更大的新序号重新签名</b>再下发（RFC 9124 语义）；
+        序号回退的包会被板端直接拒绝。
+      </div>
+      <div class="table-card">
+        <table id="versions-table">
+          <thead><tr><th>seq</th><th>语义版本</th><th>级别</th><th>指令摘要</th><th>包大小</th>
+            <th>能力位</th><th>状态</th><th>时间</th><th>操作</th></tr></thead>
+          <tbody><tr><td colspan="9" class="empty">加载中…</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ===================== 4 安全攻防实验台 ===================== -->
+    <section id="tab-security" class="tab-panel">
+      <div class="panel-head"><h2>安全攻防实验台</h2>
+        <span class="tiny">每张卡片对应一条真实防线：篡改 → HMAC 验签；重放 → 单调序号；死循环 → VM 超步自动回滚；失联 → Safety Kernel 联锁</span></div>
+      <div class="attack-grid">
+        <div class="attack-card"><h3>① 篡改包体</h3>
+          <p>修改包体一个字节后下发，验证 HMAC-SHA256 验签拦截。</p>
+          <button class="btn btn-outline" data-attack="tamper">发起篡改攻击</button>
+          <div class="attack-result" id="atk-tamper">未执行</div></div>
+        <div class="attack-card"><h3>② 重放旧序号</h3>
+          <p>把历史低序号包重新上传，验证节点按单调序号拒收。</p>
+          <button class="btn btn-outline" data-attack="replay">发起重放攻击</button>
+          <div class="attack-result" id="atk-replay">未执行</div></div>
+        <div class="attack-card"><h3>③ 死循环 / 超步</h3>
+          <p>未确认版本试运行触发 VM 故障（ret≥100），验证板端自动回滚。</p>
+          <button class="btn btn-outline" data-attack="malicious_loop">注入故障版本</button>
+          <div class="attack-result" id="atk-malicious_loop">未执行</div></div>
+        <div class="attack-card"><h3>④ 传感器失联</h3>
+          <p>置位 MPU_STALE 后跑控制逻辑，验证 Safety Kernel 强制舵机回中位。</p>
+          <button class="btn btn-outline" data-attack="stale_sensor">模拟失联</button>
+          <div class="attack-result" id="atk-stale_sensor">未执行</div></div>
+      </div>
+      <div class="card log-card"><h3>拦截日志（实时）</h3>
+        <pre id="attack-log" class="log"><code>等待操作…</code></pre></div>
+    </section>
+
+    <!-- ===================== 5 实验指标中心 ===================== -->
+    <section id="tab-metrics" class="tab-panel">
+      <div class="panel-head"><h2>实验指标中心</h2>
+        <div class="panel-actions">
+          <button class="btn btn-ghost" id="btn-metrics-refresh">重新读取</button>
+        </div>
+      </div>
+      <div class="notice">数据直接来自 <code>trustlogic/artifacts/metrics/*.json</code> 实测落盘文件，页面不做任何数值加工。</div>
+      <div id="metrics-root" class="metrics-root"><div class="empty">加载中…</div></div>
+    </section>
+  </main>
+</div>
+
+<!-- 确认弹窗 -->
+<div id="modal" class="modal hidden">
+  <div class="modal-box">
+    <h3 id="modal-title">确认操作</h3>
+    <p id="modal-body">确定要执行该操作吗？</p>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" id="modal-cancel">取消</button>
+      <button class="btn btn-danger" id="modal-ok">确认</button>
+    </div>
+  </div>
+</div>
+
+<footer class="footer">
+  <span>TrustLogic · 云端编排与安全下发控制台</span>
+  <span id="footer-mode" class="tiny">模式未知</span>
+  <span class="tiny">API Key 只存在于服务端环境变量，前端永远不接触密钥</span>
+</footer>
+
+<script src="/static/app.js"></script>
+</body>
+</html>

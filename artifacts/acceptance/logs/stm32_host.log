@@ -1,0 +1,17 @@
+# step: stm32_host
+# group: B  STM32 4 页存储掉电矩阵（7851 断言）
+# command: [python] stm32/tests_host/run_host_tests.py
+# status: pass  exit=0  elapsed=1.11s
+# notes: TESTS: 7851 passed, 0 failed（mock 64 KiB flash）
+
+## stdout
+[host] compiling script_store tests with C:\mingw64\bin\gcc.exe
+[host] running test_script_store.exe
+script_store host tests (mock 64 KiB flash)
+  power-loss matrix: 964 cut points exercised
+TESTS: 7851 passed, 0 failed
+[host] OK - TESTS: 7851 passed, 0 failed
+
+
+## stderr
+

@@ -1,0 +1,349 @@
+{
+  "mode": "real",
+  "runtime_core_present": true,
+  "nodes": [
+    {
+      "node": 1,
+      "letter": "A",
+      "node_id_macro": "TRUSTLOGIC_NODE_ID=1",
+      "stub_link": false,
+      "build_dir": "E:\\Desktop\\thesis\\trustlogic\\stm32\\build_A",
+      "hook_source": "E:\\Desktop\\thesis\\trustlogic\\stm32\\app\\user_hook_default.c",
+      "elf": "E:\\Desktop\\thesis\\trustlogic\\stm32\\build_A\\app_nodeA.elf",
+      "bin": "E:\\Desktop\\thesis\\trustlogic\\stm32\\build_A\\app_nodeA.bin",
+      "libtrustlogic_core": "E:\\Desktop\\thesis\\trustlogic\\stm32\\build_A\\libtrustlogic_core.a",
+      "map": "E:\\Desktop\\thesis\\trustlogic\\stm32\\build_A\\app_nodeA.map",
+      "sizes": {
+        "text": 35376,
+        "data": 352,
+        "bss": 18016,
+        "flash_bytes": 35732,
+        "ram_bytes": 18368,
+        "flash_budget": 61440,
+        "ram_budget": 20480,
+        "flash_free": 25708,
+        "ram_free": 2112,
+        "isr_vector_addr": 134217728,
+        "isr_vector_size": 268,
+        "bin_bytes": 35732
+      },
+      "vector_table": {
+        "vectors": {
+          "HardFault_Handler": {
+            "vector_index": 3,
+            "symbol": 134221320,
+            "vector": 134221321,
+            "ok": true
+          },
+          "SysTick_Handler": {
+            "vector_index": 15,
+            "symbol": 134221400,
+            "vector": 134221401,
+            "ok": true
+          },
+          "USART1_IRQHandler": {
+            "vector_index": 53,
+            "symbol": 134221496,
+            "vector": 134221497,
+            "ok": true
+          },
+          "USART3_IRQHandler": {
+            "vector_index": 55,
+            "symbol": 134221520,
+            "vector": 134221521,
+            "ok": true
+          }
+        },
+        "default_handler": 134219876,
+        "vectors_ok": true,
+        "script_page_overlap": []
+      },
+      "ram_top_symbols": [
+        {
+          "name": "ucHeap",
+          "bytes": 6144,
+          "kind": "b"
+        },
+        {
+          "name": "g_steps_at",
+          "bytes": 1536,
+          "kind": "b"
+        },
+        {
+          "name": "s_rx_storage_peer",
+          "bytes": 1024,
+          "kind": "b"
+        },
+        {
+          "name": "s_rx_storage_esp32",
+          "bytes": 1024,
+          "kind": "b"
+        },
+        {
+          "name": "s_stage_buf",
+          "bytes": 864,
+          "kind": "b"
+        },
+        {
+          "name": "g_sp_at",
+          "bytes": 768,
+          "kind": "b"
+        },
+        {
+          "name": "g_ctl",
+          "bytes": 592,
+          "kind": "B"
+        },
+        {
+          "name": "s_asm_peer",
+          "bytes": 532,
+          "kind": "b"
+        },
+        {
+          "name": "s_asm_esp32",
+          "bytes": 532,
+          "kind": "b"
+        },
+        {
+          "name": "s_cobs",
+          "bytes": 529,
+          "kind": "b"
+        },
+        {
+          "name": "s_tx_frame",
+          "bytes": 524,
+          "kind": "b"
+        },
+        {
+          "name": "s_raw_body",
+          "bytes": 440,
+          "kind": "b"
+        },
+        {
+          "name": "_impure_data",
+          "bytes": 320,
+          "kind": "D"
+        },
+        {
+          "name": "__sf",
+          "bytes": 312,
+          "kind": "B"
+        }
+      ],
+      "build_seconds": 1.55,
+      "core_objects": [
+        "app_main.o",
+        "app_board.o",
+        "app_fault.o",
+        "app_stm32_it.o",
+        "app_stm32f1xx_hal_msp.o",
+        "app_script_store.o",
+        "app_flash_port_stm32.o",
+        "app_tasks_sensor.o",
+        "app_tasks_control.o",
+        "app_tasks_comm.o",
+        "app_proto_link.o",
+        "app_pkg_ops.o",
+        "app_vmtest.o",
+        "cmsis_system_stm32f1xx.o",
+        "hal_stm32f1xx_hal.o",
+        "hal_stm32f1xx_hal_cortex.o",
+        "hal_stm32f1xx_hal_rcc.o",
+        "hal_stm32f1xx_hal_rcc_ex.o",
+        "hal_stm32f1xx_hal_gpio.o",
+        "hal_stm32f1xx_hal_uart.o",
+        "hal_stm32f1xx_hal_i2c.o",
+        "hal_stm32f1xx_hal_tim.o",
+        "hal_stm32f1xx_hal_tim_ex.o",
+        "hal_stm32f1xx_hal_flash.o",
+        "hal_stm32f1xx_hal_flash_ex.o",
+        "hal_stm32f1xx_hal_dma.o",
+        "hal_stm32f1xx_hal_pwr.o",
+        "rtos_tasks.o",
+        "rtos_queue.o",
+        "rtos_list.o",
+        "rtos_port.o",
+        "rtos_heap_4.o",
+        "rt_cobs.o",
+        "rt_crc16.o",
+        "rt_safevm.o",
+        "rt_validator.o",
+        "rt_safety.o",
+        "rt_crypto_mini.o"
+      ]
+    },
+    {
+      "node": 2,
+      "letter": "B",
+      "node_id_macro": "TRUSTLOGIC_NODE_ID=2",
+      "stub_link": false,
+      "build_dir": "E:\\Desktop\\thesis\\trustlogic\\stm32\\build_B",
+      "hook_source": "E:\\Desktop\\thesis\\trustlogic\\stm32\\app\\user_hook_default.c",
+      "elf": "E:\\Desktop\\thesis\\trustlogic\\stm32\\build_B\\app_nodeB.elf",
+      "bin": "E:\\Desktop\\thesis\\trustlogic\\stm32\\build_B\\app_nodeB.bin",
+      "libtrustlogic_core": "E:\\Desktop\\thesis\\trustlogic\\stm32\\build_B\\libtrustlogic_core.a",
+      "map": "E:\\Desktop\\thesis\\trustlogic\\stm32\\build_B\\app_nodeB.map",
+      "sizes": {
+        "text": 28964,
+        "data": 24,
+        "bss": 18304,
+        "flash_bytes": 28992,
+        "ram_bytes": 18328,
+        "flash_budget": 61440,
+        "ram_budget": 20480,
+        "flash_free": 32448,
+        "ram_free": 2152,
+        "isr_vector_addr": 134217728,
+        "isr_vector_size": 268,
+        "bin_bytes": 28992
+      },
+      "vector_table": {
+        "vectors": {
+          "HardFault_Handler": {
+            "vector_index": 3,
+            "symbol": 134219704,
+            "vector": 134219705,
+            "ok": true
+          },
+          "SysTick_Handler": {
+            "vector_index": 15,
+            "symbol": 134219784,
+            "vector": 134219785,
+            "ok": true
+          },
+          "USART1_IRQHandler": {
+            "vector_index": 53,
+            "symbol": 134219880,
+            "vector": 134219881,
+            "ok": true
+          },
+          "USART3_IRQHandler": {
+            "vector_index": 55,
+            "symbol": 134219904,
+            "vector": 134219905,
+            "ok": true
+          }
+        },
+        "default_handler": 134218308,
+        "vectors_ok": true,
+        "script_page_overlap": []
+      },
+      "ram_top_symbols": [
+        {
+          "name": "ucHeap",
+          "bytes": 6144,
+          "kind": "b"
+        },
+        {
+          "name": "g_steps_at",
+          "bytes": 1536,
+          "kind": "b"
+        },
+        {
+          "name": "s_rx_storage_peer",
+          "bytes": 1024,
+          "kind": "b"
+        },
+        {
+          "name": "s_rx_storage_esp32",
+          "bytes": 1024,
+          "kind": "b"
+        },
+        {
+          "name": "s_stage_buf",
+          "bytes": 864,
+          "kind": "b"
+        },
+        {
+          "name": "s_shadow_body_copy.0",
+          "bytes": 768,
+          "kind": "b"
+        },
+        {
+          "name": "g_sp_at",
+          "bytes": 768,
+          "kind": "b"
+        },
+        {
+          "name": "g_ctl",
+          "bytes": 592,
+          "kind": "B"
+        },
+        {
+          "name": "s_asm_peer",
+          "bytes": 532,
+          "kind": "b"
+        },
+        {
+          "name": "s_asm_esp32",
+          "bytes": 532,
+          "kind": "b"
+        },
+        {
+          "name": "s_cobs",
+          "bytes": 529,
+          "kind": "b"
+        },
+        {
+          "name": "s_tx_frame",
+          "bytes": 524,
+          "kind": "b"
+        },
+        {
+          "name": "s_raw_body",
+          "bytes": 440,
+          "kind": "b"
+        },
+        {
+          "name": "s_raw_vm",
+          "bytes": 172,
+          "kind": "b"
+        }
+      ],
+      "build_seconds": 1.53,
+      "core_objects": [
+        "app_main.o",
+        "app_board.o",
+        "app_fault.o",
+        "app_stm32_it.o",
+        "app_stm32f1xx_hal_msp.o",
+        "app_script_store.o",
+        "app_flash_port_stm32.o",
+        "app_tasks_sensor.o",
+        "app_tasks_control.o",
+        "app_tasks_comm.o",
+        "app_proto_link.o",
+        "app_pkg_ops.o",
+        "app_vmtest.o",
+        "cmsis_system_stm32f1xx.o",
+        "hal_stm32f1xx_hal.o",
+        "hal_stm32f1xx_hal_cortex.o",
+        "hal_stm32f1xx_hal_rcc.o",
+        "hal_stm32f1xx_hal_rcc_ex.o",
+        "hal_stm32f1xx_hal_gpio.o",
+        "hal_stm32f1xx_hal_uart.o",
+        "hal_stm32f1xx_hal_i2c.o",
+        "hal_stm32f1xx_hal_tim.o",
+        "hal_stm32f1xx_hal_tim_ex.o",
+        "hal_stm32f1xx_hal_flash.o",
+        "hal_stm32f1xx_hal_flash_ex.o",
+        "hal_stm32f1xx_hal_dma.o",
+        "hal_stm32f1xx_hal_pwr.o",
+        "rtos_tasks.o",
+        "rtos_queue.o",
+        "rtos_list.o",
+        "rtos_port.o",
+        "rtos_heap_4.o",
+        "rt_cobs.o",
+        "rt_crc16.o",
+        "rt_safevm.o",
+        "rt_validator.o",
+        "rt_safety.o",
+        "rt_crypto_mini.o"
+      ]
+    }
+  ],
+  "flash_budget": 61440,
+  "ram_budget": 20480,
+  "hmac_key_hex": "0102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f20"
+}

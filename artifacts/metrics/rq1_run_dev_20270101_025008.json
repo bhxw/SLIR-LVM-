@@ -1,0 +1,24 @@
+{
+ "split": "dev",
+ "strategies": [
+  "S1",
+  "S2",
+  "S3"
+ ],
+ "repeats": 1,
+ "seeds": [
+  42
+ ],
+ "jobs": 180,
+ "elapsed_s": 33.6,
+ "cost_cny": 0.845591,
+ "tokens_in": 320997,
+ "tokens_out": 23520,
+ "network_exhausted_jobs": 0,
+ "job_errors": 0,
+ "raw_path": "experiments\\rq1\\raw\\pilot_raw.jsonl",
+ "model": "deepseek-v4.1-flash-1214",
+ "temperature": 0.2,
+ "enable_thinking": false,
+ "max_repairs": 2
+}

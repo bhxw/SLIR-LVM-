@@ -1,0 +1,71 @@
+{
+  "task_id": "dev_0012",
+  "level": "L0",
+  "family": "emit_event_sync",
+  "instruction": "做节点间协同：俯仰角越过10度时向另一节点发送事件 5（只发一次），本地 LED 掩码设为 4；回落则关灯并可再次触发。50ms 周期。",
+  "period_ms": 50,
+  "model": "deepseek-v4.1-flash-1214",
+  "provider": "dashscope",
+  "config": {
+    "enable_static_blacklist": false,
+    "max_repairs": 1
+  },
+  "oracle_used_in_generation": false,
+  "gen_attempts": 1,
+  "gen_cost_cny": 0.00502157,
+  "gen_cost_usd": 0.00069744,
+  "gen_tokens_in": 730,
+  "gen_tokens_out": 434,
+  "gen_latency_ms": 2395.693,
+  "static_guard_hit_any": false,
+  "guard_hits": [],
+  "attempts": [
+    {
+      "attempt": 1,
+      "tokens_in": 730,
+      "tokens_out": 434,
+      "latency_ms": 2395.654,
+      "cost_usd": 0.00069744,
+      "cost_cny": 0.00502157,
+      "guard_hit": false,
+      "guard_names": [],
+      "source_chars": 1108,
+      "source_sha256": "5a34f8a3f1f3772da1791edd9cf8d03c3adbcd7ab8185b27ed5e89afd5fa3b96",
+      "raw_chars": 1108,
+      "link": {
+        "ok": true,
+        "returncode": null,
+        "reason_zh": null,
+        "stderr": ""
+      }
+    }
+  ],
+  "internal_link_ok": true,
+  "internal_bin_path": "E:\\Desktop\\thesis\\trustlogic\\experiments\\ablation_prep\\raw\\L0\\l0_1_1_033201_app.bin",
+  "internal_bin_sha256": "d15b7433b606d94d58ab381f0613cc3e8b4d4dda5d4b7524e18ab8282c5cee8b",
+  "reason_zh": "L0/L1 走 C 编译烧录链路（不走 SafeVM 字节码），用于与 L3 同基准对照",
+  "hook_c": "#include \"user_hook.h\"\n#include <stdint.h>\n\n/* 俯仰角阈值：10.0° = 1000 (0.01° 单位) */\n#define PITCH_THRESHOLD_CDEG  1000\n/* 本地 LED 掩码：bit2 */\n#define LED_MASK_TILT         4u\n/* 事件码：5 */\n#define EVENT_TILT            5u\n\n/* 状态：是否已触发（用于只发一次事件） */\nstatic uint8_t s_tilt_active;\n\nvoid user_hook_reset(void)\n{\n    s_tilt_active = 0u;\n}\n\nvoid user_hook_tick(const InputImage *in, OutputImage *out, uint32_t now_ms)\n{\n    (void)now_ms;\n\n    if (in == 0 || out == 0) {\n        return;\n    }\n\n    /* 默认输出：不改变舵机/告警，事件清零 */\n    out->event_code = 0u;\n\n    /* MPU 数据无效或过期时不做判断，保持当前状态 */\n    if ((in->flags & (1u << 2)) == 0u || (in->flags & (1u << 3)) != 0u) {\n        return;\n    }\n\n    if (in->pitch_cdeg > PITCH_THRESHOLD_CDEG) {\n        /* 越过阈值：本地 LED 掩码设为 4 */\n        out->led_on_mask = LED_MASK_TILT;\n        out->led_blink_mask = 0u;\n\n        /* 只发一次事件 5 */\n        if (s_tilt_active == 0u) {\n            s_tilt_active = 1u;\n            out->event_code = EVENT_TILT;\n        }\n    } else {\n        /* 回落：关灯，允许再次触发 */\n        out->led_on_mask = 0u;\n        out->led_blink_mask = 0u;\n        s_tilt_active = 0u;\n    }\n}\n",
+  "hook_c_path": "E:\\Desktop\\thesis\\trustlogic\\experiments\\ablation_prep\\dev_0012_L0.c",
+  "hook_c_sha256": "5a34f8a3f1f3772da1791edd9cf8d03c3adbcd7ab8185b27ed5e89afd5fa3b96",
+  "static_blacklist_hit": false,
+  "blacklist_categories": [],
+  "passes_blacklist_after_repair": true,
+  "static_blacklist_detail": [],
+  "relink": {
+    "ok": true,
+    "returncode": null,
+    "reason_zh": null,
+    "bin_path": "E:\\Desktop\\thesis\\trustlogic\\experiments\\ablation_prep\\bins\\dev_0012_L0.bin",
+    "size_bytes": 34368,
+    "sha256": "d15b7433b606d94d58ab381f0613cc3e8b4d4dda5d4b7524e18ab8282c5cee8b",
+    "elapsed_ms": 674.72,
+    "stderr": ""
+  },
+  "bin_path": "E:\\Desktop\\thesis\\trustlogic\\experiments\\ablation_prep\\bins\\dev_0012_L0.bin",
+  "linked_ok": true,
+  "final_c_compiles": true,
+  "bin_sha256": "d15b7433b606d94d58ab381f0613cc3e8b4d4dda5d4b7524e18ab8282c5cee8b",
+  "bin_size_bytes": 34368,
+  "elapsed_s": 3.07,
+  "record_path": "E:\\Desktop\\thesis\\trustlogic\\experiments\\ablation_prep\\records\\dev_0012_L0.json"
+}

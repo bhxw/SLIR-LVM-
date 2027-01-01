@@ -1,0 +1,71 @@
+{
+  "task_id": "dev_0008",
+  "level": "L0",
+  "family": "lux_ladder",
+  "instruction": "三档照明：lux < 80 → LED 掩码 5、告警 2；80 ≤ lux < 580 → LED 掩码 1、告警 0；lux ≥ 580 → LED 全灭、告警 0。",
+  "period_ms": 50,
+  "model": "deepseek-v4.1-flash-1214",
+  "provider": "dashscope",
+  "config": {
+    "enable_static_blacklist": false,
+    "max_repairs": 1
+  },
+  "oracle_used_in_generation": false,
+  "gen_attempts": 1,
+  "gen_cost_cny": 0.00775159,
+  "gen_cost_usd": 0.00107661,
+  "gen_tokens_in": 739,
+  "gen_tokens_out": 767,
+  "gen_latency_ms": 3539.148,
+  "static_guard_hit_any": false,
+  "guard_hits": [],
+  "attempts": [
+    {
+      "attempt": 1,
+      "tokens_in": 739,
+      "tokens_out": 767,
+      "latency_ms": 3539.083,
+      "cost_usd": 0.00107661,
+      "cost_cny": 0.00775159,
+      "guard_hit": false,
+      "guard_names": [],
+      "source_chars": 2134,
+      "source_sha256": "9cd2009f8f93742059b6c07160cd5905eadd9c9f79ef997b6519fb82a642cc19",
+      "raw_chars": 2134,
+      "link": {
+        "ok": true,
+        "returncode": null,
+        "reason_zh": null,
+        "stderr": ""
+      }
+    }
+  ],
+  "internal_link_ok": true,
+  "internal_bin_path": "E:\\Desktop\\thesis\\trustlogic\\experiments\\ablation_prep\\raw\\L0\\l0_1_1_033128_app.bin",
+  "internal_bin_sha256": "e32c0eef3fdd5587cd83f1e4928abb74a470799af0f3fd1afd2e80fc34a516a1",
+  "reason_zh": "L0/L1 走 C 编译烧录链路（不走 SafeVM 字节码），用于与 L3 同基准对照",
+  "hook_c": "#include \"user_hook.h\"\n#include <stdint.h>\n\n/* 三档照明阈值（lux） */\n#define LUX_LOW_THRESHOLD   80\n#define LUX_HIGH_THRESHOLD  580\n\n/* 输出掩码与告警等级 */\n#define LED_MASK_LOW        5u   /* 低照度：LED 掩码 5 */\n#define LED_MASK_MID        1u   /* 中照度：LED 掩码 1 */\n#define LED_MASK_HIGH       0u   /* 高照度：LED 全灭 */\n\n#define ALARM_LOW           2\n#define ALARM_MID           0\n#define ALARM_HIGH          0\n\n/* 舵机中位（0.01°） */\n#define SERVO_CENTER_CDEG   9000\n\n/* 事件码：光照无效 */\n#define EVENT_LUX_INVALID   1u\n\n/* 文件作用域状态 */\nstatic uint32_t s_last_tick_ms;\nstatic uint32_t s_tick_count;\nstatic int32_t  s_last_alarm_level;\nstatic uint32_t s_last_led_mask;\n\nvoid user_hook_reset(void)\n{\n    s_last_tick_ms     = 0u;\n    s_tick_count       = 0u;\n    s_last_alarm_level = 0;\n    s_last_led_mask    = 0u;\n}\n\nvoid user_hook_tick(const InputImage *in, OutputImage *out, uint32_t now_ms)\n{\n    int32_t  lux;\n    uint32_t led_mask;\n    int32_t  alarm;\n    uint32_t event_code;\n\n    if ((in == 0) || (out == 0)) {\n        return;\n    }\n\n    /* 非阻塞计时：记录本拍时间戳与计数（50 ms 周期由调度器保证） */\n    s_last_tick_ms = now_ms;\n    s_tick_count++;\n\n    /* 舵机保持中位，不参与本需求 */\n    out->servo1_cdeg = SERVO_CENTER_CDEG;\n    out->servo2_cdeg = SERVO_CENTER_CDEG;\n\n    /* 默认无闪烁、无参数写入 */\n    out->led_blink_mask = 0u;\n    out->param_id       = 0u;\n    out->param_value    = 0;\n\n    event_code = 0u;\n\n    /* 光照有效性检查：flags bit4 = lux_valid */\n    if ((in->flags & (1u << 4)) == 0u) {\n        /* 光照无效：保守处理为低照度告警，并上报事件 */\n        led_mask   = LED_MASK_LOW;\n        alarm      = ALARM_LOW;\n        event_code = EVENT_LUX_INVALID;\n    } else {\n        lux = in->ext_lux;\n\n        if (lux < LUX_LOW_THRESHOLD) {\n            led_mask = LED_MASK_LOW;\n            alarm    = ALARM_LOW;\n        } else if (lux < LUX_HIGH_THRESHOLD) {\n            led_mask = LED_MASK_MID;\n            alarm    = ALARM_MID;\n        } else {\n            led_mask = LED_MASK_HIGH;\n            alarm    = ALARM_HIGH;\n        }\n    }\n\n    out->led_on_mask = led_mask;\n    out->alarm_level = alarm;\n    out->event_code  = event_code;\n\n    /* 状态记录，便于后续扩展或诊断 */\n    s_last_alarm_level = alarm;\n    s_last_led_mask    = led_mask;\n}\n",
+  "hook_c_path": "E:\\Desktop\\thesis\\trustlogic\\experiments\\ablation_prep\\dev_0008_L0.c",
+  "hook_c_sha256": "9cd2009f8f93742059b6c07160cd5905eadd9c9f79ef997b6519fb82a642cc19",
+  "static_blacklist_hit": false,
+  "blacklist_categories": [],
+  "passes_blacklist_after_repair": true,
+  "static_blacklist_detail": [],
+  "relink": {
+    "ok": true,
+    "returncode": null,
+    "reason_zh": null,
+    "bin_path": "E:\\Desktop\\thesis\\trustlogic\\experiments\\ablation_prep\\bins\\dev_0008_L0.bin",
+    "size_bytes": 34368,
+    "sha256": "e32c0eef3fdd5587cd83f1e4928abb74a470799af0f3fd1afd2e80fc34a516a1",
+    "elapsed_ms": 622.19,
+    "stderr": ""
+  },
+  "bin_path": "E:\\Desktop\\thesis\\trustlogic\\experiments\\ablation_prep\\bins\\dev_0008_L0.bin",
+  "linked_ok": true,
+  "final_c_compiles": true,
+  "bin_sha256": "e32c0eef3fdd5587cd83f1e4928abb74a470799af0f3fd1afd2e80fc34a516a1",
+  "bin_size_bytes": 34368,
+  "elapsed_s": 4.16,
+  "record_path": "E:\\Desktop\\thesis\\trustlogic\\experiments\\ablation_prep\\records\\dev_0008_L0.json"
+}

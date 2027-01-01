@@ -1,0 +1,114 @@
+{
+  "date": "2027-01-01 07:54:17",
+  "simulated_hardware": false,
+  "transport": "real STM32-A via single Type-C bridge (run_attack_demo real-hardware branches)",
+  "results": {
+    "tamper": {
+      "kind": "tamper",
+      "node": 1,
+      "blocked": true,
+      "stage": "HMAC_VERIFY+ON_BOARD_STORE_REJECT",
+      "reason_zh": "篡改包被双重拦截：①本地 HMAC-SHA256 验签拒绝（PKG_BODY_CRC_FAIL）；②真机直传探针亦被 STM32 拒收（{'ok': False, 'status_byte': 1, 'slot': 255, 'seq': 0, 'err_code': 216, 'max_seq_before': 98761117, 'max_seq_after': 98761117, 'board_max_seq_unchanged': True}）",
+      "simulated": false,
+      "detail": {
+        "verify_result": "PKG_BODY_CRC_FAIL",
+        "upload": null,
+        "on_board_raw_store": {
+          "ok": false,
+          "status_byte": 1,
+          "slot": 255,
+          "seq": 0,
+          "err_code": 216,
+          "max_seq_before": 98761117,
+          "max_seq_after": 98761117,
+          "board_max_seq_unchanged": true
+        }
+      },
+      "elapsed_ms": 404.02
+    },
+    "replay": {
+      "kind": "replay",
+      "node": 1,
+      "blocked": true,
+      "stage": "PKG_REPLAY",
+      "simulated": false,
+      "reason_zh": "旧序号包（seq=1）被节点拒收，重放攻击拦截成功",
+      "detail": {
+        "old_seq": 1,
+        "board_max_seq_before": 98761117,
+        "max_seq_unchanged_after_replay": true,
+        "node_max_seq": 98761117,
+        "upload": {
+          "ok": false,
+          "attempts": [
+            {
+              "attempt": 1,
+              "ok": false,
+              "reason_zh": "板端拒绝存储或上传异常：upload_script_package failed after 3 attempts (seq=1): store failed status=1 err=216"
+            },
+            {
+              "attempt": 2,
+              "ok": false,
+              "reason_zh": "板端拒绝存储或上传异常：upload_script_package failed after 3 attempts (seq=1): store failed status=1 err=216"
+            },
+            {
+              "attempt": 3,
+              "ok": false,
+              "reason_zh": "板端拒绝存储或上传异常：upload_script_package failed after 3 attempts (seq=1): store failed status=1 err=216"
+            }
+          ],
+          "reason_zh": "上传失败（已重试 3 次）：板端拒绝存储或上传异常：upload_script_package failed after 3 attempts (seq=1): store failed status=1 err=216"
+        }
+      },
+      "elapsed_ms": 1794.66
+    },
+    "malicious_loop": {
+      "kind": "malicious_loop",
+      "node": 1,
+      "blocked": true,
+      "stage": "ROLLED_BACK",
+      "simulated": false,
+      "reason_zh": "真机 SLIR 除零脚本通过编译与静态验证入库，试运行中被板端 VM 当场判故障并自动回滚到已确认版本",
+      "detail": {
+        "fault_slir": "task demo_div0\nperiod 20 ms\nvar z = 1\nvar q = 10\nset z = pitch() - pitch()\nset q = 100 / z\nwrite servo1(40.0)\n",
+        "deploy_stage": "ROLLED_BACK",
+        "trial": {
+          "ok": false,
+          "reason_zh": "节点已不在运行新版本（active_seq=98761110，期望 98761249），疑似板端自动回滚",
+          "reason_code": 37,
+          "elapsed_ms": 1061.28
+        },
+        "vm_fault_cnt_after": 2,
+        "active_seq_after": 98761110,
+        "confirmed_seq_after": 98761110,
+        "note_zh": "真实硬件路径：不使用模拟注入，直接编译运行期除零 SLIR 实测板端自治回滚"
+      },
+      "elapsed_ms": 1656.94
+    },
+    "stale_sensor": {
+      "kind": "stale_sensor",
+      "node": 1,
+      "blocked": true,
+      "stage": "ON_BOARD_SAFETY_INTERLOCK",
+      "simulated": false,
+      "reason_zh": "真板测试模式注入：MPU 失联/陈旧标志置位后 Safety Kernel 全部强制回中位 9000（实测 [9000, 9000, 9000, 9000]，对照健康倾角输出 [8100, 7500, 7800, 6600]）",
+      "detail": {
+        "home_cdeg": 9000,
+        "healthy_servo_samples": [
+          8100,
+          7500,
+          7800,
+          6600
+        ],
+        "stale_servo_samples": [
+          9000,
+          9000,
+          9000,
+          9000
+        ]
+      },
+      "elapsed_ms": 5946.09
+    }
+  },
+  "pass": true
+}

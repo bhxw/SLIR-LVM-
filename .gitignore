@@ -1,0 +1,45 @@
+﻿# Secrets
+.env
+*.key
+*.pem
+
+# Non-project personal/thesis docs & Office files stay LOCAL ONLY (not uploaded to GitHub)
+docs/
+*.pdf
+*.docx
+*.pptx
+*.wav
+*.mp3
+STATE.json
+AGENTS.md
+tmp*
+/sdkconfig*
+sdkconfig.old
+
+# Python / venv / caches
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Firmware build outputs & heavy binaries
+stm32/build*/
+esp32/bridge_fw/build/
+edge_imx6ull/out/
+*.o
+*.map
+
+# Local backups, temp DBs & large raw experiment logs (metrics JSONs are kept)
+backups/
+artifacts/tmp/
+artifacts/logs/
+artifacts/long_run/
+artifacts/voice_fixtures/
+artifacts/voice_feedback/
+artifacts/xiaozhi_tts/
+datasets/wav/
+experiments/**/raw/*.jsonl
+*.db
+*.db-shm
+*.db-wal

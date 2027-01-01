@@ -1,0 +1,1128 @@
+{
+  "schema": "trustlogic.deferred_verification/1",
+  "generated_at": "2027-01-01T03:08:37+0800",
+  "generator": "tools/finalize_deferred.py",
+  "root": "E:\\Desktop\\thesis\\trustlogic",
+  "policy": "未接入硬件项：代码与仿真/交叉编译验证完成后备案；后续硬件接好后运行 tools/resume_deferred.py --item <id> 恢复真机验收。备案项不阻塞本期 Goal 完成。",
+  "status_written": "deferred_verified",
+  "verification_status_written": "deferred_verified_offline_evidence_complete",
+  "registry_schema_problems": [],
+  "resume_deferred_list": {
+    "command": "E:\\Desktop\\thesis\\trustlogic\\.venv\\Scripts\\python.exe tools/resume_deferred.py --list",
+    "exit_code": 0,
+    "parsed_status": {
+      "voice_i2s_front": "deferred_verified",
+      "imx6ull_hmi": "deferred_verified",
+      "sg90_actuator": "deferred_verified",
+      "swd_and_wakeword_p2": "optional_p2_deferred"
+    },
+    "ok": true,
+    "stdout_tail": "Deferred hardware items:\n  - voice_i2s_front: ESP32-S3 本地 I2S 语音拾音与功放播报（INMP441 + MAX98357A） [deferred_verified]\n  - imx6ull_hmi: i.MX6ULL 开发板 + 7 寸 RGB 触摸大屏现场审批与版本回滚终端 [deferred_verified]\n  - sg90_actuator: SG90 舵机 ×2 物理动作执行与 MPU6050 姿态闭环展示 [deferred_verified]\n  - swd_and_wakeword_p2: P2 加分：ESP32 模拟 SWD 烧录对比 / ESP-SR 离线唤醒词 [optional_p2_deferred]"
+  },
+  "items": {
+    "voice_i2s_front": {
+      "id": "voice_i2s_front",
+      "all_ok": true,
+      "files": [
+        {
+          "path": "esp32/bridge_fw/main/i2s_audio.c",
+          "role": "I2S 采麦/播放驱动实现（ESP-IDF v6 i2s_std，惰性开通道）",
+          "kind": "source",
+          "exists": true,
+          "bytes": 9458,
+          "sha256": "7c58d19f766187c92f5b0575eb1952531beb8428b6a9dac7d25410f3cc2239e9",
+          "sha256_16": "7c58d19f766187c9",
+          "lines": 316
+        },
+        {
+          "path": "esp32/bridge_fw/main/i2s_audio.h",
+          "role": "音频接口与 16kHz/480B 帧/命令码常量",
+          "kind": "source",
+          "exists": true,
+          "bytes": 1597,
+          "sha256": "18a8a83bd53d2d056577d9948a2d5da9c7ceabc8ca4bf343389eda7d355ff195",
+          "sha256_16": "18a8a83bd53d2d05",
+          "lines": 42
+        },
+        {
+          "path": "esp32/bridge_fw/main/bridge_core.c",
+          "role": "BR_AUDIO_CTRL 命令处理与 0x51 PCM 下行分发",
+          "kind": "source",
+          "exists": true,
+          "bytes": 40078,
+          "sha256": "df2af2fb0467b7ced282837c97d29eed02a143f986b3fa44ab137456c1a3ade8",
+          "sha256_16": "df2af2fb0467b7ce",
+          "lines": 1271
+        },
+        {
+          "path": "esp32/bridge_fw/main/bridge_proto.h",
+          "role": "音频消息 id 预留：0x4B/0x50/0x51",
+          "kind": "source",
+          "exists": true,
+          "bytes": 3889,
+          "sha256": "211123466fe47731c7eadc4ad47bfd359c804f6278f944bcf5859d71fe01420c",
+          "sha256_16": "211123466fe47731",
+          "lines": 94
+        },
+        {
+          "path": "esp32/bridge_fw/main/board_pins_gen.h",
+          "role": "I2S 引脚宏（由 board_pins.json 生成）",
+          "kind": "source",
+          "exists": true,
+          "bytes": 1558,
+          "sha256": "94ba75cb91338114107a78dada6e09f289337aa70f69fa38767b92164ff6b503",
+          "sha256_16": "94ba75cb91338114",
+          "lines": 47
+        },
+        {
+          "path": "esp32/gen_pins_header.py",
+          "role": "board_pins.json → board_pins_gen.h 生成器",
+          "kind": "source",
+          "exists": true,
+          "bytes": 4029,
+          "sha256": "94cc593f39e00e740a88d29d7474649ca9b16e58b2c06efc9fcc461c9a6b1688",
+          "sha256_16": "94cc593f39e00e74",
+          "lines": 121
+        },
+        {
+          "path": "config/board_pins.json",
+          "role": "I2S 麦克风/功放引脚唯一真源",
+          "kind": "source",
+          "exists": true,
+          "bytes": 1413,
+          "sha256": "17a10b610935f4624d829f17dd70fed5dddf2efde4fe5452005ef9de1d763939",
+          "sha256_16": "17a10b610935f462",
+          "lines": 55
+        },
+        {
+          "path": "cloud/voice.py",
+          "role": "云端 ASR/TTS 链路（含 WAV 播报与本地播放）",
+          "kind": "source",
+          "exists": true,
+          "bytes": 20210,
+          "sha256": "b6abfb615ae87076d5a9cca3b60be6d8e50870d76ecd7c1a879f95d5e4e1da08",
+          "sha256_16": "b6abfb615ae87076",
+          "lines": 416
+        },
+        {
+          "path": "artifacts/metrics/esp32_bridge_build.json",
+          "role": "ESP32 桥接固件构建/静态检查/回环 codec 证据",
+          "kind": "source",
+          "exists": true,
+          "bytes": 4860,
+          "sha256": "96ec5b53666fb9b7401813bf6ecaaffb31616e55e1334cf110d8837f6c131ee6",
+          "sha256_16": "96ec5b53666fb9b7",
+          "lines": 111
+        },
+        {
+          "path": "artifacts/metrics/esp32_bridge_live.json",
+          "role": "ESP32 实机链路 + 480B 软件回环实测证据",
+          "kind": "source",
+          "exists": true,
+          "bytes": 443,
+          "sha256": "d3378adbf176bbcdf89f75848b69310c4b7b3f34e090b23b586e2600b7718eea",
+          "sha256_16": "d3378adbf176bbcd",
+          "lines": 24
+        }
+      ],
+      "code_checks": [
+        {
+          "name": "I2S 驱动 API 已调用（i2s_new_channel / init_std_mode / channel_read / channel_write）",
+          "ok": true,
+          "hits": 10,
+          "files": [
+            "esp32/bridge_fw/main/i2s_audio.c"
+          ],
+          "detail": "esp32/bridge_fw/main/i2s_audio.c:53; esp32/bridge_fw/main/i2s_audio.c:55; esp32/bridge_fw/main/i2s_audio.c:74; esp32/bridge_fw/main/i2s_audio.c:76"
+        },
+        {
+          "name": "采样率 16000 Hz（AUDIO_SAMPLE_RATE）",
+          "ok": true,
+          "hits": 1,
+          "files": [
+            "esp32/bridge_fw/main/i2s_audio.h"
+          ],
+          "detail": "esp32/bridge_fw/main/i2s_audio.h:28"
+        },
+        {
+          "name": "PCM 帧上限 480 B（240 采样点 ≈ 15 ms/帧）",
+          "ok": true,
+          "hits": 2,
+          "files": [
+            "esp32/bridge_fw/main/i2s_audio.c",
+            "esp32/bridge_fw/main/i2s_audio.h"
+          ],
+          "detail": "esp32/bridge_fw/main/i2s_audio.h:29; esp32/bridge_fw/main/i2s_audio.c:21"
+        },
+        {
+          "name": "采集走 I2S_NUM_0、播放走 I2S_NUM_1（双 simplex 控制器）",
+          "ok": true,
+          "hits": 2,
+          "files": [
+            "esp32/bridge_fw/main/i2s_audio.c"
+          ],
+          "detail": "esp32/bridge_fw/main/i2s_audio.c:50; esp32/bridge_fw/main/i2s_audio.c:90"
+        },
+        {
+          "name": "0x4B BR_AUDIO_CTRL 音频控制命令已定义",
+          "ok": true,
+          "hits": 1,
+          "files": [
+            "esp32/bridge_fw/main/bridge_proto.h"
+          ],
+          "detail": "esp32/bridge_fw/main/bridge_proto.h:38"
+        },
+        {
+          "name": "0x50/0x51 PCM 上行/下行消息已定义",
+          "ok": true,
+          "hits": 2,
+          "files": [
+            "esp32/bridge_fw/main/bridge_proto.h"
+          ],
+          "detail": "esp32/bridge_fw/main/bridge_proto.h:41; esp32/bridge_fw/main/bridge_proto.h:42"
+        },
+        {
+          "name": "cmd=4 软件回环模式（无麦克风也可验证帧封装与转发）",
+          "ok": true,
+          "hits": 4,
+          "files": [
+            "esp32/bridge_fw/main/i2s_audio.c",
+            "esp32/bridge_fw/main/i2s_audio.h"
+          ],
+          "detail": "esp32/bridge_fw/main/i2s_audio.h:35; esp32/bridge_fw/main/i2s_audio.c:286; esp32/bridge_fw/main/i2s_audio.c:298; esp32/bridge_fw/main/i2s_audio.c:306"
+        },
+        {
+          "name": "INMP441 32bit slot → 16bit PCM 移位换算",
+          "ok": true,
+          "hits": 2,
+          "files": [
+            "esp32/bridge_fw/main/i2s_audio.c"
+          ],
+          "detail": "esp32/bridge_fw/main/i2s_audio.c:63; esp32/bridge_fw/main/i2s_audio.c:165"
+        },
+        {
+          "name": "MAX98357A 16bit mono TX 写通道",
+          "ok": true,
+          "hits": 2,
+          "files": [
+            "esp32/bridge_fw/main/i2s_audio.c"
+          ],
+          "detail": "esp32/bridge_fw/main/i2s_audio.c:102; esp32/bridge_fw/main/i2s_audio.c:314"
+        },
+        {
+          "name": "板端引脚宏与 board_pins.json 一致（生成物未漂移）",
+          "ok": true,
+          "hits": 2,
+          "files": [
+            "esp32/bridge_fw/main/board_pins_gen.h"
+          ],
+          "detail": "esp32/bridge_fw/main/board_pins_gen.h:32; esp32/bridge_fw/main/board_pins_gen.h:35"
+        },
+        {
+          "name": "惰性启动：无音频模块时不开 I2S 通道、不产生 I2S 错误",
+          "ok": true,
+          "hits": 2,
+          "files": [
+            "esp32/bridge_fw/main/i2s_audio.c"
+          ],
+          "detail": "esp32/bridge_fw/main/i2s_audio.c:3; esp32/bridge_fw/main/i2s_audio.c:197"
+        },
+        {
+          "name": "board_pins_gen.h 的 6 个 I2S 引脚宏与 board_pins.json 完全一致",
+          "ok": true,
+          "detail": "all 6 macros match"
+        },
+        {
+          "name": "ESP32 固件构建通过 + 19 项静态检查 + 主机 codec 对拍通过",
+          "ok": true,
+          "detail": "build_ok=True static=True codec=True bin=268544B"
+        },
+        {
+          "name": "480B PCM 软件回环实测 10/10 帧字节一致（前期真机证据）",
+          "ok": true,
+          "detail": "matched=10/10, pass=True"
+        }
+      ],
+      "runtime_evidence": {
+        "esp32_bridge_build": {
+          "build_ok": true,
+          "bin_size": 268544,
+          "bin_sha256_16": "b7eb424c5eaf5e16",
+          "target": "esp32s3",
+          "idf_version": "6.0.3",
+          "static_checks_passed": true,
+          "static_checks_total": 19,
+          "host_codec_test_passed": true,
+          "host_codec_test_detail": "PASS: 10/10 frames byte-identical to the Python reference (+ACK layout +CRC rejection)"
+        },
+        "esp32_bridge_live": {
+          "available": true,
+          "pass": true,
+          "loopback_480B_matched_count": 10,
+          "loopback_10frames_ms": 926.8,
+          "port": "COM7",
+          "baud": 921600
+        }
+      },
+      "commands": [
+        "python tools/finalize_deferred.py --check   （本脚本：文件/SHA-256/代码证据/引脚一致性离线重核验）",
+        "python esp32/gen_pins_header.py             （board_pins.json → board_pins_gen.h 一致性生成）",
+        "python artifacts/metrics/esp32_bridge_build.json ← 由 ESP32 构建与静态检查生成（19 项全过）",
+        "python tools/flash_esp32_bridge.py --port COM7（硬件恢复后烧录，需 COM 独占；本脚本不执行）"
+      ],
+      "sop": {
+        "wiring": [
+          "断电（拔掉 ESP32 Type-C 与音频模块电源）后再接线；顺序固定为 先 GND → 再信号 → 最后电源。",
+          "INMP441：VDD→ESP32 3V3；GND→GND；L/R→GND（左声道，悬空或接 3V3 会切到右声道）；WS→GPIO4；SCK→GPIO5；SD→GPIO6。",
+          "MAX98357A：VIN→ESP32 5V（VBUS/5V 引脚）；GND→GND（必须共地）；BCLK→GPIO15；LRC/LRCK→GPIO16；DIN→GPIO7；小喇叭接 SPK+/SPK-（4Ω3W）。",
+          "禁止把音频信号脚接到 GPIO26–37（N16R8 Octal PSRAM 占用）、GPIO19/20（USB D-/D+）、GPIO0/3/45/46（strapping）。",
+          "如需改脚：只改 config/board_pins.json，然后 python esp32/gen_pins_header.py 重新生成 board_pins_gen.h，再重建固件（不要手改生成物）。"
+        ],
+        "power": [
+          "MAX98357A 播报峰值电流可达约 0.5 A，ESP32 板请用足量 5V 供电（或带电源 USB HUB），否则播报瞬间掉压会复位。",
+          "INMP441 只接 3.3V；MAX98357A 的 VIN 接 5V，注意 5V 与 3.3V 不得短接。",
+          "首次试音用小音量；MAX98357A 的 GAIN 脚悬空为默认增益，接 GND 会增大增益，第一次不要接 GND。"
+        ],
+        "flash_boot": [
+          "构建+烧录（COM 口独占，只能由 root/硬件联调会话执行）：cd trustlogic\\esp32\\bridge_fw && call C:\\Espressif\\v6.0.3\\esp-idf\\export.bat && set CCACHE_DISABLE=1 && idf.py -p COM7 build flash monitor",
+          "项目封装烧录脚本：python trustlogic/tools/flash_esp32_bridge.py --port COM7",
+          "启动日志应出现 \"audio subsystem ready (lazy; nothing started)\"；未接模块时不应出现 I2S 报错。",
+          "PC 侧最小握手（只 PING/遥测，不烧录）：python trustlogic/tools/hw_bringup.py --skip-flash --port COM7"
+        ],
+        "calibration": [
+          "采麦：发 BR_AUDIO_CTRL(0x4B) cmd=1 → 应收到 0x50 上行帧，sample_rate=16000、每帧 4B 头 + 480B PCM（240 点 @16kHz = 15ms/帧 ≈ 66.7 帧/秒）。",
+          "软件回环：cmd=4 param=1 → PC 下发的 0x51 PCM 原样回环成 0x50（前期已实测 10/10 帧字节一致），用于不插麦克风时验证音频帧封装与桥接转发。",
+          "播报：cmd=2 开功放并下发 16kHz 单声道 PCM 测试音；cmd=3 停功放；cmd=0 停采麦。",
+          "PCM 全零排查：L/R 是否接 GND、SD 是否接 GPIO6、VDD 是否 3.3V、WS/SCK 是否接反。",
+          "识别率低排查：麦克风距离 10–20cm、避开风噪；先用固定 WAV 数字注入基线与真人拾音对比，再判断是拾音链还是 ASR/LLM 链路。"
+        ],
+        "safety": [
+          "任何时候不得带电插拔 I2S 杜邦线（易短路 5V/3.3V，可能打坏麦克风或功放）。",
+          "喇叭固定牢靠，避免播报振动带动板卡与接线。",
+          "MAX98357A 功放输出端不得短路，SPK+/SPK- 不要接 GND。"
+        ],
+        "resume_commands": [
+          "python trustlogic/tools/resume_deferred.py --item voice_i2s_front            # 只打印接线单与状态（安全，退出码 0）",
+          "python trustlogic/tools/resume_deferred.py --item voice_i2s_front --confirm-wired  # 确认接线后运行，进入真机采麦/播放检测",
+          "python trustlogic/tools/hw_bringup.py --skip-flash --port COM7               # PC 侧最小 PING/遥测冒烟"
+        ],
+        "acceptance": [
+          "真人连续说 20 句测试指令：ESP32 I2S 拾音帧率稳定在 16 kHz±2%，无 I2S 断流/溢出错误日志。",
+          "ASR 字准率不低于固定 WAV 数字注入基线的 -5pp。",
+          "MAX98357A 播放云端 TTS 回复清晰可辨、无破音、无掉压复位。"
+        ]
+      }
+    },
+    "imx6ull_hmi": {
+      "id": "imx6ull_hmi",
+      "all_ok": true,
+      "files": [
+        {
+          "path": "edge_imx6ull/out/edge_linux_arm",
+          "role": "ARM 静态交叉编译产物（CGO_ENABLED=0 GOOS=linux GOARCH=arm GOARM=7）",
+          "kind": "source",
+          "exists": true,
+          "bytes": 7143584,
+          "sha256": "3167f9c8be166e2a6010da1bc34b03e234146dbe1891cac21f7706a9ac2f1c96",
+          "sha256_16": "3167f9c8be166e2a"
+        },
+        {
+          "path": "edge_imx6ull/out/edge_preview.exe",
+          "role": "PC 预览渲染器（-preview-out 产出 4 张 1024×600 PNG）",
+          "kind": "source",
+          "exists": true,
+          "bytes": 10665984,
+          "sha256": "c835949b902f6fdf3dcb08195d921ef795aaf920cf54dbb4ca3598621071a055",
+          "sha256_16": "c835949b902f6fdf"
+        },
+        {
+          "path": "edge_imx6ull/out/page0_dashboard.png",
+          "role": "预览图 0：总览仪表盘 1024×600",
+          "kind": "source",
+          "exists": true,
+          "bytes": 30903,
+          "sha256": "52bf9d2c256c9ed3bb6603acd85ec0caf339bf85b8719c2e72f7f09b1194e863",
+          "sha256_16": "52bf9d2c256c9ed3"
+        },
+        {
+          "path": "edge_imx6ull/out/page1_approve.png",
+          "role": "预览图 1：待审批发布 1024×600",
+          "kind": "source",
+          "exists": true,
+          "bytes": 28566,
+          "sha256": "a6b1a57ad61a9a0544a5ee6393e91aa1716d9a406943714ab38a189b4e2f18d0",
+          "sha256_16": "a6b1a57ad61a9a05"
+        },
+        {
+          "path": "edge_imx6ull/out/page2_versions.png",
+          "role": "预览图 2：版本时间线/回滚 1024×600",
+          "kind": "source",
+          "exists": true,
+          "bytes": 35476,
+          "sha256": "3e8fba5a7f0854de3c8c6332820db0ec097f6cccd74ded23695e3aba507aceca",
+          "sha256_16": "3e8fba5a7f0854de"
+        },
+        {
+          "path": "edge_imx6ull/out/page3_security.png",
+          "role": "预览图 3：安全攻防台 1024×600",
+          "kind": "source",
+          "exists": true,
+          "bytes": 29795,
+          "sha256": "86a6091ae6c5cdf911a74fbac87d211820c9afe1768ae93b6472ca37c1350880",
+          "sha256_16": "86a6091ae6c5cdf9"
+        },
+        {
+          "path": "edge_imx6ull/cmd/edge/main.go",
+          "role": "板端入口（-server/-fb/-touch/-calib/-preview-out）",
+          "kind": "source",
+          "exists": true,
+          "bytes": 7487,
+          "sha256": "09ed32112751f199ea2a6f3f9f9a73587157e4a14f060dcea2f2d617a6e10b82",
+          "sha256_16": "09ed32112751f199",
+          "lines": 249
+        },
+        {
+          "path": "edge_imx6ull/internal/fb/fb_linux.go",
+          "role": "/dev/fb0 mmap 直写（RGB565 / 32bpp）",
+          "kind": "source",
+          "exists": true,
+          "bytes": 4394,
+          "sha256": "c4387f808c97cdfe2dbe30e32051a9cf06887be97973e7d63db0c9d1c85832f4",
+          "sha256_16": "c4387f808c97cdfe",
+          "lines": 168
+        },
+        {
+          "path": "edge_imx6ull/internal/touch/evdev_linux.go",
+          "role": "evdev 触摸读取（32/64 位 input_event 自适应）",
+          "kind": "source",
+          "exists": true,
+          "bytes": 4422,
+          "sha256": "843a6229514ad72b88ff88f1a1e25d81a88c30a4b0c89d1dd53aa67e904d5881",
+          "sha256_16": "843a6229514ad72b",
+          "lines": 178
+        },
+        {
+          "path": "edge_imx6ull/internal/touch/calib.go",
+          "role": "触摸校准映射（touch_calib.json）",
+          "kind": "source",
+          "exists": true,
+          "bytes": 5241,
+          "sha256": "a939b347da814e718f37e7fd21a14cc9d97bab7e6bf339a47b848aa89a51d676",
+          "sha256_16": "a939b347da814e71",
+          "lines": 216
+        },
+        {
+          "path": "edge_imx6ull/internal/ui/pages.go",
+          "role": "4 个页面绘制",
+          "kind": "source",
+          "exists": true,
+          "bytes": 6843,
+          "sha256": "05952e8abec07614beaf99048b8e7b8a2710b9ff6d76af9bb60a6f1c2be7f7b2",
+          "sha256_16": "05952e8abec07614",
+          "lines": 206
+        },
+        {
+          "path": "edge_imx6ull/internal/ui/pages2.go",
+          "role": "审批/版本/攻防页面绘制",
+          "kind": "source",
+          "exists": true,
+          "bytes": 10690,
+          "sha256": "161d589640d671ec9399a33e5c8259f0d36449e83c3e73487a64d66d1b009a66",
+          "sha256_16": "161d589640d671ec",
+          "lines": 297
+        },
+        {
+          "path": "edge_imx6ull/internal/api/poller.go",
+          "role": "1s 轮询 + 离线缓存与意图队列",
+          "kind": "source",
+          "exists": true,
+          "bytes": 12112,
+          "sha256": "465513ec4d3e3e77a6a36c3dde5c842c43fb80387a73f1f75af486a0d1255485",
+          "sha256_16": "465513ec4d3e3e77",
+          "lines": 442
+        },
+        {
+          "path": "edge_imx6ull/tools_verify_build.py",
+          "role": "ELF/PNG/测试证据校验器",
+          "kind": "source",
+          "exists": true,
+          "bytes": 13119,
+          "sha256": "8350202188fc19550b7bbe0914dbb7627a6f0ed5ab3f31fdadb710fc584224ac",
+          "sha256_16": "8350202188fc1955",
+          "lines": 331
+        },
+        {
+          "path": "edge_imx6ull/build_and_test.ps1",
+          "role": "PC 一键：字体→vet→test→预览→交叉编译→验证",
+          "kind": "source",
+          "exists": true,
+          "bytes": 5983,
+          "sha256": "f3798d9734675515d94e6b04e99191e73868ab1ad44eaf8d828eff5ae1a9b9b3",
+          "sha256_16": "f3798d9734675515",
+          "lines": 151
+        },
+        {
+          "path": "edge_imx6ull/deploy_imx6ull.sh",
+          "role": "板端一键部署（scp + /etc/rc.local 自启 + 旧二进制回滚）",
+          "kind": "source",
+          "exists": true,
+          "bytes": 2679,
+          "sha256": "1dbe6475af0108c338f2294aefb1874493ef4714173e1c245321c6b9a7d61592",
+          "sha256_16": "1dbe6475af0108c3",
+          "lines": 76
+        },
+        {
+          "path": "artifacts/metrics/edge_imx6ull_build.json",
+          "role": "交叉编译/Go 单测/PNG/字体证据",
+          "kind": "source",
+          "exists": true,
+          "bytes": 6931,
+          "sha256": "942947cb9b59406d18d02e2b87734d6b63248f8787514a9a903cd321a8037c0e",
+          "sha256_16": "942947cb9b59406d",
+          "lines": 233
+        }
+      ],
+      "code_checks": [
+        {
+          "name": "framebuffer 直写 /dev/fb0（mmap，非 Qt/非 X11）",
+          "ok": true,
+          "hits": 6,
+          "files": [
+            "edge_imx6ull/internal/fb/fb_linux.go"
+          ],
+          "detail": "edge_imx6ull/internal/fb/fb_linux.go:16; edge_imx6ull/internal/fb/fb_linux.go:19; edge_imx6ull/internal/fb/fb_linux.go:23; edge_imx6ull/internal/fb/fb_linux.go:42"
+        },
+        {
+          "name": "evdev 触摸 16B/24B input_event 自适应",
+          "ok": true,
+          "hits": 9,
+          "files": [
+            "edge_imx6ull/internal/touch/evdev.go",
+            "edge_imx6ull/internal/touch/evdev_linux.go"
+          ],
+          "detail": "edge_imx6ull/internal/touch/evdev_linux.go:66; edge_imx6ull/internal/touch/evdev_linux.go:133; edge_imx6ull/internal/touch/evdev.go:13; edge_imx6ull/internal/touch/evdev.go:32"
+        },
+        {
+          "name": "触摸校准 JSON（min_x/max_x/min_y/max_y/screen_w=1024）",
+          "ok": true,
+          "hits": 3,
+          "files": [
+            "edge_imx6ull/internal/touch/calib.go"
+          ],
+          "detail": "edge_imx6ull/internal/touch/calib.go:16; edge_imx6ull/internal/touch/calib.go:17; edge_imx6ull/internal/touch/calib.go:23"
+        },
+        {
+          "name": "审批 / 回滚 / 攻防 交互均已实现",
+          "ok": true,
+          "hits": 14,
+          "files": [
+            "edge_imx6ull/internal/api/client.go",
+            "edge_imx6ull/internal/ui/pages2.go"
+          ],
+          "detail": "edge_imx6ull/internal/api/client.go:142; edge_imx6ull/internal/api/client.go:187; edge_imx6ull/internal/api/client.go:212; edge_imx6ull/internal/api/client.go:252"
+        },
+        {
+          "name": "纯 Go 标准库零第三方依赖（go.mod 无 require）",
+          "ok": true,
+          "hits": 1,
+          "files": [
+            "edge_imx6ull/go.mod"
+          ],
+          "detail": "edge_imx6ull/go.mod:1"
+        },
+        {
+          "name": "中文离线点阵字体（不依赖板端字体引擎）",
+          "ok": true,
+          "hits": 2,
+          "files": [
+            "edge_imx6ull/internal/fb/font_bitmap_gen.go"
+          ],
+          "detail": "edge_imx6ull/internal/fb/font_bitmap_gen.go:1601; edge_imx6ull/internal/fb/font_bitmap_gen.go:1602"
+        },
+        {
+          "name": "板端开机自启脚本（rc.local / init.d）",
+          "ok": true,
+          "hits": 6,
+          "files": [
+            "edge_imx6ull/deploy_imx6ull.sh"
+          ],
+          "detail": "edge_imx6ull/deploy_imx6ull.sh:3; edge_imx6ull/deploy_imx6ull.sh:46; edge_imx6ull/deploy_imx6ull.sh:55; edge_imx6ull/deploy_imx6ull.sh:56"
+        },
+        {
+          "name": "ELF:elf_magic",
+          "ok": true,
+          "detail": "elf_magic=True"
+        },
+        {
+          "name": "ELF:elf_class32",
+          "ok": true,
+          "detail": "elf_class32=True"
+        },
+        {
+          "name": "ELF:little_endian",
+          "ok": true,
+          "detail": "little_endian=True"
+        },
+        {
+          "name": "ELF:e_machine_is_40",
+          "ok": true,
+          "detail": "e_machine_is_40=True"
+        },
+        {
+          "name": "ELF:elf_type_exec",
+          "ok": true,
+          "detail": "elf_type_exec=True"
+        },
+        {
+          "name": "ELF:no_pt_interp",
+          "ok": true,
+          "detail": "no_pt_interp=True"
+        },
+        {
+          "name": "ELF:no_pt_dynamic",
+          "ok": true,
+          "detail": "no_pt_dynamic=True"
+        },
+        {
+          "name": "ELF:size_plausible",
+          "ok": true,
+          "detail": "size_plausible=True"
+        },
+        {
+          "name": "ELF:e_machine==40 (EM_ARM) 且静态无 PT_INTERP/PT_DYNAMIC",
+          "ok": true,
+          "detail": "e_machine=40(EM_ARM) type=ET_EXEC interp=None dynamic=False bytes=7143584"
+        },
+        {
+          "name": "PNG:page0_dashboard.png 1024x600 且 ≥15 KiB",
+          "ok": true,
+          "detail": "1024x600 30903B sha256=52bf9d2c256c9ed3"
+        },
+        {
+          "name": "PNG:page1_approve.png 1024x600 且 ≥15 KiB",
+          "ok": true,
+          "detail": "1024x600 28566B sha256=a6b1a57ad61a9a05"
+        },
+        {
+          "name": "PNG:page2_versions.png 1024x600 且 ≥15 KiB",
+          "ok": true,
+          "detail": "1024x600 35476B sha256=3e8fba5a7f0854de"
+        },
+        {
+          "name": "PNG:page3_security.png 1024x600 且 ≥15 KiB",
+          "ok": true,
+          "detail": "1024x600 29795B sha256=86a6091ae6c5cdf9"
+        },
+        {
+          "name": "Go 单测实跑（go test ./...）4 包 ok / 0 失败",
+          "ok": true,
+          "detail": "packages_ok=4 failures=0 exit=0 0.6s"
+        },
+        {
+          "name": "已有 Go 单测证据：61 个测试函数全过（metrics/edge_imx6ull_build.json）",
+          "ok": true,
+          "detail": "test_functions=61 files=6 LOC=5655 build_ok=True"
+        },
+        {
+          "name": "已有预览证据：4 页 PNG 1024×600（metrics 记录一致）",
+          "ok": true,
+          "detail": "pngs=4"
+        }
+      ],
+      "runtime_evidence": {
+        "elf": {
+          "path": "edge_imx6ull/out/edge_linux_arm",
+          "exists": true,
+          "bytes": 7143584,
+          "sha256_16": "3167f9c8be166e2a",
+          "e_machine": 40,
+          "e_machine_name": "EM_ARM",
+          "elf_type_name": "ET_EXEC",
+          "elf_class": "ELF32",
+          "endianness": "little",
+          "interp": null,
+          "has_pt_dynamic": false,
+          "static_linked": true,
+          "ok": true
+        },
+        "preview_png": [
+          {
+            "path": "edge_imx6ull/out/page0_dashboard.png",
+            "bytes": 30903,
+            "width": 1024,
+            "height": 600,
+            "ok": true,
+            "sha256_16": "52bf9d2c256c9ed3"
+          },
+          {
+            "path": "edge_imx6ull/out/page1_approve.png",
+            "bytes": 28566,
+            "width": 1024,
+            "height": 600,
+            "ok": true,
+            "sha256_16": "a6b1a57ad61a9a05"
+          },
+          {
+            "path": "edge_imx6ull/out/page2_versions.png",
+            "bytes": 35476,
+            "width": 1024,
+            "height": 600,
+            "ok": true,
+            "sha256_16": "3e8fba5a7f0854de"
+          },
+          {
+            "path": "edge_imx6ull/out/page3_security.png",
+            "bytes": 29795,
+            "width": 1024,
+            "height": 600,
+            "ok": true,
+            "sha256_16": "86a6091ae6c5cdf9"
+          }
+        ],
+        "edge_metrics": {
+          "build_ok": true,
+          "go_version": "go version go1.27.5 windows/amd64",
+          "target": "linux/arm GOARM=7 CGO_ENABLED=0",
+          "packages_ok": 4,
+          "failures": 0,
+          "test_functions": 61,
+          "test_files": 6,
+          "lines_of_code": 5655,
+          "font_runes": 481
+        },
+        "go_test_live": {
+          "exit_code": 0,
+          "packages_ok": 4,
+          "failures": 0,
+          "elapsed_s": 0.6
+        }
+      },
+      "commands": [
+        "python tools/finalize_deferred.py --check   （本脚本：ELF 头解析 + PNG 解析 + 代码扫描）",
+        "go test ./...  (cwd=edge_imx6ull, CGO_ENABLED=0, GOCACHE=artifacts/tmp/gocache) → 4 包 ok",
+        "powershell -ExecutionPolicy Bypass -File edge_imx6ull\\build_and_test.ps1  （字体→vet→test→预览→交叉编译→验证）",
+        "CGO_ENABLED=0 GOOS=linux GOARCH=arm GOARM=7 go build -trimpath -ldflags=\"-s -w\" -o out/edge_linux_arm ./cmd/edge"
+      ],
+      "sop": {
+        "wiring": [
+          "断电状态下插拔：7 寸 RGB 屏 FPC 排线、网线、电源全部断开后再连接，屏幕排线脆弱不要拉扯。",
+          "用正点原子 ALPHA 原装 5V 电源适配器（DC 口）供电，不能只靠 USB 串口线供电；确认拨码在 EMMC 启动侧。",
+          "上电后确认屏幕点亮、串口（CH340，115200）有 U-Boot 与内核 4.1.15 启动日志。",
+          "网线接路由器 LAN 口；或网线直连 PC 有线网口并在 Windows 开启 ICS 网络共享（PC 侧通常 192.168.137.1，板子 192.168.137.2）。",
+          "确认 root 可登录（串口或 SSH），记下板子 IP。"
+        ],
+        "power": [
+          "只用原装 5V 适配器；严禁 12V。",
+          "调试串口只用于登录，不作为唯一供电源。"
+        ],
+        "flash_boot": [
+          "PC 打二进制：powershell -ExecutionPolicy Bypass -File edge_imx6ull\\build_and_test.ps1（产出 out/edge_linux_arm）",
+          "板端一键部署：python trustlogic/tools/deploy_edge.py --host <板IP> --user root --password <密码> --server http://<PC_IP>:8000",
+          "或 shell 一键：cd edge_imx6ull && ./deploy_imx6ull.sh root@<板IP> http://<PC_IP>:8000",
+          "手动启动：/root/trustlogic-edge/edge_linux_arm -server http://<PC_IP>:8000 -fb /dev/fb0 -v",
+          "开机自启：deploy 脚本写入 /etc/rc.local（该 rootfs 为 kernel 4.1.15、无 systemd）；旧二进制保留为 edge_linux_arm.prev 可回滚。"
+        ],
+        "calibration": [
+          "显示：cat /sys/class/graphics/fb0/virtual_size 应为 1024,600；bits_per_pixel 为 16（RGB565）或 32。",
+          "触摸：evtest /dev/input/eventX 观察 ABS_X/ABS_Y 原始范围，写入 /root/trustlogic-edge/touch_calib.json（min_x/max_x/min_y/max_y/invert_x/invert_y/swap_xy/screen_w=1024/screen_h=600）。",
+          "花屏/颜色错位：按面板实际格式在 internal/fb/fb_linux.go 的 RGB565 与 BGRX 之间切换后重编。",
+          "中文缺字：重跑 python edge_imx6ull/tools_gen_font.py 生成 font_bitmap_gen.go。",
+          "网络：先 ping 通 PC 再启动；断网时界面显示红色「离线缓存」并在恢复后自动重放操作意图（≤16 条）。"
+        ],
+        "safety": [
+          "断电插拔排线与电源；不要带电拔屏线。",
+          "2h 长跑验收：观察 free -m 与 /var/log/trustlogic-edge.log 无持续增长（验收要求无内存泄漏）。",
+          "部署只写 /root/trustlogic-edge 与 /etc/rc.local，不改出厂系统分区；保留 edge_linux_arm.prev 便于回滚。",
+          "出问题先串口登录看 dmesg 与程序日志，再考虑重新部署。"
+        ],
+        "resume_commands": [
+          "python trustlogic/tools/resume_deferred.py --item imx6ull_hmi --imx-host <板IP>   # SSH 22 端口连通性预检",
+          "python trustlogic/tools/deploy_edge.py --host <板IP> --user root --password <密码> --server http://<PC_IP>:8000",
+          "cd edge_imx6ull && ./deploy_imx6ull.sh root@<板IP> http://<PC_IP>:8000"
+        ],
+        "acceptance": [
+          "停掉出厂 Qt demo 后大屏自启显示 TrustLogic 仪表盘：无花屏、中文不乱码、1024×600 满屏。",
+          "触摸点击【批准发布】与【一键回滚】真实触发后端状态变更（云端版本库状态与审计日志可见）。",
+          "连续运行 2h 无内存泄漏、无崩溃；断网/恢复切换正常。"
+        ]
+      }
+    },
+    "sg90_actuator": {
+      "id": "sg90_actuator",
+      "all_ok": true,
+      "files": [
+        {
+          "path": "runtime_c/src/safety.c",
+          "role": "Safety Kernel：30°–150° 软限位、3°/20ms 限速、急停回中位",
+          "kind": "source",
+          "exists": true,
+          "bytes": 5535,
+          "sha256": "aa43f85c550c4dc65b37a7408d0767675635397f30c495ef962bb061517cf293",
+          "sha256_16": "aa43f85c550c4dc6",
+          "lines": 163
+        },
+        {
+          "path": "runtime_c/include/safevm_abi.h",
+          "role": "冻结 ABI 常量（SAFETY_SERVO_MIN/MAX/HOME_CDEG 等）",
+          "kind": "source",
+          "exists": true,
+          "bytes": 7887,
+          "sha256": "fc3a138eec9a80eaac8cf8d94702f3ce10403bfb85fe84558333702f4efc5fe4",
+          "sha256_16": "fc3a138eec9a80ea",
+          "lines": 295
+        },
+        {
+          "path": "spec/abi_spec.py",
+          "role": "唯一真源契约（安全常量与 OutputImage servo 字段）",
+          "kind": "source",
+          "exists": true,
+          "bytes": 7546,
+          "sha256": "061b7faf3741e02c18ef18a7c14183e44399d22dfc928f2b10f8ee4ba465a35c",
+          "sha256_16": "061b7faf3741e02c",
+          "lines": 265
+        },
+        {
+          "path": "stm32/app/board.c",
+          "role": "PA8 TIM1_CH1 50Hz PWM 输出与脉宽裁剪",
+          "kind": "source",
+          "exists": true,
+          "bytes": 10682,
+          "sha256": "347f5f5874aec0c03ed18f3f52c6bb407996536080d89e35a00714adaa7447af",
+          "sha256_16": "347f5f5874aec0c0",
+          "lines": 308
+        },
+        {
+          "path": "stm32/app/stm32f1xx_hal_msp.c",
+          "role": "TIM1 时钟与 PA8 复用配置",
+          "kind": "source",
+          "exists": true,
+          "bytes": 2095,
+          "sha256": "b2ec2fdcd126d97ebd3b35691f6ef6ab9400bc89932e0c926ac7bcd9f4b8e918",
+          "sha256_16": "b2ec2fdcd126d97e",
+          "lines": 67
+        },
+        {
+          "path": "stm32/app/tasks_control.c",
+          "role": "控制任务：每拍把 OutputImage 落到 PWM/IO",
+          "kind": "source",
+          "exists": true,
+          "bytes": 12640,
+          "sha256": "12e41fb3e8970467e4eb0d9b3443d5dc716a6d7bcef637825a1637fa5a54e69e",
+          "sha256_16": "12e41fb3e8970467",
+          "lines": 338
+        },
+        {
+          "path": "config/board_pins.json",
+          "role": "舵机信号脚定义（A/B 各 PA8）",
+          "kind": "source",
+          "exists": true,
+          "bytes": 1413,
+          "sha256": "17a10b610935f4624d829f17dd70fed5dddf2efde4fe5452005ef9de1d763939",
+          "sha256_16": "17a10b610935f462",
+          "lines": 55
+        },
+        {
+          "path": "stm32/tests_host/run_host_tests.py",
+          "role": "script_store 掉电/轮换宿主测试（7851 断言）",
+          "kind": "source",
+          "exists": true,
+          "bytes": 2806,
+          "sha256": "70b7ab21d0f2919ccba8fb37b9018c1619f0c713dde58adf5bcaccf65cd71765",
+          "sha256_16": "70b7ab21d0f2919c",
+          "lines": 103
+        },
+        {
+          "path": "runtime_c/host/test_host.py",
+          "role": "SafeVM/Safety 宿主测试（70 用例，含 5000 随机安全序列）",
+          "kind": "source",
+          "exists": true,
+          "bytes": 82664,
+          "sha256": "bac5be3ba800186d4fb6c26b2e79a349a3d4c81595f07d38ea6b269f36be8ac6",
+          "sha256_16": "bac5be3ba800186d",
+          "lines": 1995
+        },
+        {
+          "path": "artifacts/metrics/core_vm_host.json",
+          "role": "Safety Kernel/VM 宿主测试与 ARM 栈用量证据",
+          "kind": "source",
+          "exists": true,
+          "bytes": 7182,
+          "sha256": "bca80c5e1351717af0203f1919fbcd58e8c1bd2fef45c312ff63ff4f255ae5c2",
+          "sha256_16": "bca80c5e1351717a",
+          "lines": 263
+        },
+        {
+          "path": "artifacts/metrics/stm32_build.json",
+          "role": "A/B 固件链接体积与向量表证据",
+          "kind": "source",
+          "exists": true,
+          "bytes": 12882,
+          "sha256": "80890f68b83bfed28b86bbc3611df8d2239c72bfbf93f440d7ae1c3ac9c62d76",
+          "sha256_16": "80890f68b83bfed2",
+          "lines": 418
+        }
+      ],
+      "code_checks": [
+        {
+          "name": "Safety Kernel 软限位常量 3000–15000 cdeg（30°–150°）",
+          "ok": true,
+          "hits": 4,
+          "files": [
+            "runtime_c/include/safevm_abi.h",
+            "spec/abi_spec.py"
+          ],
+          "detail": "runtime_c/include/safevm_abi.h:224; runtime_c/include/safevm_abi.h:225; spec/abi_spec.py:164; spec/abi_spec.py:165"
+        },
+        {
+          "name": "安全中位 9000 cdeg（90°）与急停回中位逻辑",
+          "ok": true,
+          "hits": 5,
+          "files": [
+            "runtime_c/include/safevm_abi.h",
+            "runtime_c/src/safety.c"
+          ],
+          "detail": "runtime_c/src/safety.c:44; runtime_c/src/safety.c:45; runtime_c/src/safety.c:108; runtime_c/src/safety.c:110"
+        },
+        {
+          "name": "限速 SAFETY_SLEW_MAX_CDEG_PER_20MS（3°/20ms）",
+          "ok": true,
+          "hits": 12,
+          "files": [
+            "runtime_c/src/safety.c",
+            "spec/abi_spec.py"
+          ],
+          "detail": "runtime_c/src/safety.c:27; runtime_c/src/safety.c:28; runtime_c/src/safety.c:30; runtime_c/src/safety.c:60"
+        },
+        {
+          "name": "输出裁剪 clamp_slew 到 [MIN,MAX] 并记录上次值",
+          "ok": true,
+          "hits": 9,
+          "files": [
+            "runtime_c/src/safety.c"
+          ],
+          "detail": "runtime_c/src/safety.c:28; runtime_c/src/safety.c:44; runtime_c/src/safety.c:108; runtime_c/src/safety.c:109"
+        },
+        {
+          "name": "参数越界裁剪（tilt_warn 等）避免伪造危险阈值",
+          "ok": true,
+          "hits": 3,
+          "files": [
+            "runtime_c/src/safety.c"
+          ],
+          "detail": "runtime_c/src/safety.c:125; runtime_c/src/safety.c:128; runtime_c/src/safety.c:129"
+        },
+        {
+          "name": "STM32 TIM1 50Hz PWM（20ms 周期）初始化",
+          "ok": true,
+          "hits": 3,
+          "files": [
+            "stm32/app/board.c"
+          ],
+          "detail": "stm32/app/board.c:169; stm32/app/board.c:175; stm32/app/board.c:181"
+        },
+        {
+          "name": "servo 脉宽钳位（SERVO_PWM_MIN_US/MAX_US）",
+          "ok": true,
+          "hits": 2,
+          "files": [
+            "stm32/app/board.c"
+          ],
+          "detail": "stm32/app/board.c:264; stm32/app/board.c:265"
+        },
+        {
+          "name": "PA8 = TIM1_CH1 复用配置",
+          "ok": true,
+          "hits": 2,
+          "files": [
+            "stm32/app/stm32f1xx_hal_msp.c"
+          ],
+          "detail": "stm32/app/stm32f1xx_hal_msp.c:61; stm32/app/stm32f1xx_hal_msp.c:62"
+        },
+        {
+          "name": "舵机能力绑定到 OutputImage 白名单字段（servo1_cdeg/servo2_cdeg）",
+          "ok": true,
+          "hits": 22,
+          "files": [
+            "runtime_c/src/safety.c",
+            "spec/abi_spec.py"
+          ],
+          "detail": "spec/abi_spec.py:102; spec/abi_spec.py:117; spec/abi_spec.py:118; spec/abi_spec.py:241"
+        },
+        {
+          "name": "A/B 两板各自一级舵机信号脚（pwm_servo1_pin / pwm_servo2_pin）",
+          "ok": true,
+          "hits": 2,
+          "files": [
+            "config/board_pins.json"
+          ],
+          "detail": "config/board_pins.json:36; config/board_pins.json:46"
+        },
+        {
+          "name": "spec 与生成头文件安全常量一致且等于 3000/15000/9000 cdeg",
+          "ok": true,
+          "detail": "spec={'SAFETY_SERVO_MIN_CDEG': 3000, 'SAFETY_SERVO_MAX_CDEG': 15000, 'SAFETY_SERVO_HOME_CDEG': 9000, 'SAFETY_SLEW_MAX_CDEG_PER_20MS': 300} header={'SAFETY_SERVO_MIN_CDEG': 3000, 'SAFETY_SERVO_MAX_CDEG': 15000, 'SAFETY_SERVO_HOME_CDEG': 9000, 'SAFETY_SLEW_MAX_CDEG_PER_20MS': 300}"
+        },
+        {
+          "name": "SafeVM/Safety 宿主测试实跑 70/70 通过",
+          "ok": true,
+          "detail": "total=70 passed=70 failures=0 4.66s"
+        },
+        {
+          "name": "STM32 script_store 宿主测试实跑 7851 断言全过",
+          "ok": true,
+          "detail": "TESTS: 7851 passed, 0 failed 1.77s"
+        },
+        {
+          "name": "5000 组随机 Safety Kernel 序列 + 17664 拍无违规（core_vm_host 记录）",
+          "ok": true,
+          "detail": "sequences=5000 ticks=17664 tests=70/70"
+        },
+        {
+          "name": "A/B 固件链接体积与向量表在预算内（stm32_build 记录）",
+          "ok": true,
+          "detail": "A: bin=33264B flash=54.14% ram=18112B (88.44%); B: bin=27132B ram=17320B"
+        }
+      ],
+      "runtime_evidence": {
+        "safety_constants": {
+          "spec": {
+            "SAFETY_SERVO_MIN_CDEG": 3000,
+            "SAFETY_SERVO_MAX_CDEG": 15000,
+            "SAFETY_SERVO_HOME_CDEG": 9000,
+            "SAFETY_SLEW_MAX_CDEG_PER_20MS": 300
+          },
+          "generated_header": {
+            "SAFETY_SERVO_MIN_CDEG": 3000,
+            "SAFETY_SERVO_MAX_CDEG": 15000,
+            "SAFETY_SERVO_HOME_CDEG": 9000,
+            "SAFETY_SLEW_MAX_CDEG_PER_20MS": 300
+          }
+        },
+        "core_vm_host": {
+          "tests_total": 70,
+          "tests_passed": 70,
+          "tests_failed": 0,
+          "c_selftest": "C self-test: 36 checks, 0 failures",
+          "safety_random_sequences": 5000,
+          "safety_random_ticks": 17664,
+          "arm_stack_safety_bytes": 64
+        },
+        "stm32_build": {
+          "nodeA_bin_bytes": 33264,
+          "nodeA_ram_bytes": 18112,
+          "nodeA_flash_pct": 54.14,
+          "nodeB_bin_bytes": 27132,
+          "nodeB_ram_bytes": 17320,
+          "verification": {
+            "app_sources_warning_free_werror": true,
+            "isr_vector_at_0x08000000": true,
+            "strong_isr_handlers_own_vectors": true,
+            "no_section_overlaps_script_pages": true,
+            "flash_within_60k_app_region": true,
+            "ram_within_20k": true,
+            "ram_under_18k_target": true,
+            "stub_link_also_validated": true
+          }
+        },
+        "host_tests_live": {
+          "runtime_c_host": {
+            "total": 70,
+            "passed": 70,
+            "failures": 0
+          },
+          "stm32_script_store": {
+            "passed": 7851,
+            "failed": 0
+          }
+        }
+      },
+      "commands": [
+        "python tools/finalize_deferred.py --check   （本脚本：常量一致性 + 代码扫描 + 宿主测试复跑）",
+        "python runtime_c/host/test_host.py --json → 70/70 passed（含 5000 随机安全序列）",
+        "python stm32/tests_host/run_host_tests.py → TESTS: 7851 passed, 0 failed",
+        "python stm32/build_firmware.py（A/B 固件 + 链接预算断言，不改代码时无需重跑）",
+        "python tools/hw_bringup.py --skip-flash --port COM7（硬件恢复后 PING/遥测，需 COM 独占；本脚本不执行）"
+      ],
+      "sop": {
+        "wiring": [
+          "断电接线。SG90 红线（电源正）严禁接 3.3V！只能接独立 5V。",
+          "独立 5V 电源（USB 充电头 ≥2A 或稳压 5V 模块）给两个舵机供电：红→5V，棕/黑→电源 GND。",
+          "电源 GND 必须与 STM32 GND 用杜邦线共地（关键！不共地会乱转/抖动/不动）。",
+          "信号线橙/黄：SG90#1 → STM32-A PA8（TIM1_CH1）；SG90#2 → STM32-B PA8。",
+          "先空载测试：摆臂周围无障碍、不接负载，角度先限制在 60°–120° 小范围摆动。"
+        ],
+        "power": [
+          "两个 SG90 同时动作峰值电流可达约 1.5 A：5V 电源建议 2A 以上，并在舵机电源端并 470µF 电解电容吸收冲击。",
+          "上电顺序：先 MCU 后舵机电源；断电顺序相反，避免复位瞬间舵机抽搐。",
+          "严禁把舵机红线接到 STM32 的 3.3V 引脚（会烧毁舵机或拉垮 MCU 电源轨）。"
+        ],
+        "flash_boot": [
+          "本项无需改 STM32 固件：PA8 TIM1_CH1 50Hz PWM 已在 app 固件（board.c::tim1_pwm_init，SERVO_PERIOD_US=20000）。",
+          "若必须改引脚：只改 config/board_pins.json（stm32_a/stm32_b 的 pwm_servo1_pin/pwm_servo2_pin）→ 同步固件宏 → 重编：python trustlogic/stm32/build_firmware.py",
+          "烧录（COM 口独占，root/硬件联调会话执行）：python trustlogic/tools/hw_bringup.py --port COM7 --confirmed-pins --flash-reps 1",
+          "只做 PING/遥测确认（不烧录）：python trustlogic/tools/hw_bringup.py --skip-flash --port COM7"
+        ],
+        "calibration": [
+          "时基：50 Hz（20 ms 周期），脉宽 0.5–2.5 ms 对应约 0°–180°；固件在 SERVO_PWM_MIN_US/MAX_US 与 Safety Kernel 3000–15000 cdeg 双重裁剪。",
+          "角度标定：依次下发 servo1 = 60°/90°/120°，实测摆臂角度并记录偏差；系统性偏移应微调机械中位（拆摆臂重压），不得改安全限位。",
+          "遥测核对：MSG_TELEMETRY 的 out_servo1_cdeg 应等于期望角度×100；safety_reject_cnt 增加说明指令被限位/限速裁剪。",
+          "限速确认：Safety Kernel 3°/20 ms，阶跃指令应平滑过渡（约 0.33 s 走完 90°）而非瞬跳。",
+          "急停：按 E-STOP 或传感器失效时输出回 90°（9000 cdeg），用遥测 out_servo1_cdeg 验证。"
+        ],
+        "safety": [
+          "红线接 3.3V 会立即损坏舵机或拉垮 MCU 3.3V 轨——这是本项第一安全红线。",
+          "必须共地；只接信号不接地会乱转/抖动。",
+          "防堵转：负载卡住时电流飙升会烧线圈，先空载小角度，发现堵转立即断电。",
+          "摆臂活动范围内不要放手指、线材；调试时把舵机固定在台面上。",
+          "长时间测试后摸舵机外壳温度，明显发烫说明堵转或供电不足。"
+        ],
+        "resume_commands": [
+          "python trustlogic/tools/resume_deferred.py --item sg90_actuator                # 打印接线单与状态（安全，退出码 0）",
+          "python trustlogic/tools/resume_deferred.py --item sg90_actuator --confirm-wired # 确认接线后进入小角度往复测试",
+          "python trustlogic/tools/hw_bringup.py --skip-flash --port COM7                # PC 侧 PING/遥测冒烟"
+        ],
+        "acceptance": [
+          "两路 SG90 在 30°–150° 软限位内按指令动作，实测角度与指令偏差 ≤5°。",
+          "急停/传感器失效时回到 90°；连续往复 200 次无丢步、无过热。",
+          "Safety Kernel 限速生效（阶跃指令平滑过渡，safety_reject_cnt 解释每次裁剪）。"
+        ]
+      }
+    }
+  },
+  "host_test_runs": {
+    "runtime_c_host": {
+      "command": "E:\\Desktop\\thesis\\trustlogic\\.venv\\Scripts\\python.exe runtime_c/host/test_host.py --json",
+      "exit_code": 0,
+      "elapsed_s": 4.66,
+      "tests_total": 70,
+      "tests_passed": 70,
+      "passed": null,
+      "failed": null,
+      "packages_ok": null,
+      "failures": 0
+    },
+    "stm32_script_store": {
+      "command": "E:\\Desktop\\thesis\\trustlogic\\.venv\\Scripts\\python.exe stm32/tests_host/run_host_tests.py",
+      "exit_code": 0,
+      "elapsed_s": 1.77,
+      "tests_total": null,
+      "tests_passed": null,
+      "passed": 7851,
+      "failed": 0,
+      "packages_ok": null,
+      "failures": null
+    },
+    "edge_go_test": {
+      "command": "E:\\tools\\go\\bin\\go.exe test ./...",
+      "exit_code": 0,
+      "elapsed_s": 0.6,
+      "tests_total": null,
+      "tests_passed": null,
+      "passed": null,
+      "failed": null,
+      "packages_ok": 4,
+      "failures": 0
+    }
+  },
+  "all_ok": true
+}

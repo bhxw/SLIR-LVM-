@@ -1,0 +1,26 @@
+{
+  "suite": "xiaozhi_ws_protocol_unit",
+  "generated_at": "2027-01-01 08:08:58",
+  "tests_total": 12,
+  "tests_passed": 12,
+  "tests_failed": 0,
+  "tests_errors": 0,
+  "tests_skipped": 0,
+  "all_passed": true,
+  "routes": [
+    "/ws/xiaozhi",
+    "/xiaozhi/v1/"
+  ],
+  "protocol_features": [
+    "hello(audio_params negotiation)",
+    "listen(start/detect/stop)",
+    "binary PCM uplink to ASR",
+    "stt -> sentence_start TTS binary frame chunks -> tts stop",
+    "abort",
+    "MCP JSON-RPC (initialize/tools.list/tools.call)",
+    "Bearer token auth",
+    "session cleanup",
+    "memory-bounded audio buffer",
+    "safe default no hardware deploy"
+  ]
+}

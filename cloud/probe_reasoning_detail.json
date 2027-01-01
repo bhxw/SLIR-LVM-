@@ -1,0 +1,100 @@
+{
+  "schema_default_max512": {
+    "status": 200,
+    "ms": 998.7,
+    "finish_reason": "stop",
+    "content": "{\"angle_cdeg\":1500,\"ok\":true}",
+    "has_reasoning_content": true,
+    "reasoning_len": 176,
+    "tool_calls": null,
+    "usage": {
+      "prompt_tokens": 47,
+      "completion_tokens": 61,
+      "total_tokens": 108,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "image_tokens": 0,
+        "text_tokens": 47
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 47,
+        "text_tokens": 13
+      }
+    },
+    "served_model": "deepseek-v4.1-flash-1214"
+  },
+  "schema_no_thinking": {
+    "status": 200,
+    "ms": 519.1,
+    "finish_reason": "stop",
+    "content": "{\"angle_cdeg\": 1500, \"ok\": true}",
+    "has_reasoning_content": false,
+    "reasoning_len": 0,
+    "tool_calls": null,
+    "usage": {
+      "prompt_tokens": 21,
+      "completion_tokens": 15,
+      "total_tokens": 36,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "image_tokens": 0,
+        "text_tokens": 21
+      }
+    },
+    "served_model": "deepseek-v4.1-flash-1214"
+  },
+  "json_object_max512": {
+    "status": 200,
+    "ms": 768.9,
+    "finish_reason": "stop",
+    "content": "{\"angle_cdeg\":1500,\"ok\":true}",
+    "has_reasoning_content": true,
+    "reasoning_len": 196,
+    "tool_calls": null,
+    "usage": {
+      "prompt_tokens": 47,
+      "completion_tokens": 64,
+      "total_tokens": 111,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "image_tokens": 0,
+        "text_tokens": 47
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 50,
+        "text_tokens": 13
+      }
+    },
+    "served_model": "deepseek-v4.1-flash-1214"
+  },
+  "tool_strict": {
+    "status": 200,
+    "ms": 639.5,
+    "finish_reason": "tool_calls",
+    "content": "",
+    "has_reasoning_content": false,
+    "reasoning_len": 0,
+    "tool_calls": [
+      {
+        "index": 0,
+        "id": "call_00_ijr5lVqfIOlfe2Fi33GR4005",
+        "type": "function",
+        "function": {
+          "name": "emit_cfg",
+          "arguments": "{\"angle_cdeg\": 1500, \"ok\": true}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 304,
+      "completion_tokens": 58,
+      "total_tokens": 362,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "image_tokens": 0,
+        "text_tokens": 304
+      }
+    },
+    "served_model": "deepseek-v4.1-flash-1214"
+  }
+}

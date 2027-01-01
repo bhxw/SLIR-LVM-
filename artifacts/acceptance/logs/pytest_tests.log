@@ -1,0 +1,13 @@
+# step: pytest_tests
+# group: B  tests/ 协议向量 pytest
+# command: [python] -m pytest tests -q
+# status: pass  exit=0  elapsed=0.61s
+# notes: pytest: 5 passed, 0 failed
+
+## stdout
+.....                                                                    [100%]
+5 passed in 0.07s
+
+
+## stderr
+

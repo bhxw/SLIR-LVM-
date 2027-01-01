@@ -1,0 +1,87 @@
+{
+  "date": "2027-01-01 02:45:11",
+  "task_id": "dev_0001",
+  "instruction": "做一条倾角保护联锁规则：读取俯仰角，如果俯仰角大于20.0°并连续保持5个控制周期，就把舵机1转到50度、告警等级设为2（警告）、告警灯常亮掩码设为1；只要条件不满足，舵机1就回到95.0°、告警等级清零、告警灯关闭。控制周期50毫秒。",
+  "period_ms": 50,
+  "llm_gen": {
+    "success_compile": true,
+    "first_pass_compile": true,
+    "first_pass_semantic": true,
+    "attempts_count": 1,
+    "model": "deepseek-v4.1-flash-1214",
+    "cost_cny": 0.0053622,
+    "summary_zh": "任务 tilt_protect_interlock（控制周期 50 ms）\n局部变量：cnt（初值 0）\n动作序列（按顺序执行，遇到 wait 暂停、遇到 stop 后保持输出）：\n1. 若 俯仰角 大于 20.00°：cnt = cnt + 1；否则：cnt = 0\n2. 若 cnt 大于等于 5：舵机1转到 50.00°、告警等级设为 2（警告）、LED 常亮掩码设为 1（0b0001）；否则：舵机1转到 95.00°、告警等级设为 0（正常）、LED 常亮掩码设为 0（0b0000）\n执行方式：每 50 ms 执行一遍上述逻辑；每个控制周期完整执行一遍。",
+    "slir_text": "task tilt_protect_interlock\nperiod 50 ms\nvar cnt = 0\n\nif pitch() > 20.0 then\n  set cnt = cnt + 1\nelse\n  set cnt = 0\nend\n\nif cnt >= 5 then\n  write servo1(50.0)\n  write alarm(2)\n  write led_on(1)\nelse\n  write servo1(95.0)\n  write alarm(0)\n  write led_on(0)\nend",
+    "gen_wall_s": 1.36
+  },
+  "pkg_size_bytes": 160,
+  "deploy": {
+    "ok": true,
+    "stage": "CONFIRMED",
+    "seq": 61050,
+    "reason_zh": "下发成功并确认：seq=61050（试运行 2500 ms）",
+    "elapsed_ms": 3024.18,
+    "trial": {
+      "ok": true,
+      "elapsed_ms": 2500.24,
+      "samples": 54,
+      "last_telemetry": {
+        "node": 1,
+        "state": 1,
+        "flags": 33,
+        "active_seq": 61050,
+        "confirmed_seq": 0,
+        "max_seq": 61050,
+        "uptime_ms": 561378,
+        "mpu_pitch_cdeg": 53,
+        "mpu_roll_cdeg": 630,
+        "mpu_acc_mg": 878,
+        "out_servo1_cdeg": 9500,
+        "out_servo2_cdeg": 9000,
+        "out_led_mask": 0,
+        "out_alarm": 0,
+        "vm_fault_cnt": 0,
+        "safety_reject_cnt": 2,
+        "rollback_cnt": 0,
+        "last_err": 0,
+        "reset_cause": 0
+      },
+      "reason_zh": "试运行 2.5s 虚拟窗口内无故障、序号稳定"
+    },
+    "upload": {
+      "ok": true,
+      "attempts": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "reason_zh": "已存入槽 2，seq=61050，耗时 180.84 ms"
+        }
+      ],
+      "chunks": 1
+    }
+  },
+  "post_telemetry": {
+    "node": 1,
+    "state": 1,
+    "flags": 33,
+    "active_seq": 61050,
+    "confirmed_seq": 61050,
+    "max_seq": 61050,
+    "uptime_ms": 561987,
+    "mpu_pitch_cdeg": 53,
+    "mpu_roll_cdeg": 630,
+    "mpu_acc_mg": 878,
+    "out_servo1_cdeg": 9500,
+    "out_servo2_cdeg": 9000,
+    "out_led_mask": 0,
+    "out_alarm": 0,
+    "vm_fault_cnt": 0,
+    "safety_reject_cnt": 2,
+    "rollback_cnt": 0,
+    "last_err": 0,
+    "reset_cause": 0
+  },
+  "pkg_info_ok": true,
+  "pkg_info_hex": "0001010078ee0000000000000101010079ee000000000000020103007aee0000000000000301010077ee0000000000007aee00007aee0000",
+  "e2e_pass": true
+}

@@ -1,0 +1,14 @@
+{
+  "fuzz_ran": 200000,
+  "fuzz_crashes": 0,
+  "frames": 1200403,
+  "load_rejected": 42823,
+  "val_rejected": 99151,
+  "runtime_faults": 55172,
+  "batches": 20,
+  "crashes_detail": [],
+  "elapsed_s": 5.09,
+  "seed": 20240101,
+  "jobs": 6,
+  "batch_size": 10000
+}

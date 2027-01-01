@@ -1,0 +1,36 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://trustlogic.local/schemas/manifest.schema.json",
+  "title": "TrustLogic package manifest (frozen v1)",
+  "description": "脚本包发布/审计用元信息（JSON）。与 64B PkgHeader 二进制字段一一对应，额外记录来源任务、HMAC 摘要与可读中文摘要，供实验记录、复现与审查展示使用。本 schema 同样只使用 LLM 结构化输出安全关键字子集。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "format_ver", "abi_version", "target_node", "monotonic_seq",
+    "period_ms", "body_len", "body_crc32", "hmac_sha256_hex"
+  ],
+  "properties": {
+    "format_ver": { "type": "integer", "minimum": 1, "maximum": 1 },
+    "abi_version": { "type": "integer", "minimum": 1, "maximum": 1 },
+    "target_node": { "enum": [1, 2] },
+    "monotonic_seq": { "type": "integer", "minimum": 0, "maximum": 4294967295 },
+    "parent_seq": { "type": "integer", "minimum": 0, "maximum": 4294967295 },
+    "period_ms": { "enum": [20, 50, 100, 200, 500, 1000] },
+    "period_code": { "type": "integer", "minimum": 0, "maximum": 5 },
+    "caps_read": { "type": "integer", "minimum": 0, "maximum": 4294967295 },
+    "caps_write": { "type": "integer", "minimum": 0, "maximum": 4294967295 },
+    "max_steps_per_tick": { "type": "integer", "minimum": 1, "maximum": 2000 },
+    "body_len": { "type": "integer", "minimum": 1, "maximum": 768 },
+    "body_crc32": { "type": "integer", "minimum": 0, "maximum": 4294967295 },
+    "hmac_sha256_hex": { "type": "string", "minLength": 64, "maxLength": 64 },
+    "template_id": { "type": "integer", "minimum": 0, "maximum": 4294967295 },
+    "flags": { "type": "integer", "minimum": 0, "maximum": 4294967295 },
+    "task_name": { "type": "string", "minLength": 1, "maxLength": 48 },
+    "instruction_zh": { "type": "string", "minLength": 1, "maxLength": 4000 },
+    "summary_zh": { "type": "string", "minLength": 1, "maxLength": 8000 },
+    "created_unix_ms": { "type": "integer", "minimum": 0, "maximum": 4294967295 },
+    "compiler_version": { "type": "string", "minLength": 1, "maxLength": 32 },
+    "w_max_steps": { "type": "integer", "minimum": 0, "maximum": 2000 },
+    "max_stack": { "type": "integer", "minimum": 0, "maximum": 16 }
+  }
+}

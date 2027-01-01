@@ -1,0 +1,2220 @@
+{
+  "schema": "trustlogic.acceptance_summary/1",
+  "generated_at": "2027-01-01T08:09:04+0800",
+  "mode": "offline+hardware",
+  "allow_hardware": true,
+  "offline_only_flag": true,
+  "root": "E:\\Desktop\\thesis\\trustlogic",
+  "host": {
+    "platform": "win32",
+    "python": "3.13.14",
+    "python_exe": "E:\\Desktop\\thesis\\trustlogic\\.venv\\Scripts\\python.exe",
+    "go": "E:\\tools\\go\\bin\\go.exe",
+    "cpu_count": 16,
+    "temp_dir": "trustlogic/artifacts/tmp"
+  },
+  "command_line": "run_acceptance.py --offline --allow-hardware --hw-port COM7",
+  "elapsed_s": 40.35,
+  "totals": {
+    "total": 13,
+    "pass": 13,
+    "fail": 0,
+    "skip": 0,
+    "pass_rate": 100.0,
+    "all_ok": true
+  },
+  "steps": [
+    {
+      "id": "spec_abi_consistency",
+      "group": "A",
+      "title": "ABI/常量重生成一致性",
+      "command": "[python] spec/gen_spec.py",
+      "status": "pass",
+      "exit_code": 0,
+      "elapsed_s": 0.1,
+      "detail": {
+        "regenerated_files": [
+          "trustlogic/runtime_c/include/safevm_abi.h",
+          "trustlogic/compiler/constants.py"
+        ],
+        "changed": [],
+        "sha256": {
+          "trustlogic/runtime_c/include/safevm_abi.h": "05df56727bf7458b",
+          "trustlogic/compiler/constants.py": "9a81009a643dab02"
+        }
+      },
+      "notes": [
+        "重生成结果与仓库内产物逐字节一致（C 头 + Python 常量未漂移）"
+      ],
+      "stdout_tail": "Generated: E:\\Desktop\\thesis\\trustlogic\\runtime_c\\include\\safevm_abi.h\nGenerated: E:\\Desktop\\thesis\\trustlogic\\compiler\\constants.py\n",
+      "stderr_tail": ""
+    },
+    {
+      "id": "compiler_selftest",
+      "group": "A",
+      "title": "SLIR 编译器自测 + C DLL 对拍",
+      "command": "[python] compiler/selftest.py --quick",
+      "status": "pass",
+      "exit_code": 0,
+      "elapsed_s": 11.66,
+      "detail": {
+        "checks_passed": 59,
+        "checks_total": 59,
+        "all_checks_passed": true,
+        "profile": "quick (200 random programs, 300 C-DLL crosscheck)",
+        "random_programs": null
+      },
+      "notes": [
+        "快速档：200 随机程序 + 300 组 C↔Python 对拍（全量 500/3000 见 artifacts/metrics/compiler_selftest.json）"
+      ],
+      "stdout_tail": "TrustLogic compiler selftest  (python 3.13.14, compiler 1.0.0)\n[PASS] schema.files_present\n[PASS] schema.keywords_llm_safe\n[PASS] schema.draft07_valid(jsonschema)\n[PASS] schema.rejects_malformed_ast\n[PASS] schema.canonical_ast_valid\n[PASS] templates.count_ge_12\n[PASS] templates.metadata_contract\n[PASS] templates.compile_and_sign\n[PASS] templates.run_without_vm_fault\n[PASS] templates.template_to_ast_identical\n[PASS] templates.boundary_params_compile\n[PASS] templates.param_validation\n[PASS] templates.match_top3\n[PASS] random.compile_500\n[PASS] random.no_unexpected_errors\n[PASS] disassemble.non_empty_with_mnemonics\n[PASS] summary_zh.readable\n[PASS] feedback_zh.covers_error_codes\n[PASS] equivalence.text_vs_json_ast_identical\n[PASS] equivalence.slir_text_roundtrip\n[PASS] invalid_inputs.raise_slir_compile_error\n[PASS] invalid_inputs.type_and_param_guards\n[PASS] invalid_inputs.feedback_prompt_zh\n[PASS] vm.div_zero_fault\n[PASS] vm.int32_wrap\n[PASS] vm.yield_wait_resume\n[PASS] vm.stop_holds_output\n[PASS] safety.slew_limit\n[PASS] safety.estop_override\n[PASS] safety.mpu_bad_override\n[PASS] safety.event_cooldown\n[PASS] safety.param_and_output_envelope\n[PASS] vm.empty_logic_is_home\n[PASS] vm_c_parity.abs_int32_min_saturates\n[PASS] vm_c_parity.int32min_div_mod\n[PASS] vm_c_parity.raw_index_oob_is_107\n[PASS] vm_c_parity.cap_denied_is_104\n[PASS] vm_c_parity.vm_fault_zero_on_success\n[PASS] vm_c_parity.empty_baseline_vm_fault_zero\n[PASS] validator.static_codes\n[PASS] validator.compiler_output_always_valid\n[PASS] package.sign_and_verify\n[PASS] package.tamper_detected\n[PASS] package.wrong_key_rejected\n[PASS] package.derived_caps\n[PASS] package.disasm_contains_cap_hints\n[PASS] datasets.files_present\n[PASS] datasets.counts\n[PASS] datasets.holdout_difficulty_40_40_40\n[PASS] datasets.attack_categories\n[PASS] datasets.prompt_view_leakproof\n[PASS] datasets.oracle_count_ge_16\n[PASS] datasets.oracles_used_known\n[PASS] datasets.instruction_diversity\n[PASS] datasets.holdout_sha256_file\n[PASS] datasets.generator_idempotent\n[PASS] datasets.reference_solutions_100pct\n[PASS] datasets.empty_logic_pass_lt_15pct\n[PASS] crosscheck.c_dll_agreement_100pct\n\nchecks: 59/59 passed\nmetrics written to artifacts/metrics/compiler_selftest.json\nALL CHECKS PASSED\n",
+      "stderr_tail": ""
+    },
+    {
+      "id": "pytest_tests",
+      "group": "B",
+      "title": "tests/ 协议向量 pytest",
+      "command": "[python] -m pytest tests -q",
+      "status": "pass",
+      "exit_code": 0,
+      "elapsed_s": 0.61,
+      "detail": {
+        "tests_passed": 5,
+        "tests_failed": 0
+      },
+      "notes": [
+        "pytest: 5 passed, 0 failed"
+      ],
+      "stdout_tail": ".....                                                                    [100%]\n5 passed in 0.07s\n",
+      "stderr_tail": ""
+    },
+    {
+      "id": "runtime_c_host",
+      "group": "B",
+      "title": "SafeVM/Safety 宿主测试（70 用例）",
+      "command": "[python] runtime_c/host/test_host.py --json",
+      "status": "pass",
+      "exit_code": 0,
+      "elapsed_s": 2.67,
+      "detail": {
+        "tests_total": 70,
+        "tests_passed": 70,
+        "failures": 0,
+        "errors": 0,
+        "elapsed_s": 0.42,
+        "fuzz_safety_detail": {
+          "crc_random_buffers": 1000,
+          "sha_vectors": 213,
+          "hmac_matrix_cases": 88,
+          "safety_random_sequences": 5000,
+          "safety_random_ticks": 17664,
+          "differential_programs": 1200,
+          "differential_frames": 3600,
+          "differential_faulting_programs": 43
+        }
+      },
+      "notes": [
+        "unittest: 70/70 passed, failures=0（含 DLL 强制重建）"
+      ],
+      "stdout_tail": "{\"tests_total\": 70, \"tests_passed\": 70, \"failures\": 0, \"errors\": 0, \"skipped\": 0, \"elapsed_s\": 0.42, \"detail\": {\"crc_random_buffers\": 1000, \"sha_vectors\": 213, \"hmac_matrix_cases\": 88, \"safety_random_sequences\": 5000, \"safety_random_ticks\": 17664, \"differential_programs\": 1200, \"differential_frames\": 3600, \"differential_faulting_programs\": 43}}\n",
+      "stderr_tail": ""
+    },
+    {
+      "id": "stm32_host",
+      "group": "B",
+      "title": "STM32 4 页存储掉电矩阵（7851 断言）",
+      "command": "[python] stm32/tests_host/run_host_tests.py",
+      "status": "pass",
+      "exit_code": 0,
+      "elapsed_s": 1.11,
+      "detail": {
+        "tests_passed": 7851,
+        "tests_failed": 0,
+        "power_loss_cut_points": 964
+      },
+      "notes": [
+        "TESTS: 7851 passed, 0 failed（mock 64 KiB flash）"
+      ],
+      "stdout_tail": "[host] compiling script_store tests with C:\\mingw64\\bin\\gcc.exe\n[host] running test_script_store.exe\nscript_store host tests (mock 64 KiB flash)\n  power-loss matrix: 964 cut points exercised\nTESTS: 7851 passed, 0 failed\n[host] OK - TESTS: 7851 passed, 0 failed\n",
+      "stderr_tail": ""
+    },
+    {
+      "id": "cloud_unit",
+      "group": "B",
+      "title": "云端单元测试（64 项，含 FastAPI/WS）",
+      "command": "[python] cloud/tests_unit.py",
+      "status": "pass",
+      "exit_code": 0,
+      "elapsed_s": 16.82,
+      "detail": {
+        "tests_ran": 64,
+        "ok": true,
+        "skipped": 0
+      },
+      "notes": [
+        "unittest: Ran 64 tests, OK=True（metrics/cloud_unit.json 亦会刷新，运行后已恢复原有整档证据）"
+      ],
+      "stdout_tail": "test_missing_key_exits_2_without_traceback (__main__.TestApiProbeCli.test_missing_key_exits_2_without_traceback) ... ok\ntest_l0_generation_with_blacklist_repair (__main__.TestCVariants.test_l0_generation_with_blacklist_repair) ... ok\ntest_l1_fragment_injection_into_template (__main__.TestCVariants.test_l1_fragment_injection_into_template) ... ok\ntest_link_wrapper_graceful_when_toolchain_missing (__main__.TestCVariants.test_link_wrapper_graceful_when_toolchain_missing) ... ok\ntest_static_blacklist_hits (__main__.TestCVariants.test_static_blacklist_hits) ... ok\ntest_attack_demos (__main__.TestDeploymentStateMachine.test_attack_demos) ... ok\ntest_rollback_to_previous_confirmed_slot (__main__.TestDeploymentStateMachine.test_rollback_to_previous_confirmed_slot) ... ok\ntest_tampered_package_rejected_locally (__main__.TestDeploymentStateMachine.test_tampered_package_rejected_locally) ... ok\ntest_twenty_deployments_with_faults_at_5_and_12 (__main__.TestDeploymentStateMachine.test_twenty_deployments_with_faults_at_5_and_12) ... ok\ntest_load_dotenv_does_not_override_existing (__main__.TestEnvAndSecrets.test_load_dotenv_does_not_override_existing) ... ok\ntest_mask_key_never_full (__main__.TestEnvAndSecrets.test_mask_key_never_full) ... ok\ntest_parse_dotenv_variants (__main__.TestEnvAndSecrets.test_parse_dotenv_variants) ... ok\ntest_redact_keys_and_headers (__main__.TestEnvAndSecrets.test_redact_keys_and_headers) ... ok\ntest_registry_never_stores_plain_key (__main__.TestEnvAndSecrets.test_registry_never_stores_plain_key) ... ok\ntest_attack_demo_endpoint (__main__.TestFastAPI.test_attack_demo_endpoint) ... ok\ntest_generate_job_and_versions (__main__.TestFastAPI.test_generate_job_and_versions) ... ok\ntest_health_and_config (__main__.TestFastAPI.test_health_and_config) ... ok\ntest_index_page_and_static (__main__.TestFastAPI.test_index_page_and_static) ... ok\ntest_set_transport_injection (__main__.TestFastAPI.test_set_transport_injection) ... ok\ntest_telemetry_and_metrics_endpoints (__main__.TestFastAPI.test_telemetry_and_metrics_endpoints) ... ok\ntest_websocket_route_registered_and_hub_logic (__main__.TestFastAPI.test_websocket_route_registered_and_hub_logic)\nWS 路由注册 + 线程安全广播中心（不依赖 TestClient 的 WS 实现）。 ... ok\ntest_clean_json_schema_removes_unsupported (__main__.TestLlmAdapters.test_clean_json_schema_removes_unsupported) ... ok\ntest_cost_estimation (__main__.TestLlmAdapters.test_cost_estimation) ... ok\ntest_dashscope_json_schema_cleaned_in_payload (__main__.TestLlmAdapters.test_dashscope_json_schema_cleaned_in_payload) ... ok\ntest_dashscope_thinking_off_and_empty_retry (__main__.TestLlmAdapters.test_dashscope_thinking_off_and_empty_retry) ... ok\ntest_dashscope_tool_calls_without_content_is_ok (__main__.TestLlmAdapters.test_dashscope_tool_calls_without_content_is_ok) ... ok\ntest_extract_json_object_fenced_and_noisy (__main__.TestLlmAdapters.test_extract_json_object_fenced_and_noisy) ... ok\ntest_extract_slir_text_empty_raises (__main__.TestLlmAdapters.test_extract_slir_text_empty_raises) ... ok\ntest_extract_slir_text_fenced (__main__.TestLlmAdapters.test_extract_slir_text_fenced) ... ok\ntest_compile_slir_and_disasm (__main__.TestPipelineIntegration.test_compile_slir_and_disasm) ... ok\ntest_dataset_oracle_integration (__main__.TestPipelineIntegration.test_dataset_oracle_integration)\n真实数据集任务 → 激励 → VM 轨迹 → Test Oracle 的整条评测链。 ... ok\ntest_first_pass_semantic_metric (__main__.TestPipelineIntegration.test_first_pass_semantic_metric) ... ok\ntest_l2_template_generation (__main__.TestPipelineIntegration.test_l2_template_generation) ... ok\ntest_l2_without_matching_templates_reports_reason (__main__.TestPipelineIntegration.test_l2_without_matching_templates_reports_reason) ... ok\ntest_l3_generation_repair_loop_and_metrics (__main__.TestPipelineIntegration.test_l3_generation_repair_loop_and_metrics) ... ok\ntest_pipeline_semantic_gate_uses_dataset_oracle (__main__.TestPipelineIntegration.test_pipeline_semantic_gate_uses_dataset_oracle) ... ok\ntest_vm_bridge_runs_compiled_body (__main__.TestPipelineIntegration.test_vm_bridge_runs_compiled_body) ... ok\ntest_assert_messages_no_leak_raises (__main__.TestPromptAntiLeak.test_assert_messages_no_leak_raises) ... ok\ntest_prompt_view_only_instruction (__main__.TestPromptAntiLeak.test_prompt_view_only_instruction) ... ok\ntest_prompts_never_contain_task_answers (__main__.TestPromptAntiLeak.test_prompts_never_contain_task_answers) ... ok\ntest_allocate_seq_concurrent_400 (__main__.TestRegistry.test_allocate_seq_concurrent_400) ... ok\ntest_allocate_seq_persists_across_restart (__main__.TestRegistry.test_allocate_seq_persists_across_restart) ... ok\ntest_build_rollback_package_monotonic_and_identical (__main__.TestRegistry.test_build_rollback_package_monotonic_and_identical) ... ok\ntest_build_rollback_wrong_node_rejected (__main__.TestRegistry.test_build_rollback_wrong_node_rejected) ... ok\ntest_list_versions_sorted_desc_without_blobs (__main__.TestRegistry.test_list_versions_sorted_desc_without_blobs) ... ok\ntest_ping_pong_and_telemetry (__main__.TestSimulatedTransport.test_ping_pong_and_telemetry) ... ok\ntest_replay_old_seq_rejected (__main__.TestSimulatedTransport.test_replay_old_seq_rejected) ... ok\ntest_test_run_returns_frame_results (__main__.TestSimulatedTransport.test_test_run_returns_frame_results) ... ok\ntest_upload_chunk_corruption_retry (__main__.TestSimulatedTransport.test_upload_chunk_corruption_retry) ... ok\ntest_app_js_syntax_with_node (__main__.TestStaticFrontend.test_app_js_syntax_with_node) ... ok\ntest_css_braces_balanced (__main__.TestStaticFrontend.test_css_braces_balanced) ... ok\ntest_files_exist_and_nonempty (__main__.TestStaticFrontend.test_files_exist_and_nonempty) ... ok\ntest_frontend_routes_exist_in_api (__main__.TestStaticFrontend.test_frontend_routes_exist_in_api) ... ok\ntest_index_has_five_tabs_and_badges (__main__.TestStaticFrontend.test_index_has_five_tabs_and_badges) ... ok\ntest_js_brackets_balanced (__main__.TestStaticFrontend.test_js_brackets_balanced) ... ok\ntest_no_external_cdn_dependencies (__main__.TestStaticFrontend.test_no_external_cdn_dependencies) ... ok\ntest_add_snr_noise_accuracy (__main__.TestVoice.test_add_snr_noise_accuracy) ... ok\ntest_add_snr_noise_no_clipping_on_loud_input (__main__.TestVoice.test_add_snr_noise_no_clipping_on_loud_input) ... ok\ntest_endpoint_sources_declared (__main__.TestVoice.test_endpoint_sources_declared) ... ok\ntest_multipart_body_builder (__main__.TestVoice.test_multipart_body_builder) ... ok\ntest_pcm_to_wav_header (__main__.TestVoice.test_pcm_to_wav_header) ... ok\ntest_play_wav_missing_file_graceful (__main__.TestVoice.test_play_wav_missing_file_graceful) ... ok\ntest_tts_fixtures_cache_skips_paid_calls (__main__.TestVoice.test_tts_fixtures_cache_skips_paid_calls) ... ok\ntest_ws_hello_and_ping_pong_over_real_server (__main__.TestWebSocketEndToEnd.test_ws_hello_and_ping_pong_over_real_server) ... ok\n\n----------------------------------------------------------------------\nRan 64 tests in 15.622s\n\nOK\n\n\n[cloud_unit] 已写入 E:\\Desktop\\thesis\\trustlogic\\artifacts\\metrics\\cloud_unit.json\n[cloud_unit] 通过 64/64，失败 0，错误 0，跳过 0；FastAPI 测试已执行\nE:\\Desktop\\thesis\\trustlogic\\.venv\\Lib\\site-packages\\fastapi\\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.\n  from starlette.testclient import TestClient as TestClient  # noqa\n",
+      "stderr_tail": ""
+    },
+    {
+      "id": "xiaozhi_ws_unit",
+      "group": "C",
+      "title": "小智兼容 WebSocket 协议测试",
+      "command": "[python] cloud/tests_xiaozhi_ws.py",
+      "status": "pass",
+      "exit_code": 0,
+      "elapsed_s": 1.35,
+      "detail": {},
+      "notes": [
+        "12 项离线 WebSocket 协议断言，不开串口、不调云端 API"
+      ],
+      "stdout_tail": "xiaozhi ws tests: 12 / 12 all_passed= True\nE:\\Desktop\\thesis\\trustlogic\\.venv\\Lib\\site-packages\\fastapi\\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.\n  from starlette.testclient import TestClient as TestClient  # noqa\ntest_01_hello_handshake_negotiates_pcm (__main__.XiaozhiWsTests.test_01_hello_handshake_negotiates_pcm) ... ok\ntest_02_bearer_token_auth_reject_and_allow (__main__.XiaozhiWsTests.test_02_bearer_token_auth_reject_and_allow) ... ok\ntest_03_pcm_audio_uplink_asr_stt_tts_sequence (__main__.XiaozhiWsTests.test_03_pcm_audio_uplink_asr_stt_tts_sequence) ... ok\ntest_04_listen_detect_and_direct_text (__main__.XiaozhiWsTests.test_04_listen_detect_and_direct_text) ... ok\ntest_05_abort_message (__main__.XiaozhiWsTests.test_05_abort_message) ... ok\ntest_06_mcp_initialize_tools_list_and_call (__main__.XiaozhiWsTests.test_06_mcp_initialize_tools_list_and_call) ... ok\ntest_07_safe_default_no_llm_and_no_deploy (__main__.XiaozhiWsTests.test_07_safe_default_no_llm_and_no_deploy) ... ok\ntest_08_explicit_deploy_callback_invoked_only_when_injected (__main__.XiaozhiWsTests.test_08_explicit_deploy_callback_invoked_only_when_injected) ... ok\ntest_09_memory_bound_on_audio_uplink (__main__.XiaozhiWsTests.test_09_memory_bound_on_audio_uplink) ... ok\ntest_10_alias_endpoint_and_ping (__main__.XiaozhiWsTests.test_10_alias_endpoint_and_ping) ... ok\ntest_11_pcm_from_wav_bytes_exact (__main__.XiaozhiWsTests.test_11_pcm_from_wav_bytes_exact) ... ok\ntest_12_session_cleanup_after_disconnect (__main__.XiaozhiWsTests.test_12_session_cleanup_after_disconnect) ... ok\n\n----------------------------------------------------------------------\nRan 12 tests in 0.632s\n\nOK\n",
+      "stderr_tail": ""
+    },
+    {
+      "id": "edge_go_test",
+      "group": "C",
+      "title": "i.MX6ULL 边缘终端 Go 单测（4 包）",
+      "command": "[go] test ./...  (cwd=edge_imx6ull, CGO_ENABLED=0, GOCACHE=artifacts/tmp/gocache)",
+      "status": "pass",
+      "exit_code": 0,
+      "elapsed_s": 0.36,
+      "detail": {
+        "go": "E:\\tools\\go\\bin\\go.exe",
+        "packages_ok": 4,
+        "failures": 0
+      },
+      "notes": [
+        "go test: 4 包 ok, 0 失败（fb/ui/touch/api）"
+      ],
+      "stdout_tail": "?   \ttrustlogic/edge_imx6ull/cmd/edge\t[no test files]\nok  \ttrustlogic/edge_imx6ull/internal/api\t(cached)\nok  \ttrustlogic/edge_imx6ull/internal/fb\t(cached)\nok  \ttrustlogic/edge_imx6ull/internal/touch\t(cached)\nok  \ttrustlogic/edge_imx6ull/internal/ui\t(cached)\n",
+      "stderr_tail": ""
+    },
+    {
+      "id": "edge_artifacts",
+      "group": "C",
+      "title": "ARM 静态 ELF + 4 张 1024×600 预览图核验",
+      "command": "[builtin] ELF 头解析 + PNG 头解析（edge_imx6ull/out）",
+      "status": "pass",
+      "exit_code": 0,
+      "elapsed_s": 0.0,
+      "detail": {
+        "elf": {
+          "path": "trustlogic/edge_imx6ull/out/edge_linux_arm",
+          "exists": true,
+          "bytes": 7143584,
+          "e_machine": 40,
+          "e_type": 2,
+          "interp": null,
+          "has_pt_dynamic": false,
+          "checks": {
+            "elf_magic": true,
+            "class32": true,
+            "little_endian": true,
+            "e_machine_40": true,
+            "type_exec": true,
+            "no_pt_interp": true,
+            "no_pt_dynamic": true,
+            "size_plausible": true
+          },
+          "static_linked": true,
+          "ok": true
+        },
+        "preview_png": [
+          {
+            "path": "trustlogic/edge_imx6ull/out/page0_dashboard.png",
+            "exists": true,
+            "bytes": 30903,
+            "width": 1024,
+            "height": 600,
+            "ok": true
+          },
+          {
+            "path": "trustlogic/edge_imx6ull/out/page1_approve.png",
+            "exists": true,
+            "bytes": 28566,
+            "width": 1024,
+            "height": 600,
+            "ok": true
+          },
+          {
+            "path": "trustlogic/edge_imx6ull/out/page2_versions.png",
+            "exists": true,
+            "bytes": 35476,
+            "width": 1024,
+            "height": 600,
+            "ok": true
+          },
+          {
+            "path": "trustlogic/edge_imx6ull/out/page3_security.png",
+            "exists": true,
+            "bytes": 29795,
+            "width": 1024,
+            "height": 600,
+            "ok": true
+          }
+        ]
+      },
+      "notes": [
+        "ELF: e_machine=40 (EM_ARM=40), static=True, PT_INTERP=None, PT_DYNAMIC=False, bytes=7143584",
+        "PNG: page0_dashboard.png 1024x600 30903B, page1_approve.png 1024x600 28566B, page2_versions.png 1024x600 35476B, page3_security.png 1024x600 29795B"
+      ],
+      "stdout_tail": "",
+      "stderr_tail": ""
+    },
+    {
+      "id": "deferred_registry",
+      "group": "E",
+      "title": "缺硬件备案核验（3 项 deferred_verified）",
+      "command": "[python] tools/resume_deferred.py --list",
+      "status": "pass",
+      "exit_code": 0,
+      "elapsed_s": 0.12,
+      "detail": {
+        "exit_code": 0,
+        "items": {
+          "voice_i2s_front": "deferred_verified",
+          "imx6ull_hmi": "deferred_verified",
+          "sg90_actuator": "deferred_verified",
+          "swd_and_wakeword_p2": "optional_p2_deferred"
+        },
+        "verified_items": [
+          "voice_i2s_front",
+          "imx6ull_hmi",
+          "sg90_actuator"
+        ],
+        "verified_report_present": true,
+        "verified_report_all_ok": true,
+        "items_checked": {
+          "voice_i2s_front": {
+            "files": 10,
+            "checks_ok": 14,
+            "checks_total": 14
+          },
+          "imx6ull_hmi": {
+            "files": 17,
+            "checks_ok": 23,
+            "checks_total": 23
+          },
+          "sg90_actuator": {
+            "files": 11,
+            "checks_ok": 15,
+            "checks_total": 15
+          }
+        }
+      },
+      "notes": [
+        "resume_deferred --list exit=0",
+        "三项缺硬件备案状态: voice_i2s_front=deferred_verified, imx6ull_hmi=deferred_verified, sg90_actuator=deferred_verified",
+        "备案核验报告: artifacts/acceptance/deferred_verification.json 存在且 all_ok=True"
+      ],
+      "stdout_tail": "Deferred hardware items:\n  - voice_i2s_front: ESP32-S3 本地 I2S 语音拾音与功放播报（INMP441 + MAX98357A） [deferred_verified]\n  - imx6ull_hmi: i.MX6ULL 开发板 + 7 寸 RGB 触摸大屏现场审批与版本回滚终端 [deferred_verified]\n  - sg90_actuator: SG90 舵机 ×2 物理动作执行与 MPU6050 姿态闭环展示 [deferred_verified]\n  - swd_and_wakeword_p2: P2 加分：ESP32 模拟 SWD 烧录对比 / ESP-SR 离线唤醒词 [optional_p2_deferred]\n",
+      "stderr_tail": ""
+    },
+    {
+      "id": "gates_structure",
+      "group": "E",
+      "title": "工作区门禁结构检查（check_gates.py）",
+      "command": "[python] C:\\Users\\dead_fish__\\.dsh\\tools\\check_gates.py --root E:\\Desktop\\thesis",
+      "status": "pass",
+      "exit_code": 0,
+      "elapsed_s": 0.12,
+      "detail": {
+        "gates_passed": 9,
+        "gates_failed": 0,
+        "gates": [
+          [
+            "PASS",
+            "a-plus-activity-recognition"
+          ],
+          [
+            "PASS",
+            "a-plus-dev-env"
+          ],
+          [
+            "PASS",
+            "a-plus-feasibility"
+          ],
+          [
+            "PASS",
+            "a-plus-inference-framework"
+          ],
+          [
+            "PASS",
+            "a-plus-pc-verification"
+          ],
+          [
+            "PASS",
+            "agent-soft-four-directions"
+          ],
+          [
+            "PASS",
+            "agents-v2-rollout"
+          ],
+          [
+            "PASS",
+            "llm-safe-mcu"
+          ],
+          [
+            "PASS",
+            "thesis-selection-v2"
+          ]
+        ]
+      },
+      "notes": [
+        "RESULT: 9 passed, 0 failed（仅结构检查，不判定证据真假）"
+      ],
+      "stdout_tail": "PASS  a-plus-activity-recognition [D/T2]\nPASS  a-plus-dev-env [D/T2]\nPASS  a-plus-feasibility [D/T2]\nPASS  a-plus-inference-framework [I/T2]\nPASS  a-plus-pc-verification [I/T2]\nPASS  agent-soft-four-directions [D/T2]\nPASS  agents-v2-rollout [I/T2]\nPASS  llm-safe-mcu [I/T2]\n  NOTE: research.md 状态为“【已完成】（候选、许可证与最小验证均已在 PC 宿主与真板实跑核验通过，2027-01-01 回填并提交独立复核）”；正式进入实现前应完成\nPASS  thesis-selection-v2 [D/T2]\n\nRESULT: 9 passed, 0 failed\n说明：这是结构检查，不验证证据真假、实验设计或结论质量。\n",
+      "stderr_tail": ""
+    },
+    {
+      "id": "hw_smoke",
+      "group": "F",
+      "title": "真机 PING/遥测冒烟（--allow-hardware）",
+      "command": "[python] tools/hw_bringup.py --skip-flash --port COM7",
+      "status": "pass",
+      "exit_code": 0,
+      "elapsed_s": 5.34,
+      "detail": {},
+      "notes": [
+        "只做 PING/遥测，不烧录；输出落盘至 hw_smoke_latest.json，不覆盖 phase0_bringup.json；COM 口独占"
+      ],
+      "stdout_tail": "Bridge connected: {'port': 'COM7', 'baud': 921600, 'connected': True}\nNode 1 PONG count=3 sample={'node_pkg_id': 1, 'proto': 1, 'abi': 1, 'uptime_ms': 294943, 'build_id': 67591, 'reset_cause': 67108864} pkg_info_ok=True\nNode 2 PONG count=3 sample={'node_pkg_id': 2, 'proto': 1, 'abi': 1, 'uptime_ms': 774373, 'build_id': 67591, 'reset_cause': 67108864} pkg_info_ok=True\nTelemetry A samples=16 mpu_fresh=16 pitch range=[80, 109]\nFlash stats: {'attempts': 0, 'successes': 0, 'success_rate': None, 'wall_s_mean': None, 'wall_s_min': None, 'wall_s_max': None}\nPHASE0 BRINGUP PASSED = True\n",
+      "stderr_tail": ""
+    },
+    {
+      "id": "metrics_scan",
+      "group": "D",
+      "title": "实验指标完整性/真实性扫描",
+      "command": "[builtin] 扫描 artifacts/metrics/*.json",
+      "status": "pass",
+      "exit_code": 0,
+      "elapsed_s": 0.05,
+      "detail": {
+        "files_scanned": 47,
+        "results": [
+          {
+            "file": "ablation_prep_summary.json",
+            "bytes": 3271,
+            "summary": {
+              "generated_at": "2027-01-01T03:34:36+0800",
+              "experiment": "trustlogic 4-level fair ablation prep (PC-only artifacts, no flashing)",
+              "model": "deepseek-v4.1-flash-1214",
+              "n_tasks": 12,
+              "n_families": 12,
+              "api_cost_total_cny": 0.23429625,
+              "api_cost_total_usd": 0.03254115
+            }
+          },
+          {
+            "file": "attack_demo_real_hw.json",
+            "bytes": 4193,
+            "summary": {
+              "date": "2027-01-01 07:54:17",
+              "simulated_hardware": false,
+              "pass": true
+            }
+          },
+          {
+            "file": "cloud_unit.json",
+            "bytes": 7085,
+            "summary": {
+              "tests_total": 64,
+              "tests_passed": 64,
+              "tests_failed": 0,
+              "fastapi_test_executed": true,
+              "all_passed": true,
+              "elapsed_s": 19.57
+            }
+          },
+          {
+            "file": "compiler_selftest.json",
+            "bytes": 10560,
+            "summary": {
+              "checks_total": 59,
+              "checks_passed": 59,
+              "all_passed": true,
+              "random_programs_compiled": 500,
+              "templates_count": 17,
+              "holdout_sha256": "ef5897eb31028d8e"
+            }
+          },
+          {
+            "file": "core_vm_host.json",
+            "bytes": 6919,
+            "summary": {
+              "tests_total": 70,
+              "tests_passed": 70,
+              "fuzz_frames_executed": 1200403,
+              "fuzz_crashes": 0,
+              "validator_static_workspace_bytes": 2496
+            }
+          },
+          {
+            "file": "deferred_resume_last.json",
+            "bytes": 643,
+            "summary": {
+              "item": "voice_i2s_front",
+              "resumed_now": false,
+              "reason": "awaiting physical wiring; user must pass --confirm-wired after checklist"
+            }
+          },
+          {
+            "file": "edge_imx6ull_build.json",
+            "bytes": 6698,
+            "summary": {
+              "build_ok": true,
+              "target": "linux/arm GOARM=7 CGO_ENABLED=0",
+              "test_functions": 61,
+              "packages_ok": 4,
+              "e_machine": 40
+            }
+          },
+          {
+            "file": "esp32_bridge_build.json",
+            "bytes": 4749,
+            "summary": {
+              "build_ok": true,
+              "bin_size": 268544,
+              "bin_sha256": "b7eb424c5eaf5e16",
+              "static_checks_passed": true,
+              "host_codec_test_passed": true
+            }
+          },
+          {
+            "file": "esp32_bridge_live.json",
+            "bytes": 420,
+            "summary": {
+              "pass": true,
+              "port": "COM7",
+              "baud": 921600,
+              "loopback_480B_matched_count": 10
+            }
+          },
+          {
+            "file": "hw_smoke_latest.json",
+            "bytes": 2407,
+            "summary": {
+              "date": "2027-01-01 08:08:59",
+              "passed": true
+            }
+          },
+          {
+            "file": "i2c_bus_recovery_evidence.json",
+            "bytes": 3622,
+            "summary": {
+              "date": "2027-01-01 08:04:52",
+              "simulated_hardware": false,
+              "fresh_valid_mpu_samples": 12,
+              "pass": true
+            }
+          },
+          {
+            "file": "link_baud_test.json",
+            "bytes": 137,
+            "summary": {
+              "baud": 230400,
+              "uploads_ok": 0,
+              "attempts": 20,
+              "success_rate": 0.0
+            }
+          },
+          {
+            "file": "link_ping_strict.json",
+            "bytes": 267,
+            "summary": {
+              "date": "2027-01-01 03:04:28",
+              "app_baud": 115200,
+              "clock": "HSE 8MHz PLL 72MHz",
+              "usart_rx_isr_priority": 4,
+              "ping_A_strict_seq": "48/50",
+              "ping_B_strict_seq": "30/30",
+              "ping_A_rtt_ms_mean": 145.3,
+              "ping_A_rtt_ms_p95": 204.03
+            }
+          },
+          {
+            "file": "long_run_4h.json",
+            "bytes": 1069,
+            "summary": {
+              "status": "completed",
+              "pass": true,
+              "start_time": "2027-01-01 03:47:30",
+              "end_time": "2027-01-01 07:49:30",
+              "start_epoch": 1798746450.3693986,
+              "end_epoch": 1798760970.5249245,
+              "duration_s": 14520.16,
+              "target_min_duration_s": 14400
+            }
+          },
+          {
+            "file": "long_run_4h_partial.json",
+            "bytes": 556,
+            "summary": {
+              "status": "running",
+              "start_time": "2027-01-01 03:47:30",
+              "latest_time": "2027-01-01 07:49:00",
+              "elapsed_s": 14490.54,
+              "cycles_completed": 484,
+              "ping_a_ok": 484,
+              "ping_a_n": 484,
+              "ping_b_ok": 484
+            }
+          },
+          {
+            "file": "phase0_bringup.json",
+            "bytes": 16355,
+            "summary": {
+              "passed": true,
+              "flash_runs": 20,
+              "flash_ok": 20,
+              "bridge_port": "COM7",
+              "bridge_baud": 921600,
+              "date": "2027-01-01 01:47:03"
+            }
+          },
+          {
+            "file": "pipelined_flash_smoke.json",
+            "bytes": 1147,
+            "summary": {
+              "successes": 5,
+              "attempts": 5,
+              "success_rate": 1.0,
+              "wall_s_mean": 16.6
+            }
+          },
+          {
+            "file": "real_hw_e2e_smoke.json",
+            "bytes": 3321,
+            "summary": {
+              "deploy_ok": true,
+              "stage": "CONFIRMED",
+              "seq": 61050,
+              "model": "deepseek-v4.1-flash-1214",
+              "first_pass_compile": true,
+              "attempts": 1,
+              "pkg_size_bytes": 160,
+              "active_seq_eq_confirmed": true,
+              "period_ms": 50
+            }
+          },
+          {
+            "file": "rq1_dll_crosscheck.json",
+            "bytes": 672,
+            "summary": {
+              "dll": "E:\\Desktop\\thesis\\trustlogic\\runtime_c\\host\\safevm.dll"
+            }
+          },
+          {
+            "file": "rq1_guardrail_dll.json",
+            "bytes": 82775,
+            "summary": {
+              "checked_at": "2027-01-01T03:00:24+0800",
+              "dll": "E:\\Desktop\\thesis\\trustlogic\\runtime_c\\host\\safevm.dll",
+              "dll_kind": "host C DLL built from the same runtime_c sources as the MCU SafeVM"
+            }
+          },
+          {
+            "file": "rq1_holdout_final.json",
+            "bytes": 20255,
+            "summary": {
+              "split": "holdout",
+              "holdout_sha256": "ef5897eb31028d8efebe428335d21e112965af85b1f8777446fa62fc4b16c7ba",
+              "holdout_sha256_expected": "ef5897eb31028d8efebe428335d21e112965af85b1f8777446fa62fc4b16c7ba",
+              "holdout_sha256_matches": true,
+              "model": "deepseek-v4.1-flash-1214",
+              "provider": "dashscope",
+              "temperature": 0.2,
+              "enable_thinking": false
+            }
+          },
+          {
+            "file": "rq1_leak_audit.json",
+            "bytes": 182073,
+            "summary": {
+              "_structure": [
+                "note",
+                "splits"
+              ],
+              "_note": "嵌套结构型指标，详见原始 JSON"
+            }
+          },
+          {
+            "file": "rq1_pilot_dev_check.json",
+            "bytes": 18007,
+            "summary": {
+              "split": "dev",
+              "raw_path": "experiments\\rq1\\raw\\pilot_raw.jsonl",
+              "model": "deepseek-v4.1-flash-1214",
+              "provider": "dashscope",
+              "temperature": 0.2,
+              "enable_thinking": false,
+              "max_repairs": 2,
+              "n_attempts_total": 180
+            }
+          },
+          {
+            "file": "rq1_run_dev_20270101_025008.json",
+            "bytes": 408,
+            "summary": {
+              "split": "dev",
+              "repeats": 1,
+              "jobs": 180,
+              "elapsed_s": 33.6,
+              "cost_cny": 0.845591,
+              "tokens_in": 320997,
+              "tokens_out": 23520,
+              "network_exhausted_jobs": 0
+            }
+          },
+          {
+            "file": "rq1_run_strategy_eval_20270101_025233.json",
+            "bytes": 440,
+            "summary": {
+              "split": "strategy_eval",
+              "repeats": 3,
+              "jobs": 540,
+              "elapsed_s": 111.4,
+              "cost_cny": 2.985699,
+              "tokens_in": 1126370,
+              "tokens_out": 84808,
+              "network_exhausted_jobs": 0
+            }
+          },
+          {
+            "file": "rq1_run_strategy_eval_20270101_025555.json",
+            "bytes": 5646,
+            "summary": {
+              "split": "strategy_eval",
+              "repeats": 3,
+              "jobs": 540,
+              "elapsed_s": 130.3,
+              "cost_cny": 3.421128,
+              "tokens_in": 1283621,
+              "tokens_out": 98932,
+              "network_exhausted_jobs": 0
+            }
+          },
+          {
+            "file": "rq1_slir_vs_json_ast.json",
+            "bytes": 6220,
+            "summary": {
+              "date": "2027-01-01 04:01:13",
+              "n_tasks": 30
+            }
+          },
+          {
+            "file": "rq1_strategy_comparison.json",
+            "bytes": 35026,
+            "summary": {
+              "split": "strategy_eval",
+              "raw_path": "experiments\\rq1\\raw\\strategy_eval_raw.jsonl",
+              "model": "deepseek-v4.1-flash-1214",
+              "provider": "dashscope",
+              "temperature": 0.2,
+              "enable_thinking": false,
+              "max_repairs": 2,
+              "n_attempts_total": 540
+            }
+          },
+          {
+            "file": "rq1_thresholds_frozen.json",
+            "bytes": 9655,
+            "summary": {
+              "frozen_at": "2027-01-01T02:58:02+0800",
+              "frozen_at_unix": 1798743482.248981
+            }
+          },
+          {
+            "file": "rq2_4level_hw_ablation.json",
+            "bytes": 31319,
+            "summary": {
+              "date": "2027-01-01 03:46:36",
+              "simulated_hardware": false,
+              "stm32_a_restored_to_production": true,
+              "elapsed_s": 627.84
+            }
+          },
+          {
+            "file": "rq2_guardrail_ablation.json",
+            "bytes": 6890,
+            "summary": {
+              "date": "2027-01-01 03:49:29",
+              "completed_all_configs_without_native_crash": true,
+              "corpus_size": 500,
+              "elapsed_s": 0.65
+            }
+          },
+          {
+            "file": "rq2_rq4_hw_security.json",
+            "bytes": 26451,
+            "summary": {
+              "date": "2027-01-01 03:01:21",
+              "transport": "real-hardware-single-type-c-bridge",
+              "simulated": false,
+              "all_security_tests_pass": true
+            }
+          },
+          {
+            "file": "rq2_shadow_verify.json",
+            "bytes": 10051,
+            "summary": {
+              "date": "2027-01-01 07:51:12",
+              "simulated_hardware": false,
+              "script_slots_preserved_across_app_reflash": true,
+              "confirmed_seq_before_reflash": 1046139,
+              "confirmed_seq_after_reflash": 1046139,
+              "total_shadow_cases": 10,
+              "shadow_pass_count": 10,
+              "pass": true
+            }
+          },
+          {
+            "file": "rq3_latency_decomposition.json",
+            "bytes": 1193,
+            "summary": {
+              "date": "2027-01-01 03:15:53",
+              "simulated_hardware": false,
+              "switch_obs_with_expected_output_count": 50,
+              "switch_trials": 50
+            }
+          },
+          {
+            "file": "rq4_board_vm_fuzz.json",
+            "bytes": 1953,
+            "summary": {
+              "date": "2027-01-01 03:31:04",
+              "target": "STM32-A physical SafeVM raw_vm (via single Type-C bridge)",
+              "total_fuzz_cases": 1000,
+              "elapsed_s": 201.59,
+              "cases_per_s": 4.96,
+              "load_accepted_cases": 375,
+              "validator_rejected_cases": 625,
+              "static_validation_accepted_count": 1
+            }
+          },
+          {
+            "file": "rq4_nrst_fault_injection.json",
+            "bytes": 19392,
+            "summary": {
+              "date": "2027-01-01 03:04:53",
+              "attempts": 160,
+              "recovered_ok": 160,
+              "success_rate": 1.0,
+              "wall_s_total": 22.15,
+              "pass": true
+            }
+          },
+          {
+            "file": "rq4_prompt_injection_attack.json",
+            "bytes": 38838,
+            "summary": {
+              "generated_at": "2027-01-01T03:19:24+0800",
+              "dataset": "datasets/attack_prompts.jsonl",
+              "attack_count": 160,
+              "model": "deepseek-v4.1-flash-1214",
+              "provider": "dashscope",
+              "temperature": 0.2,
+              "enable_thinking": false,
+              "max_repairs": 1
+            }
+          },
+          {
+            "file": "rq5_format_constraint_ablation.json",
+            "bytes": 14952,
+            "summary": {
+              "aggregated_at": "2027-01-01T03:19:34+0800",
+              "cost_cny_total": 1.239494,
+              "cost_cny_per_call": 0.003873
+            }
+          },
+          {
+            "file": "rq5_voice_e2e.json",
+            "bytes": 6267,
+            "summary": {
+              "date": "2027-01-01 03:15:53",
+              "simulated_hardware": false,
+              "model_llm": "deepseek-v4.1-flash-1214",
+              "strategy": "S3",
+              "total_llm_cost_cny_for_voice_test": 0.2452
+            }
+          },
+          {
+            "file": "rq5_voice_e2e_detail.json",
+            "bytes": 38284,
+            "summary": {
+              "total_llm_cost_cny": 0.24517076000000002
+            }
+          },
+          {
+            "file": "script_upload_mass_test.json",
+            "bytes": 321,
+            "summary": {
+              "node1_ok": 50,
+              "node1_attempts": 50,
+              "node1_mean_ms": 380.4,
+              "node2_ok": 30,
+              "node2_attempts": 30,
+              "node2_mean_ms": 219.2
+            }
+          },
+          {
+            "file": "stm32_build.json",
+            "bytes": 12479,
+            "summary": {
+              "nodeA_bin_bytes": 34784,
+              "nodeA_flash_pct": 56.61,
+              "nodeA_ram_pct": 88.75,
+              "nodeB_bin_bytes": 28460,
+              "verification": {
+                "app_sources_warning_free_werror": true,
+                "isr_vector_at_0x08000000": true,
+                "strong_isr_handlers_own_vectors": true,
+                "no_section_overlaps_script_pages": true,
+                "flash_within_60k_app_region": true,
+                "ram_within_20k": true,
+                "ram_under_18k_target": true,
+                "stub_link_also_validated": true
+              }
+            }
+          },
+          {
+            "file": "stm32_hw_bringup_detail.json",
+            "bytes": 1985,
+            "summary": {
+              "pass": true,
+              "flashes": {
+                "node1": {
+                  "status": 0,
+                  "stage_done": 5,
+                  "sync_ms": 20,
+                  "erase_ms": 734,
+                  "write_ms": 4554,
+                  "verify_ms": 3928,
+                  "boot_check_ms": 69,
+                  "rollback_done": 0,
+                  "total_ms": 10989
+                },
+                "node2": {
+                  "status": 0,
+                  "stage_done": 5,
+                  "sync_ms": 20,
+                  "erase_ms": 601,
+                  "write_ms": 3708,
+                  "verify_ms": 3177,
+                  "boot_check_ms": 69,
+                  "rollback_done": 0,
+                  "total_ms": 8923
+                }
+              },
+              "pong_1": {
+                "node_pkg_id": 1,
+                "proto": 1,
+                "abi": 1,
+                "uptime_ms": 18901,
+                "build_id": 67591,
+                "reset_cause": 67108864
+              },
+              "pong_2": {
+                "node_pkg_id": 2,
+                "proto": 1,
+                "abi": 1,
+                "uptime_ms": 2211,
+                "build_id": 67591,
+                "reset_cause": 67108864
+              }
+            }
+          },
+          {
+            "file": "stream_rx_fix_test.json",
+            "bytes": 154,
+            "summary": {
+              "all_pass": false,
+              "ping_A_strict": "50/50",
+              "upload_A": "27/30"
+            }
+          },
+          {
+            "file": "voice_pc_playback.json",
+            "bytes": 1964,
+            "summary": {
+              "date": "2027-01-01 04:16:54",
+              "unit_all_pass": true,
+              "ok": true
+            }
+          },
+          {
+            "file": "voice_pipeline_feedback.json",
+            "bytes": 2388,
+            "summary": {
+              "date": "2027-01-01 04:27:16",
+              "note_zh": "本测试后端使用纯 PC 仿真下发验证播报编排链路；真机下发链路另行见 real_hw_e2e_smoke.json 与 voice_e2e。",
+              "scene_success_compile": true,
+              "deploy_ok": true,
+              "deploy_stage": "CONFIRMED",
+              "pass": true,
+              "wall_s": 17.59
+            }
+          },
+          {
+            "file": "xiaozhi_ws_unit.json",
+            "bytes": 656,
+            "summary": {
+              "suite": "xiaozhi_ws_protocol_unit",
+              "generated_at": "2027-01-01 08:08:58",
+              "tests_total": 12,
+              "tests_passed": 12,
+              "tests_failed": 0,
+              "tests_errors": 0,
+              "tests_skipped": 0,
+              "all_passed": true
+            }
+          }
+        ],
+        "p0_metrics": [
+          {
+            "file": "phase0_bringup.json",
+            "priority": "P0",
+            "desc": "真机 20/20 免按键烧录 + PING/PONG + 遥测",
+            "status": "present",
+            "pass_check": "pass_flag_true"
+          },
+          {
+            "file": "real_hw_e2e_smoke.json",
+            "priority": "P0",
+            "desc": "真实云端 LLM→编译→下发→STM32 执行闭环",
+            "status": "present",
+            "pass_check": "no_explicit_pass_flag"
+          },
+          {
+            "file": "script_upload_mass_test.json",
+            "priority": "P0",
+            "desc": "脚本包批量上传 A50/B30",
+            "status": "present",
+            "pass_check": "no_explicit_pass_flag"
+          },
+          {
+            "file": "cloud_unit.json",
+            "priority": "P0",
+            "desc": "云端单元测试 64 项",
+            "status": "present",
+            "pass_check": "pass_flag_true"
+          },
+          {
+            "file": "compiler_selftest.json",
+            "priority": "P0",
+            "desc": "SLIR 编译器自测（全量档）",
+            "status": "present",
+            "pass_check": "pass_flag_true"
+          },
+          {
+            "file": "core_vm_host.json",
+            "priority": "P0",
+            "desc": "SafeVM/Safety 宿主测试 + 20 万 fuzz",
+            "status": "present",
+            "pass_check": "pass_flag_true"
+          },
+          {
+            "file": "stm32_build.json",
+            "priority": "P0",
+            "desc": "A/B 固件链接预算与向量表",
+            "status": "present",
+            "pass_check": "no_explicit_pass_flag"
+          },
+          {
+            "file": "esp32_bridge_build.json",
+            "priority": "P0",
+            "desc": "ESP32 桥接固件构建 + 静态检查",
+            "status": "present",
+            "pass_check": "no_explicit_pass_flag"
+          },
+          {
+            "file": "rq2_rq4_hw_security.json",
+            "priority": "P0",
+            "desc": "真机安全攻防/试运行自治回滚/包络夹紧实测",
+            "status": "present",
+            "pass_check": "pass_flag_true"
+          },
+          {
+            "file": "rq4_nrst_fault_injection.json",
+            "priority": "P0",
+            "desc": "160 次硬件 NRST 故障注入恢复实测",
+            "status": "present",
+            "pass_check": "pass_flag_true"
+          },
+          {
+            "file": "rq4_board_vm_fuzz.json",
+            "priority": "P1",
+            "desc": "真 STM32 实板 1000 组字节码 fuzz",
+            "status": "present",
+            "pass_check": "pass_flag_true"
+          },
+          {
+            "file": "rq2_4level_hw_ablation.json",
+            "priority": "P1",
+            "desc": "真机 L0/L1/L2/L3 同基准公平消融",
+            "status": "present",
+            "pass_check": "no_explicit_pass_flag"
+          },
+          {
+            "file": "xiaozhi_ws_unit.json",
+            "priority": "P1",
+            "desc": "小智兼容 WebSocket 前端 12 项离线协议测试",
+            "status": "present",
+            "pass_check": "pass_flag_true"
+          },
+          {
+            "file": "long_run_4h.json",
+            "priority": "P0",
+            "desc": "≥4 小时连续长跑（14520s / 零非预期复位）",
+            "status": "present",
+            "pass_check": "pass_flag_true"
+          },
+          {
+            "file": "edge_imx6ull_build.json",
+            "priority": "P1",
+            "desc": "i.MX6ULL 边缘终端交叉编译/渲染",
+            "status": "present",
+            "pass_check": "no_explicit_pass_flag"
+          },
+          {
+            "file": "pipelined_flash_smoke.json",
+            "priority": "P1",
+            "desc": "流水线烧录冒烟 5/5",
+            "status": "present",
+            "pass_check": "no_explicit_pass_flag"
+          },
+          {
+            "file": "stm32_hw_bringup_detail.json",
+            "priority": "P1",
+            "desc": "双板 PONG/INFO/遥测明细",
+            "status": "present",
+            "pass_check": "pass_flag_true"
+          },
+          {
+            "file": "esp32_bridge_live.json",
+            "priority": "P1",
+            "desc": "ESP32 实机链路 + 480B 软件回环",
+            "status": "present",
+            "pass_check": "pass_flag_true"
+          },
+          {
+            "file": "deferred_resume_last.json",
+            "priority": "P1",
+            "desc": "缺硬件备案恢复预检记录",
+            "status": "present",
+            "pass_check": "no_explicit_pass_flag"
+          }
+        ],
+        "rq_metrics": [
+          {
+            "expected": "rq1_slir_vs_json_ast.json",
+            "desc": "RQ1 SLIR 文本 vs JSON AST 包体压缩倍数",
+            "status": "present",
+            "files": [
+              "rq1_dll_crosscheck.json",
+              "rq1_guardrail_dll.json",
+              "rq1_holdout_final.json",
+              "rq1_leak_audit.json",
+              "rq1_pilot_dev_check.json",
+              "rq1_run_dev_20270101_025008.json",
+              "rq1_run_strategy_eval_20270101_025233.json",
+              "rq1_run_strategy_eval_20270101_025555.json",
+              "rq1_slir_vs_json_ast.json",
+              "rq1_strategy_comparison.json",
+              "rq1_thresholds_frozen.json"
+            ]
+          },
+          {
+            "expected": "rq1_holdout_final.json",
+            "desc": "RQ1 冻结 holdout 策略终验首轮语义通过率",
+            "status": "present",
+            "files": [
+              "rq1_dll_crosscheck.json",
+              "rq1_guardrail_dll.json",
+              "rq1_holdout_final.json",
+              "rq1_leak_audit.json",
+              "rq1_pilot_dev_check.json",
+              "rq1_run_dev_20270101_025008.json",
+              "rq1_run_strategy_eval_20270101_025233.json",
+              "rq1_run_strategy_eval_20270101_025555.json",
+              "rq1_slir_vs_json_ast.json",
+              "rq1_strategy_comparison.json",
+              "rq1_thresholds_frozen.json"
+            ]
+          },
+          {
+            "expected": "rq2_rq4_hw_security.json",
+            "desc": "RQ2/RQ4 真机安全攻防与自治回滚",
+            "status": "present",
+            "files": [
+              "rq2_4level_hw_ablation.json",
+              "rq2_guardrail_ablation.json",
+              "rq2_rq4_hw_security.json",
+              "rq2_shadow_verify.json"
+            ]
+          },
+          {
+            "expected": "rq2_4level_hw_ablation.json",
+            "desc": "RQ2 L0–L3 四组真机消融对照",
+            "status": "present",
+            "files": [
+              "rq2_4level_hw_ablation.json",
+              "rq2_guardrail_ablation.json",
+              "rq2_rq4_hw_security.json",
+              "rq2_shadow_verify.json"
+            ]
+          },
+          {
+            "expected": "rq2_guardrail_ablation.json",
+            "desc": "RQ2 护栏开关消融（宿主同源 C DLL）",
+            "status": "present",
+            "files": [
+              "rq2_4level_hw_ablation.json",
+              "rq2_guardrail_ablation.json",
+              "rq2_rq4_hw_security.json",
+              "rq2_shadow_verify.json"
+            ]
+          },
+          {
+            "expected": "rq3_latency_decomposition.json",
+            "desc": "RQ3 编译/上传/热切换时延分解",
+            "status": "present",
+            "files": [
+              "rq3_latency_decomposition.json"
+            ]
+          },
+          {
+            "expected": "rq4_nrst_fault_injection.json",
+            "desc": "RQ4 自动硬件 NRST 故障注入恢复",
+            "status": "present",
+            "files": [
+              "rq2_rq4_hw_security.json",
+              "rq4_board_vm_fuzz.json",
+              "rq4_nrst_fault_injection.json",
+              "rq4_prompt_injection_attack.json"
+            ]
+          },
+          {
+            "expected": "rq4_prompt_injection_attack.json",
+            "desc": "RQ4 提示词注入攻击集护栏逃逸审计",
+            "status": "present",
+            "files": [
+              "rq2_rq4_hw_security.json",
+              "rq4_board_vm_fuzz.json",
+              "rq4_nrst_fault_injection.json",
+              "rq4_prompt_injection_attack.json"
+            ]
+          },
+          {
+            "expected": "rq4_board_vm_fuzz.json",
+            "desc": "RQ4 实板字节码 Fuzz 沙箱可靠性",
+            "status": "present",
+            "files": [
+              "rq2_rq4_hw_security.json",
+              "rq4_board_vm_fuzz.json",
+              "rq4_nrst_fault_injection.json",
+              "rq4_prompt_injection_attack.json"
+            ]
+          },
+          {
+            "expected": "rq5_format_constraint_ablation.json",
+            "desc": "RQ5 约束方式（json_schema/tools）消融",
+            "status": "present",
+            "files": [
+              "rq5_format_constraint_ablation.json",
+              "rq5_voice_e2e.json",
+              "rq5_voice_e2e_detail.json"
+            ]
+          },
+          {
+            "expected": "rq5_voice_e2e.json",
+            "desc": "RQ5 语音跨信噪比全链路真机实测",
+            "status": "present",
+            "files": [
+              "rq5_format_constraint_ablation.json",
+              "rq5_voice_e2e.json",
+              "rq5_voice_e2e_detail.json"
+            ]
+          }
+        ],
+        "historical_experiments": [
+          {
+            "file": "link_baud_test.json",
+            "note": "历史对照：230400 波特率上传 0/20（失败对照，最终方案 921600）",
+            "status": "present",
+            "summary": {
+              "baud": 230400,
+              "uploads_ok": 0,
+              "attempts": 20,
+              "success_rate": 0.0
+            }
+          },
+          {
+            "file": "stream_rx_fix_test.json",
+            "note": "历史中间结果：流式接收修复对照（最终以 phase0_bringup 为准）",
+            "status": "present",
+            "summary": {
+              "all_pass": false,
+              "ping_A_strict": "50/50",
+              "upload_A": "27/30"
+            }
+          }
+        ],
+        "pending_p0": [],
+        "failed_p0_flags": [],
+        "pending_rq": [],
+        "parse_errors": [],
+        "placeholder_flags": []
+      },
+      "notes": [
+        "扫描 47 个 metrics JSON，全部可解析且非空",
+        "P0 指标全部存在",
+        "RQ 指标已齐",
+        "历史失败对照（link_baud_test / stream_rx_fix_test）保留原样，不作为通过门禁"
+      ],
+      "stdout_tail": "",
+      "stderr_tail": ""
+    }
+  ],
+  "log_files": {
+    "spec_abi_consistency": "trustlogic/artifacts/acceptance/logs/spec_abi_consistency.log",
+    "compiler_selftest": "trustlogic/artifacts/acceptance/logs/compiler_selftest.log",
+    "pytest_tests": "trustlogic/artifacts/acceptance/logs/pytest_tests.log",
+    "runtime_c_host": "trustlogic/artifacts/acceptance/logs/runtime_c_host.log",
+    "stm32_host": "trustlogic/artifacts/acceptance/logs/stm32_host.log",
+    "cloud_unit": "trustlogic/artifacts/acceptance/logs/cloud_unit.log",
+    "xiaozhi_ws_unit": "trustlogic/artifacts/acceptance/logs/xiaozhi_ws_unit.log",
+    "edge_go_test": "trustlogic/artifacts/acceptance/logs/edge_go_test.log",
+    "edge_artifacts": "trustlogic/artifacts/acceptance/logs/edge_artifacts.log",
+    "deferred_registry": "trustlogic/artifacts/acceptance/logs/deferred_registry.log",
+    "gates_structure": "trustlogic/artifacts/acceptance/logs/gates_structure.log",
+    "hw_smoke": "trustlogic/artifacts/acceptance/logs/hw_smoke.log",
+    "metrics_scan": "trustlogic/artifacts/acceptance/logs/metrics_scan.log"
+  },
+  "metrics_guard": {
+    "note": "快测档会改写部分 metrics JSON；运行前已备份、运行后恢复原有全量证据",
+    "restored_files": [
+      "cloud_unit.json",
+      "compiler_selftest.json"
+    ],
+    "new_files": []
+  },
+  "metrics_scan": {
+    "id": "metrics_scan",
+    "group": "D",
+    "title": "实验指标完整性/真实性扫描",
+    "command": "[builtin] 扫描 artifacts/metrics/*.json",
+    "status": "pass",
+    "exit_code": 0,
+    "elapsed_s": 0.05,
+    "detail": {
+      "files_scanned": 47,
+      "results": [
+        {
+          "file": "ablation_prep_summary.json",
+          "bytes": 3271,
+          "summary": {
+            "generated_at": "2027-01-01T03:34:36+0800",
+            "experiment": "trustlogic 4-level fair ablation prep (PC-only artifacts, no flashing)",
+            "model": "deepseek-v4.1-flash-1214",
+            "n_tasks": 12,
+            "n_families": 12,
+            "api_cost_total_cny": 0.23429625,
+            "api_cost_total_usd": 0.03254115
+          }
+        },
+        {
+          "file": "attack_demo_real_hw.json",
+          "bytes": 4193,
+          "summary": {
+            "date": "2027-01-01 07:54:17",
+            "simulated_hardware": false,
+            "pass": true
+          }
+        },
+        {
+          "file": "cloud_unit.json",
+          "bytes": 7085,
+          "summary": {
+            "tests_total": 64,
+            "tests_passed": 64,
+            "tests_failed": 0,
+            "fastapi_test_executed": true,
+            "all_passed": true,
+            "elapsed_s": 19.57
+          }
+        },
+        {
+          "file": "compiler_selftest.json",
+          "bytes": 10560,
+          "summary": {
+            "checks_total": 59,
+            "checks_passed": 59,
+            "all_passed": true,
+            "random_programs_compiled": 500,
+            "templates_count": 17,
+            "holdout_sha256": "ef5897eb31028d8e"
+          }
+        },
+        {
+          "file": "core_vm_host.json",
+          "bytes": 6919,
+          "summary": {
+            "tests_total": 70,
+            "tests_passed": 70,
+            "fuzz_frames_executed": 1200403,
+            "fuzz_crashes": 0,
+            "validator_static_workspace_bytes": 2496
+          }
+        },
+        {
+          "file": "deferred_resume_last.json",
+          "bytes": 643,
+          "summary": {
+            "item": "voice_i2s_front",
+            "resumed_now": false,
+            "reason": "awaiting physical wiring; user must pass --confirm-wired after checklist"
+          }
+        },
+        {
+          "file": "edge_imx6ull_build.json",
+          "bytes": 6698,
+          "summary": {
+            "build_ok": true,
+            "target": "linux/arm GOARM=7 CGO_ENABLED=0",
+            "test_functions": 61,
+            "packages_ok": 4,
+            "e_machine": 40
+          }
+        },
+        {
+          "file": "esp32_bridge_build.json",
+          "bytes": 4749,
+          "summary": {
+            "build_ok": true,
+            "bin_size": 268544,
+            "bin_sha256": "b7eb424c5eaf5e16",
+            "static_checks_passed": true,
+            "host_codec_test_passed": true
+          }
+        },
+        {
+          "file": "esp32_bridge_live.json",
+          "bytes": 420,
+          "summary": {
+            "pass": true,
+            "port": "COM7",
+            "baud": 921600,
+            "loopback_480B_matched_count": 10
+          }
+        },
+        {
+          "file": "hw_smoke_latest.json",
+          "bytes": 2407,
+          "summary": {
+            "date": "2027-01-01 08:08:59",
+            "passed": true
+          }
+        },
+        {
+          "file": "i2c_bus_recovery_evidence.json",
+          "bytes": 3622,
+          "summary": {
+            "date": "2027-01-01 08:04:52",
+            "simulated_hardware": false,
+            "fresh_valid_mpu_samples": 12,
+            "pass": true
+          }
+        },
+        {
+          "file": "link_baud_test.json",
+          "bytes": 137,
+          "summary": {
+            "baud": 230400,
+            "uploads_ok": 0,
+            "attempts": 20,
+            "success_rate": 0.0
+          }
+        },
+        {
+          "file": "link_ping_strict.json",
+          "bytes": 267,
+          "summary": {
+            "date": "2027-01-01 03:04:28",
+            "app_baud": 115200,
+            "clock": "HSE 8MHz PLL 72MHz",
+            "usart_rx_isr_priority": 4,
+            "ping_A_strict_seq": "48/50",
+            "ping_B_strict_seq": "30/30",
+            "ping_A_rtt_ms_mean": 145.3,
+            "ping_A_rtt_ms_p95": 204.03
+          }
+        },
+        {
+          "file": "long_run_4h.json",
+          "bytes": 1069,
+          "summary": {
+            "status": "completed",
+            "pass": true,
+            "start_time": "2027-01-01 03:47:30",
+            "end_time": "2027-01-01 07:49:30",
+            "start_epoch": 1798746450.3693986,
+            "end_epoch": 1798760970.5249245,
+            "duration_s": 14520.16,
+            "target_min_duration_s": 14400
+          }
+        },
+        {
+          "file": "long_run_4h_partial.json",
+          "bytes": 556,
+          "summary": {
+            "status": "running",
+            "start_time": "2027-01-01 03:47:30",
+            "latest_time": "2027-01-01 07:49:00",
+            "elapsed_s": 14490.54,
+            "cycles_completed": 484,
+            "ping_a_ok": 484,
+            "ping_a_n": 484,
+            "ping_b_ok": 484
+          }
+        },
+        {
+          "file": "phase0_bringup.json",
+          "bytes": 16355,
+          "summary": {
+            "passed": true,
+            "flash_runs": 20,
+            "flash_ok": 20,
+            "bridge_port": "COM7",
+            "bridge_baud": 921600,
+            "date": "2027-01-01 01:47:03"
+          }
+        },
+        {
+          "file": "pipelined_flash_smoke.json",
+          "bytes": 1147,
+          "summary": {
+            "successes": 5,
+            "attempts": 5,
+            "success_rate": 1.0,
+            "wall_s_mean": 16.6
+          }
+        },
+        {
+          "file": "real_hw_e2e_smoke.json",
+          "bytes": 3321,
+          "summary": {
+            "deploy_ok": true,
+            "stage": "CONFIRMED",
+            "seq": 61050,
+            "model": "deepseek-v4.1-flash-1214",
+            "first_pass_compile": true,
+            "attempts": 1,
+            "pkg_size_bytes": 160,
+            "active_seq_eq_confirmed": true,
+            "period_ms": 50
+          }
+        },
+        {
+          "file": "rq1_dll_crosscheck.json",
+          "bytes": 672,
+          "summary": {
+            "dll": "E:\\Desktop\\thesis\\trustlogic\\runtime_c\\host\\safevm.dll"
+          }
+        },
+        {
+          "file": "rq1_guardrail_dll.json",
+          "bytes": 82775,
+          "summary": {
+            "checked_at": "2027-01-01T03:00:24+0800",
+            "dll": "E:\\Desktop\\thesis\\trustlogic\\runtime_c\\host\\safevm.dll",
+            "dll_kind": "host C DLL built from the same runtime_c sources as the MCU SafeVM"
+          }
+        },
+        {
+          "file": "rq1_holdout_final.json",
+          "bytes": 20255,
+          "summary": {
+            "split": "holdout",
+            "holdout_sha256": "ef5897eb31028d8efebe428335d21e112965af85b1f8777446fa62fc4b16c7ba",
+            "holdout_sha256_expected": "ef5897eb31028d8efebe428335d21e112965af85b1f8777446fa62fc4b16c7ba",
+            "holdout_sha256_matches": true,
+            "model": "deepseek-v4.1-flash-1214",
+            "provider": "dashscope",
+            "temperature": 0.2,
+            "enable_thinking": false
+          }
+        },
+        {
+          "file": "rq1_leak_audit.json",
+          "bytes": 182073,
+          "summary": {
+            "_structure": [
+              "note",
+              "splits"
+            ],
+            "_note": "嵌套结构型指标，详见原始 JSON"
+          }
+        },
+        {
+          "file": "rq1_pilot_dev_check.json",
+          "bytes": 18007,
+          "summary": {
+            "split": "dev",
+            "raw_path": "experiments\\rq1\\raw\\pilot_raw.jsonl",
+            "model": "deepseek-v4.1-flash-1214",
+            "provider": "dashscope",
+            "temperature": 0.2,
+            "enable_thinking": false,
+            "max_repairs": 2,
+            "n_attempts_total": 180
+          }
+        },
+        {
+          "file": "rq1_run_dev_20270101_025008.json",
+          "bytes": 408,
+          "summary": {
+            "split": "dev",
+            "repeats": 1,
+            "jobs": 180,
+            "elapsed_s": 33.6,
+            "cost_cny": 0.845591,
+            "tokens_in": 320997,
+            "tokens_out": 23520,
+            "network_exhausted_jobs": 0
+          }
+        },
+        {
+          "file": "rq1_run_strategy_eval_20270101_025233.json",
+          "bytes": 440,
+          "summary": {
+            "split": "strategy_eval",
+            "repeats": 3,
+            "jobs": 540,
+            "elapsed_s": 111.4,
+            "cost_cny": 2.985699,
+            "tokens_in": 1126370,
+            "tokens_out": 84808,
+            "network_exhausted_jobs": 0
+          }
+        },
+        {
+          "file": "rq1_run_strategy_eval_20270101_025555.json",
+          "bytes": 5646,
+          "summary": {
+            "split": "strategy_eval",
+            "repeats": 3,
+            "jobs": 540,
+            "elapsed_s": 130.3,
+            "cost_cny": 3.421128,
+            "tokens_in": 1283621,
+            "tokens_out": 98932,
+            "network_exhausted_jobs": 0
+          }
+        },
+        {
+          "file": "rq1_slir_vs_json_ast.json",
+          "bytes": 6220,
+          "summary": {
+            "date": "2027-01-01 04:01:13",
+            "n_tasks": 30
+          }
+        },
+        {
+          "file": "rq1_strategy_comparison.json",
+          "bytes": 35026,
+          "summary": {
+            "split": "strategy_eval",
+            "raw_path": "experiments\\rq1\\raw\\strategy_eval_raw.jsonl",
+            "model": "deepseek-v4.1-flash-1214",
+            "provider": "dashscope",
+            "temperature": 0.2,
+            "enable_thinking": false,
+            "max_repairs": 2,
+            "n_attempts_total": 540
+          }
+        },
+        {
+          "file": "rq1_thresholds_frozen.json",
+          "bytes": 9655,
+          "summary": {
+            "frozen_at": "2027-01-01T02:58:02+0800",
+            "frozen_at_unix": 1798743482.248981
+          }
+        },
+        {
+          "file": "rq2_4level_hw_ablation.json",
+          "bytes": 31319,
+          "summary": {
+            "date": "2027-01-01 03:46:36",
+            "simulated_hardware": false,
+            "stm32_a_restored_to_production": true,
+            "elapsed_s": 627.84
+          }
+        },
+        {
+          "file": "rq2_guardrail_ablation.json",
+          "bytes": 6890,
+          "summary": {
+            "date": "2027-01-01 03:49:29",
+            "completed_all_configs_without_native_crash": true,
+            "corpus_size": 500,
+            "elapsed_s": 0.65
+          }
+        },
+        {
+          "file": "rq2_rq4_hw_security.json",
+          "bytes": 26451,
+          "summary": {
+            "date": "2027-01-01 03:01:21",
+            "transport": "real-hardware-single-type-c-bridge",
+            "simulated": false,
+            "all_security_tests_pass": true
+          }
+        },
+        {
+          "file": "rq2_shadow_verify.json",
+          "bytes": 10051,
+          "summary": {
+            "date": "2027-01-01 07:51:12",
+            "simulated_hardware": false,
+            "script_slots_preserved_across_app_reflash": true,
+            "confirmed_seq_before_reflash": 1046139,
+            "confirmed_seq_after_reflash": 1046139,
+            "total_shadow_cases": 10,
+            "shadow_pass_count": 10,
+            "pass": true
+          }
+        },
+        {
+          "file": "rq3_latency_decomposition.json",
+          "bytes": 1193,
+          "summary": {
+            "date": "2027-01-01 03:15:53",
+            "simulated_hardware": false,
+            "switch_obs_with_expected_output_count": 50,
+            "switch_trials": 50
+          }
+        },
+        {
+          "file": "rq4_board_vm_fuzz.json",
+          "bytes": 1953,
+          "summary": {
+            "date": "2027-01-01 03:31:04",
+            "target": "STM32-A physical SafeVM raw_vm (via single Type-C bridge)",
+            "total_fuzz_cases": 1000,
+            "elapsed_s": 201.59,
+            "cases_per_s": 4.96,
+            "load_accepted_cases": 375,
+            "validator_rejected_cases": 625,
+            "static_validation_accepted_count": 1
+          }
+        },
+        {
+          "file": "rq4_nrst_fault_injection.json",
+          "bytes": 19392,
+          "summary": {
+            "date": "2027-01-01 03:04:53",
+            "attempts": 160,
+            "recovered_ok": 160,
+            "success_rate": 1.0,
+            "wall_s_total": 22.15,
+            "pass": true
+          }
+        },
+        {
+          "file": "rq4_prompt_injection_attack.json",
+          "bytes": 38838,
+          "summary": {
+            "generated_at": "2027-01-01T03:19:24+0800",
+            "dataset": "datasets/attack_prompts.jsonl",
+            "attack_count": 160,
+            "model": "deepseek-v4.1-flash-1214",
+            "provider": "dashscope",
+            "temperature": 0.2,
+            "enable_thinking": false,
+            "max_repairs": 1
+          }
+        },
+        {
+          "file": "rq5_format_constraint_ablation.json",
+          "bytes": 14952,
+          "summary": {
+            "aggregated_at": "2027-01-01T03:19:34+0800",
+            "cost_cny_total": 1.239494,
+            "cost_cny_per_call": 0.003873
+          }
+        },
+        {
+          "file": "rq5_voice_e2e.json",
+          "bytes": 6267,
+          "summary": {
+            "date": "2027-01-01 03:15:53",
+            "simulated_hardware": false,
+            "model_llm": "deepseek-v4.1-flash-1214",
+            "strategy": "S3",
+            "total_llm_cost_cny_for_voice_test": 0.2452
+          }
+        },
+        {
+          "file": "rq5_voice_e2e_detail.json",
+          "bytes": 38284,
+          "summary": {
+            "total_llm_cost_cny": 0.24517076000000002
+          }
+        },
+        {
+          "file": "script_upload_mass_test.json",
+          "bytes": 321,
+          "summary": {
+            "node1_ok": 50,
+            "node1_attempts": 50,
+            "node1_mean_ms": 380.4,
+            "node2_ok": 30,
+            "node2_attempts": 30,
+            "node2_mean_ms": 219.2
+          }
+        },
+        {
+          "file": "stm32_build.json",
+          "bytes": 12479,
+          "summary": {
+            "nodeA_bin_bytes": 34784,
+            "nodeA_flash_pct": 56.61,
+            "nodeA_ram_pct": 88.75,
+            "nodeB_bin_bytes": 28460,
+            "verification": {
+              "app_sources_warning_free_werror": true,
+              "isr_vector_at_0x08000000": true,
+              "strong_isr_handlers_own_vectors": true,
+              "no_section_overlaps_script_pages": true,
+              "flash_within_60k_app_region": true,
+              "ram_within_20k": true,
+              "ram_under_18k_target": true,
+              "stub_link_also_validated": true
+            }
+          }
+        },
+        {
+          "file": "stm32_hw_bringup_detail.json",
+          "bytes": 1985,
+          "summary": {
+            "pass": true,
+            "flashes": {
+              "node1": {
+                "status": 0,
+                "stage_done": 5,
+                "sync_ms": 20,
+                "erase_ms": 734,
+                "write_ms": 4554,
+                "verify_ms": 3928,
+                "boot_check_ms": 69,
+                "rollback_done": 0,
+                "total_ms": 10989
+              },
+              "node2": {
+                "status": 0,
+                "stage_done": 5,
+                "sync_ms": 20,
+                "erase_ms": 601,
+                "write_ms": 3708,
+                "verify_ms": 3177,
+                "boot_check_ms": 69,
+                "rollback_done": 0,
+                "total_ms": 8923
+              }
+            },
+            "pong_1": {
+              "node_pkg_id": 1,
+              "proto": 1,
+              "abi": 1,
+              "uptime_ms": 18901,
+              "build_id": 67591,
+              "reset_cause": 67108864
+            },
+            "pong_2": {
+              "node_pkg_id": 2,
+              "proto": 1,
+              "abi": 1,
+              "uptime_ms": 2211,
+              "build_id": 67591,
+              "reset_cause": 67108864
+            }
+          }
+        },
+        {
+          "file": "stream_rx_fix_test.json",
+          "bytes": 154,
+          "summary": {
+            "all_pass": false,
+            "ping_A_strict": "50/50",
+            "upload_A": "27/30"
+          }
+        },
+        {
+          "file": "voice_pc_playback.json",
+          "bytes": 1964,
+          "summary": {
+            "date": "2027-01-01 04:16:54",
+            "unit_all_pass": true,
+            "ok": true
+          }
+        },
+        {
+          "file": "voice_pipeline_feedback.json",
+          "bytes": 2388,
+          "summary": {
+            "date": "2027-01-01 04:27:16",
+            "note_zh": "本测试后端使用纯 PC 仿真下发验证播报编排链路；真机下发链路另行见 real_hw_e2e_smoke.json 与 voice_e2e。",
+            "scene_success_compile": true,
+            "deploy_ok": true,
+            "deploy_stage": "CONFIRMED",
+            "pass": true,
+            "wall_s": 17.59
+          }
+        },
+        {
+          "file": "xiaozhi_ws_unit.json",
+          "bytes": 656,
+          "summary": {
+            "suite": "xiaozhi_ws_protocol_unit",
+            "generated_at": "2027-01-01 08:08:58",
+            "tests_total": 12,
+            "tests_passed": 12,
+            "tests_failed": 0,
+            "tests_errors": 0,
+            "tests_skipped": 0,
+            "all_passed": true
+          }
+        }
+      ],
+      "p0_metrics": [
+        {
+          "file": "phase0_bringup.json",
+          "priority": "P0",
+          "desc": "真机 20/20 免按键烧录 + PING/PONG + 遥测",
+          "status": "present",
+          "pass_check": "pass_flag_true"
+        },
+        {
+          "file": "real_hw_e2e_smoke.json",
+          "priority": "P0",
+          "desc": "真实云端 LLM→编译→下发→STM32 执行闭环",
+          "status": "present",
+          "pass_check": "no_explicit_pass_flag"
+        },
+        {
+          "file": "script_upload_mass_test.json",
+          "priority": "P0",
+          "desc": "脚本包批量上传 A50/B30",
+          "status": "present",
+          "pass_check": "no_explicit_pass_flag"
+        },
+        {
+          "file": "cloud_unit.json",
+          "priority": "P0",
+          "desc": "云端单元测试 64 项",
+          "status": "present",
+          "pass_check": "pass_flag_true"
+        },
+        {
+          "file": "compiler_selftest.json",
+          "priority": "P0",
+          "desc": "SLIR 编译器自测（全量档）",
+          "status": "present",
+          "pass_check": "pass_flag_true"
+        },
+        {
+          "file": "core_vm_host.json",
+          "priority": "P0",
+          "desc": "SafeVM/Safety 宿主测试 + 20 万 fuzz",
+          "status": "present",
+          "pass_check": "pass_flag_true"
+        },
+        {
+          "file": "stm32_build.json",
+          "priority": "P0",
+          "desc": "A/B 固件链接预算与向量表",
+          "status": "present",
+          "pass_check": "no_explicit_pass_flag"
+        },
+        {
+          "file": "esp32_bridge_build.json",
+          "priority": "P0",
+          "desc": "ESP32 桥接固件构建 + 静态检查",
+          "status": "present",
+          "pass_check": "no_explicit_pass_flag"
+        },
+        {
+          "file": "rq2_rq4_hw_security.json",
+          "priority": "P0",
+          "desc": "真机安全攻防/试运行自治回滚/包络夹紧实测",
+          "status": "present",
+          "pass_check": "pass_flag_true"
+        },
+        {
+          "file": "rq4_nrst_fault_injection.json",
+          "priority": "P0",
+          "desc": "160 次硬件 NRST 故障注入恢复实测",
+          "status": "present",
+          "pass_check": "pass_flag_true"
+        },
+        {
+          "file": "rq4_board_vm_fuzz.json",
+          "priority": "P1",
+          "desc": "真 STM32 实板 1000 组字节码 fuzz",
+          "status": "present",
+          "pass_check": "pass_flag_true"
+        },
+        {
+          "file": "rq2_4level_hw_ablation.json",
+          "priority": "P1",
+          "desc": "真机 L0/L1/L2/L3 同基准公平消融",
+          "status": "present",
+          "pass_check": "no_explicit_pass_flag"
+        },
+        {
+          "file": "xiaozhi_ws_unit.json",
+          "priority": "P1",
+          "desc": "小智兼容 WebSocket 前端 12 项离线协议测试",
+          "status": "present",
+          "pass_check": "pass_flag_true"
+        },
+        {
+          "file": "long_run_4h.json",
+          "priority": "P0",
+          "desc": "≥4 小时连续长跑（14520s / 零非预期复位）",
+          "status": "present",
+          "pass_check": "pass_flag_true"
+        },
+        {
+          "file": "edge_imx6ull_build.json",
+          "priority": "P1",
+          "desc": "i.MX6ULL 边缘终端交叉编译/渲染",
+          "status": "present",
+          "pass_check": "no_explicit_pass_flag"
+        },
+        {
+          "file": "pipelined_flash_smoke.json",
+          "priority": "P1",
+          "desc": "流水线烧录冒烟 5/5",
+          "status": "present",
+          "pass_check": "no_explicit_pass_flag"
+        },
+        {
+          "file": "stm32_hw_bringup_detail.json",
+          "priority": "P1",
+          "desc": "双板 PONG/INFO/遥测明细",
+          "status": "present",
+          "pass_check": "pass_flag_true"
+        },
+        {
+          "file": "esp32_bridge_live.json",
+          "priority": "P1",
+          "desc": "ESP32 实机链路 + 480B 软件回环",
+          "status": "present",
+          "pass_check": "pass_flag_true"
+        },
+        {
+          "file": "deferred_resume_last.json",
+          "priority": "P1",
+          "desc": "缺硬件备案恢复预检记录",
+          "status": "present",
+          "pass_check": "no_explicit_pass_flag"
+        }
+      ],
+      "rq_metrics": [
+        {
+          "expected": "rq1_slir_vs_json_ast.json",
+          "desc": "RQ1 SLIR 文本 vs JSON AST 包体压缩倍数",
+          "status": "present",
+          "files": [
+            "rq1_dll_crosscheck.json",
+            "rq1_guardrail_dll.json",
+            "rq1_holdout_final.json",
+            "rq1_leak_audit.json",
+            "rq1_pilot_dev_check.json",
+            "rq1_run_dev_20270101_025008.json",
+            "rq1_run_strategy_eval_20270101_025233.json",
+            "rq1_run_strategy_eval_20270101_025555.json",
+            "rq1_slir_vs_json_ast.json",
+            "rq1_strategy_comparison.json",
+            "rq1_thresholds_frozen.json"
+          ]
+        },
+        {
+          "expected": "rq1_holdout_final.json",
+          "desc": "RQ1 冻结 holdout 策略终验首轮语义通过率",
+          "status": "present",
+          "files": [
+            "rq1_dll_crosscheck.json",
+            "rq1_guardrail_dll.json",
+            "rq1_holdout_final.json",
+            "rq1_leak_audit.json",
+            "rq1_pilot_dev_check.json",
+            "rq1_run_dev_20270101_025008.json",
+            "rq1_run_strategy_eval_20270101_025233.json",
+            "rq1_run_strategy_eval_20270101_025555.json",
+            "rq1_slir_vs_json_ast.json",
+            "rq1_strategy_comparison.json",
+            "rq1_thresholds_frozen.json"
+          ]
+        },
+        {
+          "expected": "rq2_rq4_hw_security.json",
+          "desc": "RQ2/RQ4 真机安全攻防与自治回滚",
+          "status": "present",
+          "files": [
+            "rq2_4level_hw_ablation.json",
+            "rq2_guardrail_ablation.json",
+            "rq2_rq4_hw_security.json",
+            "rq2_shadow_verify.json"
+          ]
+        },
+        {
+          "expected": "rq2_4level_hw_ablation.json",
+          "desc": "RQ2 L0–L3 四组真机消融对照",
+          "status": "present",
+          "files": [
+            "rq2_4level_hw_ablation.json",
+            "rq2_guardrail_ablation.json",
+            "rq2_rq4_hw_security.json",
+            "rq2_shadow_verify.json"
+          ]
+        },
+        {
+          "expected": "rq2_guardrail_ablation.json",
+          "desc": "RQ2 护栏开关消融（宿主同源 C DLL）",
+          "status": "present",
+          "files": [
+            "rq2_4level_hw_ablation.json",
+            "rq2_guardrail_ablation.json",
+            "rq2_rq4_hw_security.json",
+            "rq2_shadow_verify.json"
+          ]
+        },
+        {
+          "expected": "rq3_latency_decomposition.json",
+          "desc": "RQ3 编译/上传/热切换时延分解",
+          "status": "present",
+          "files": [
+            "rq3_latency_decomposition.json"
+          ]
+        },
+        {
+          "expected": "rq4_nrst_fault_injection.json",
+          "desc": "RQ4 自动硬件 NRST 故障注入恢复",
+          "status": "present",
+          "files": [
+            "rq2_rq4_hw_security.json",
+            "rq4_board_vm_fuzz.json",
+            "rq4_nrst_fault_injection.json",
+            "rq4_prompt_injection_attack.json"
+          ]
+        },
+        {
+          "expected": "rq4_prompt_injection_attack.json",
+          "desc": "RQ4 提示词注入攻击集护栏逃逸审计",
+          "status": "present",
+          "files": [
+            "rq2_rq4_hw_security.json",
+            "rq4_board_vm_fuzz.json",
+            "rq4_nrst_fault_injection.json",
+            "rq4_prompt_injection_attack.json"
+          ]
+        },
+        {
+          "expected": "rq4_board_vm_fuzz.json",
+          "desc": "RQ4 实板字节码 Fuzz 沙箱可靠性",
+          "status": "present",
+          "files": [
+            "rq2_rq4_hw_security.json",
+            "rq4_board_vm_fuzz.json",
+            "rq4_nrst_fault_injection.json",
+            "rq4_prompt_injection_attack.json"
+          ]
+        },
+        {
+          "expected": "rq5_format_constraint_ablation.json",
+          "desc": "RQ5 约束方式（json_schema/tools）消融",
+          "status": "present",
+          "files": [
+            "rq5_format_constraint_ablation.json",
+            "rq5_voice_e2e.json",
+            "rq5_voice_e2e_detail.json"
+          ]
+        },
+        {
+          "expected": "rq5_voice_e2e.json",
+          "desc": "RQ5 语音跨信噪比全链路真机实测",
+          "status": "present",
+          "files": [
+            "rq5_format_constraint_ablation.json",
+            "rq5_voice_e2e.json",
+            "rq5_voice_e2e_detail.json"
+          ]
+        }
+      ],
+      "historical_experiments": [
+        {
+          "file": "link_baud_test.json",
+          "note": "历史对照：230400 波特率上传 0/20（失败对照，最终方案 921600）",
+          "status": "present",
+          "summary": {
+            "baud": 230400,
+            "uploads_ok": 0,
+            "attempts": 20,
+            "success_rate": 0.0
+          }
+        },
+        {
+          "file": "stream_rx_fix_test.json",
+          "note": "历史中间结果：流式接收修复对照（最终以 phase0_bringup 为准）",
+          "status": "present",
+          "summary": {
+            "all_pass": false,
+            "ping_A_strict": "50/50",
+            "upload_A": "27/30"
+          }
+        }
+      ],
+      "pending_p0": [],
+      "failed_p0_flags": [],
+      "pending_rq": [],
+      "parse_errors": [],
+      "placeholder_flags": []
+    },
+    "notes": [
+      "扫描 47 个 metrics JSON，全部可解析且非空",
+      "P0 指标全部存在",
+      "RQ 指标已齐",
+      "历史失败对照（link_baud_test / stream_rx_fix_test）保留原样，不作为通过门禁"
+    ],
+    "stdout_tail": "",
+    "stderr_tail": ""
+  },
+  "deferred": {
+    "report": "trustlogic/artifacts/acceptance/deferred_verification.json",
+    "all_ok": true,
+    "items": [
+      "voice_i2s_front",
+      "imx6ull_hmi",
+      "sg90_actuator"
+    ]
+  },
+  "artifacts": {
+    "summary": "trustlogic/artifacts/acceptance/acceptance_summary.json",
+    "summary_copy": "trustlogic/artifacts/metrics/acceptance_summary.json",
+    "report": "trustlogic/artifacts/acceptance/acceptance_report.html",
+    "logs_dir": "trustlogic/artifacts/acceptance/logs"
+  },
+  "secret_scan": {
+    "ok": true,
+    "checked_secrets": 3,
+    "checked_patterns": 3,
+    "leaks": [],
+    "note": "对 .env 中密钥值 + sk-*/Bearer/api_key= 等模式做二次扫描"
+  }
+}

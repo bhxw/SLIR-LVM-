@@ -1,0 +1,13 @@
+# step: spec_abi_consistency
+# group: A  ABI/常量重生成一致性
+# command: [python] spec/gen_spec.py
+# status: pass  exit=0  elapsed=0.1s
+# notes: 重生成结果与仓库内产物逐字节一致（C 头 + Python 常量未漂移）
+
+## stdout
+Generated: E:\Desktop\thesis\trustlogic\runtime_c\include\safevm_abi.h
+Generated: E:\Desktop\thesis\trustlogic\compiler\constants.py
+
+
+## stderr
+

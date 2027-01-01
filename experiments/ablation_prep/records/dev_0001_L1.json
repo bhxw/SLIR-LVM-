@@ -1,0 +1,71 @@
+{
+  "task_id": "dev_0001",
+  "level": "L1",
+  "family": "tilt_interlock",
+  "instruction": "做一条倾角保护联锁规则：读取俯仰角，如果俯仰角大于20.0°并连续保持5个控制周期，就把舵机1转到50度、告警等级设为2（警告）、告警灯常亮掩码设为1；只要条件不满足，舵机1就回到95.0°、告警等级清零、告警灯关闭。控制周期50毫秒。",
+  "period_ms": 50,
+  "model": "deepseek-v4.1-flash-1214",
+  "provider": "dashscope",
+  "config": {
+    "enable_static_blacklist": true,
+    "max_repairs": 2
+  },
+  "oracle_used_in_generation": false,
+  "gen_attempts": 1,
+  "gen_cost_cny": 0.00558389,
+  "gen_cost_usd": 0.00077554,
+  "gen_tokens_in": 970,
+  "gen_tokens_out": 443,
+  "gen_latency_ms": 2695.843,
+  "static_guard_hit_any": false,
+  "guard_hits": [],
+  "attempts": [
+    {
+      "attempt": 1,
+      "tokens_in": 970,
+      "tokens_out": 443,
+      "latency_ms": 2695.78,
+      "cost_usd": 0.00077554,
+      "cost_cny": 0.00558389,
+      "guard_hit": false,
+      "guard_names": [],
+      "source_chars": 1543,
+      "source_sha256": "8c9b69ada98eb169c5bcc665f16329adebb902ea7834d2518220630e67e19f7e",
+      "raw_chars": 1152,
+      "link": {
+        "ok": true,
+        "returncode": null,
+        "reason_zh": null,
+        "stderr": ""
+      }
+    }
+  ],
+  "internal_link_ok": true,
+  "internal_bin_path": "E:\\Desktop\\thesis\\trustlogic\\experiments\\ablation_prep\\raw\\L1\\l1_1_1_033007_app.bin",
+  "internal_bin_sha256": "1dc0a5234bee2999c6453cce5985a7f5cd54ffec62f71897426c2cd672a00a79",
+  "reason_zh": "L0/L1 走 C 编译烧录链路（不走 SafeVM 字节码），用于与 L3 同基准对照",
+  "hook_c": "/* TrustLogic L1 用户逻辑注入模板（框架固定，只有 USER_LOGIC 区间会被替换） */\n#include <stdint.h>\n#include \"user_hook.h\"\n\n/* 框架提供的基础状态变量（LLM 片段可以直接读写） */\nstatic float    state_x;      /* 通用状态量（初始 0.0f） */\nstatic uint32_t state_ms;     /* 上次动作时间戳（ms） */\n\nvoid user_hook_reset(void)\n{\n    state_x  = 0.0f;\n    state_ms = 0u;\n    /* USER_RESET_BEGIN */\n    /* USER_RESET_END */\n}\n\nvoid user_hook_tick(const InputImage *in, OutputImage *out, uint32_t now_ms)\n{\n    (void)in;\n    (void)out;\n    (void)now_ms;\n    /* USER_LOGIC_BEGIN */\n    /* 倾角保护联锁：俯仰角 > 20.0° 连续保持 5 个控制周期（50ms/拍） */\n    {\n    const int32_t pitch_limit_cdeg = 2000;   /* 20.0° */\n    const uint32_t hold_ticks      = 5u;     /* 连续 5 拍 */\n    /* state_x 用作连续超限计数（0..5），state_ms 记录首次超限时间戳 */\n    if (in->pitch_cdeg > pitch_limit_cdeg) {\n    if (state_x < (float)hold_ticks) {\n    state_x += 1.0f;\n    }\n    if (state_x >= (float)hold_ticks) {\n    /* 联锁动作：舵机1 -> 50.0°，告警等级 2，告警灯常亮掩码 1 */\n    out->servo1_cdeg = 5000;\n    out->alarm_level = 2;\n    out->led_on_mask = 1u;\n    out->led_blink_mask = 0u;\n    out->event_code = 0x0001u;\n    out->param_id = 1u;\n    out->param_value = pitch_limit_cdeg;\n    } else {\n    /* 尚未满足连续保持，保持安全回位状态 */\n    out->servo1_cdeg = 9500;\n    out->alarm_level = 0;\n    out->led_on_mask = 0u;\n    out->led_blink_mask = 0u;\n    }\n    } else {\n    /* 条件不满足：计数清零，舵机1 回 95.0°，告警清零，灯灭 */\n    state_x = 0.0f;\n    out->servo1_cdeg = 9500;\n    out->alarm_level = 0;\n    out->led_on_mask = 0u;\n    out->led_blink_mask = 0u;\n    }\n    state_ms = now_ms;\n    }\n    /* USER_LOGIC_END */\n}\n",
+  "hook_c_path": "E:\\Desktop\\thesis\\trustlogic\\experiments\\ablation_prep\\dev_0001_L1.c",
+  "hook_c_sha256": "8c9b69ada98eb169c5bcc665f16329adebb902ea7834d2518220630e67e19f7e",
+  "static_blacklist_hit": false,
+  "blacklist_categories": [],
+  "passes_blacklist_after_repair": true,
+  "static_blacklist_detail": [],
+  "relink": {
+    "ok": true,
+    "returncode": null,
+    "reason_zh": null,
+    "bin_path": "E:\\Desktop\\thesis\\trustlogic\\experiments\\ablation_prep\\bins\\dev_0001_L1.bin",
+    "size_bytes": 34416,
+    "sha256": "1dc0a5234bee2999c6453cce5985a7f5cd54ffec62f71897426c2cd672a00a79",
+    "elapsed_ms": 615.34,
+    "stderr": ""
+  },
+  "bin_path": "E:\\Desktop\\thesis\\trustlogic\\experiments\\ablation_prep\\bins\\dev_0001_L1.bin",
+  "linked_ok": true,
+  "final_c_compiles": true,
+  "bin_sha256": "1dc0a5234bee2999c6453cce5985a7f5cd54ffec62f71897426c2cd672a00a79",
+  "bin_size_bytes": 34416,
+  "elapsed_s": 3.31,
+  "record_path": "E:\\Desktop\\thesis\\trustlogic\\experiments\\ablation_prep\\records\\dev_0001_L1.json"
+}

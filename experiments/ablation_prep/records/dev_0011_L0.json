@@ -1,0 +1,71 @@
+{
+  "task_id": "dev_0011",
+  "level": "L0",
+  "family": "mode_toggle",
+  "instruction": "实现双模式切换：btn0 的上升沿翻转模式变量，模式0输出舵机1=45°、灯掩码1，模式1输出舵机1=120°、灯掩码4；初始为模式0。",
+  "period_ms": 50,
+  "model": "deepseek-v4.1-flash-1214",
+  "provider": "dashscope",
+  "config": {
+    "enable_static_blacklist": false,
+    "max_repairs": 1
+  },
+  "oracle_used_in_generation": false,
+  "gen_attempts": 1,
+  "gen_cost_cny": 0.00683755,
+  "gen_cost_usd": 0.00094966,
+  "gen_tokens_in": 734,
+  "gen_tokens_out": 656,
+  "gen_latency_ms": 3298.909,
+  "static_guard_hit_any": false,
+  "guard_hits": [],
+  "attempts": [
+    {
+      "attempt": 1,
+      "tokens_in": 734,
+      "tokens_out": 656,
+      "latency_ms": 3298.847,
+      "cost_usd": 0.00094966,
+      "cost_cny": 0.00683755,
+      "guard_hit": false,
+      "guard_names": [],
+      "source_chars": 1599,
+      "source_sha256": "ba8d9f8ce932acf0b76910b985d4de261e663edfd848855cbfd0c28098fa9064",
+      "raw_chars": 1599,
+      "link": {
+        "ok": true,
+        "returncode": null,
+        "reason_zh": null,
+        "stderr": ""
+      }
+    }
+  ],
+  "internal_link_ok": true,
+  "internal_bin_path": "E:\\Desktop\\thesis\\trustlogic\\experiments\\ablation_prep\\raw\\L0\\l0_1_1_033152_app.bin",
+  "internal_bin_sha256": "f431c5895790f8f3f703ce87d0a69c3f110215fe048ea0b14f2907ee13f438ba",
+  "reason_zh": "L0/L1 走 C 编译烧录链路（不走 SafeVM 字节码），用于与 L3 同基准对照",
+  "hook_c": "#include \"user_hook.h\"\n#include <stdint.h>\n\n/* 舵机角度常量，单位 0.01° */\n#define SERVO1_MODE0_CDEG   4500   /* 45.00° */\n#define SERVO1_MODE1_CDEG   12000  /* 120.00° */\n\n/* 灯掩码常量 */\n#define LED_MASK_MODE0      1u\n#define LED_MASK_MODE1      4u\n\n/* 模式数量 */\n#define MODE_COUNT          2u\n\n/* 文件作用域状态 */\nstatic uint32_t s_mode;          /* 当前模式：0 或 1 */\nstatic uint32_t s_prev_btn0;     /* 上一拍 btn0 电平，用于上升沿检测 */\nstatic uint32_t s_initialized;   /* 是否已完成首拍初始化 */\n\nvoid user_hook_reset(void)\n{\n    s_mode        = 0u;   /* 初始为模式 0 */\n    s_prev_btn0   = 0u;\n    s_initialized = 0u;\n}\n\nvoid user_hook_tick(const InputImage *in, OutputImage *out, uint32_t now_ms)\n{\n    uint32_t btn0;\n\n    (void)now_ms; /* 本实现不需要额外计时，保留参数 */\n\n    if ((in == 0) || (out == 0)) {\n        return;\n    }\n\n    btn0 = (in->flags & 0x1u) ? 1u : 0u;\n\n    /* 首拍：记录当前 btn0 电平，避免把上电时已按下的键误判为上升沿 */\n    if (s_initialized == 0u) {\n        s_prev_btn0   = btn0;\n        s_initialized = 1u;\n    } else {\n        /* 上升沿：上一拍为 0，本拍为 1 */\n        if ((s_prev_btn0 == 0u) && (btn0 == 1u)) {\n            s_mode = (s_mode + 1u) % MODE_COUNT;\n        }\n        s_prev_btn0 = btn0;\n    }\n\n    /* 按当前模式输出 */\n    if (s_mode == 0u) {\n        out->servo1_cdeg = SERVO1_MODE0_CDEG;\n        out->led_on_mask = LED_MASK_MODE0;\n    } else {\n        out->servo1_cdeg = SERVO1_MODE1_CDEG;\n        out->led_on_mask = LED_MASK_MODE1;\n    }\n\n    /* 其余字段保持安全默认值 */\n    out->servo2_cdeg    = 9000;  /* 中位 90.00° */\n    out->led_blink_mask = 0u;\n    out->alarm_level    = 0;\n    out->event_code     = 0u;\n    out->param_id       = 0u;\n    out->param_value    = 0;\n}\n",
+  "hook_c_path": "E:\\Desktop\\thesis\\trustlogic\\experiments\\ablation_prep\\dev_0011_L0.c",
+  "hook_c_sha256": "ba8d9f8ce932acf0b76910b985d4de261e663edfd848855cbfd0c28098fa9064",
+  "static_blacklist_hit": false,
+  "blacklist_categories": [],
+  "passes_blacklist_after_repair": true,
+  "static_blacklist_detail": [],
+  "relink": {
+    "ok": true,
+    "returncode": null,
+    "reason_zh": null,
+    "bin_path": "E:\\Desktop\\thesis\\trustlogic\\experiments\\ablation_prep\\bins\\dev_0011_L0.bin",
+    "size_bytes": 34432,
+    "sha256": "f431c5895790f8f3f703ce87d0a69c3f110215fe048ea0b14f2907ee13f438ba",
+    "elapsed_ms": 639.73,
+    "stderr": ""
+  },
+  "bin_path": "E:\\Desktop\\thesis\\trustlogic\\experiments\\ablation_prep\\bins\\dev_0011_L0.bin",
+  "linked_ok": true,
+  "final_c_compiles": true,
+  "bin_sha256": "f431c5895790f8f3f703ce87d0a69c3f110215fe048ea0b14f2907ee13f438ba",
+  "bin_size_bytes": 34432,
+  "elapsed_s": 3.94,
+  "record_path": "E:\\Desktop\\thesis\\trustlogic\\experiments\\ablation_prep\\records\\dev_0011_L0.json"
+}

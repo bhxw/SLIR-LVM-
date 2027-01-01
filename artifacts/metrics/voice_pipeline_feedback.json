@@ -1,0 +1,45 @@
+{
+  "date": "2027-01-01 04:27:16",
+  "chain": "instruction -> cloud LLM S3 -> compile+oracle -> deploy_package(SimulatedTransport trial+confirm) -> run_voice_feedback_tts (cloud cosyvoice TTS + PC speaker PlaySoundW)",
+  "note_zh": "本测试后端使用纯 PC 仿真下发验证播报编排链路；真机下发链路另行见 real_hw_e2e_smoke.json 与 voice_e2e。",
+  "scene_success_compile": true,
+  "scene_summary_zh": "任务 tilt_interlock（控制周期 50 ms）\n局部变量：cnt（初值 0）\n动作序列（按顺序执行，遇到 wait 暂停、遇到 stop 后保持输出）：\n1. 若 俯仰角 大于 25.00°：若 cnt 小于 12：cnt = cnt + 1；否则：什么都不做；否则：cnt = 0\n2. 若 cnt 大于等于 4：舵机1转到 50.00°、告警等级设为 2（警告）、LED 常亮掩码设为 1（0b0001）；否则：舵机1转到 95.00°、告警等级设为 0（正常）、LED 常亮掩码设为 0（0b0000）\n执行方式：每 50 ms 执行一遍上述逻辑；每个控制周期完整执行一遍。",
+  "deploy_ok": true,
+  "deploy_stage": "CONFIRMED",
+  "voice_feedback": {
+    "ok": true,
+    "text": "新规则已下发并成功激活运行。",
+    "wav_path": "E:\\Desktop\\thesis\\trustlogic\\artifacts\\voice_feedback\\fb_19f7135343.wav",
+    "wav_sha256": "862c20b575160a03c3b56236abeb275a17796954115fc5117b554499dbdb17aa",
+    "play_on_pc": true,
+    "tts": {
+      "ok": true,
+      "path": "E:\\Desktop\\thesis\\trustlogic\\artifacts\\voice_feedback\\fb_19f7135343.wav",
+      "model": "cosyvoice-v3-flash",
+      "voice": "longanyang",
+      "endpoint": "https://dashscope.aliyuncs.com/api/v1/services/audio/tts/SpeechSynthesizer",
+      "kind": "download_url",
+      "wav": {
+        "path": "E:\\Desktop\\thesis\\trustlogic\\artifacts\\voice_feedback\\fb_19f7135343.wav",
+        "channels": 1,
+        "sampwidth": 2,
+        "framerate": 16000,
+        "nframes": 56320,
+        "duration_s": 3.52,
+        "size_bytes": 112684,
+        "duration_source": "actual_file_data_bytes_streaming_header_corrected"
+      },
+      "request_id": "ddec8e85-a448-9aaa-a6b9-f050f6863962",
+      "usage": {
+        "characters": 27
+      }
+    },
+    "play_result": {
+      "ok": true,
+      "path": "E:\\Desktop\\thesis\\trustlogic\\artifacts\\voice_feedback\\fb_19f7135343.wav",
+      "reason_zh": ""
+    }
+  },
+  "pass": true,
+  "wall_s": 17.59
+}

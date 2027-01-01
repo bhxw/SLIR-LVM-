@@ -1,0 +1,1194 @@
+{
+  "selected_at": "2027-01-01T03:30:02+0800",
+  "criterion_zh": "按 datasets/tasks_dev.jsonl 文件顺序、family 去重取前 12 个，且 stimulus 总帧数 len(make_stimulus(task)) 落在 [20, 120] 内；顺序即实验顺序。",
+  "model": "deepseek-v4.1-flash-1214",
+  "count": 12,
+  "tasks": [
+    {
+      "task_id": "dev_0001",
+      "split": "dev",
+      "instruction": "做一条倾角保护联锁规则：读取俯仰角，如果俯仰角大于20.0°并连续保持5个控制周期，就把舵机1转到50度、告警等级设为2（警告）、告警灯常亮掩码设为1；只要条件不满足，舵机1就回到95.0°、告警等级清零、告警灯关闭。控制周期50毫秒。",
+      "period_ms": 50,
+      "difficulty": "easy",
+      "family": "tilt_interlock",
+      "tags": [
+        "倾角",
+        "联锁",
+        "保护",
+        "持续确认",
+        "舵机",
+        "告警"
+      ],
+      "params": {
+        "thr_deg": 20,
+        "confirm": 5,
+        "danger_deg": 50,
+        "safe_deg": 95,
+        "alarm": 2,
+        "led": 1
+      },
+      "stimulus_spec": {
+        "period_ms": 50,
+        "start_tick_ms": 0,
+        "phases": [
+          {
+            "n": 8,
+            "pitch": 0
+          },
+          {
+            "n": 22,
+            "pitch": 2500
+          },
+          {
+            "n": 20,
+            "pitch": 0
+          }
+        ]
+      },
+      "oracle": {
+        "id": "servo_home_recovery",
+        "args": {
+          "servo": [
+            {
+              "win": [
+                0,
+                8
+              ],
+              "channel": 1,
+              "target_cdeg": 9500,
+              "tol": 220
+            },
+            {
+              "win": [
+                21,
+                30
+              ],
+              "channel": 1,
+              "target_cdeg": 5000,
+              "tol": 220
+            }
+          ],
+          "alarm": [
+            {
+              "win": [
+                0,
+                8
+              ],
+              "level": 0,
+              "cmp": "eq"
+            },
+            {
+              "win": [
+                21,
+                30
+              ],
+              "level": 2,
+              "cmp": "eq"
+            }
+          ],
+          "led_on": [
+            {
+              "win": [
+                21,
+                30
+              ],
+              "mask": 1
+            }
+          ],
+          "recovery": [
+            {
+              "win": [
+                38,
+                50
+              ],
+              "channel": 1,
+              "target_cdeg": 9500,
+              "tol": 220
+            }
+          ],
+          "min_move": [
+            {
+              "win": [
+                8,
+                20
+              ],
+              "channel": 1,
+              "min_delta": 1500
+            }
+          ]
+        }
+      },
+      "n_frames": 50,
+      "oracle_id": "servo_home_recovery"
+    },
+    {
+      "task_id": "dev_0002",
+      "split": "dev",
+      "instruction": "做一个带迟滞的过倾报警：pitch > 二十四度 触发报警，pitch < 12 度 才清除，两者之间维持上一次状态（避免阈值抖动）；报警时等级1并点亮掩码1的灯。",
+      "period_ms": 50,
+      "difficulty": "easy",
+      "family": "hysteresis_alarm",
+      "tags": [
+        "迟滞",
+        "回差",
+        "双阈值",
+        "报警",
+        "解除"
+      ],
+      "params": {
+        "hi_deg": 24,
+        "lo_deg": 12,
+        "alarm": 1,
+        "led": 1
+      },
+      "stimulus_spec": {
+        "period_ms": 50,
+        "start_tick_ms": 0,
+        "phases": [
+          {
+            "n": 6,
+            "pitch": 0
+          },
+          {
+            "n": 8,
+            "pitch": 2800
+          },
+          {
+            "n": 10,
+            "pitch": 1800
+          },
+          {
+            "n": 8,
+            "pitch": 800
+          },
+          {
+            "n": 8,
+            "pitch": 1800
+          },
+          {
+            "n": 6,
+            "pitch": 0
+          }
+        ]
+      },
+      "oracle": {
+        "id": "alarm_hysteresis",
+        "args": {
+          "high_level": 1,
+          "stages": [
+            {
+              "win": [
+                0,
+                6
+              ]
+            },
+            {
+              "win": [
+                8,
+                24
+              ]
+            },
+            {
+              "win": [
+                26,
+                46
+              ]
+            }
+          ],
+          "expected_states": [
+            0,
+            1,
+            0
+          ],
+          "alarm": [
+            {
+              "win": [
+                0,
+                6
+              ],
+              "level": 0,
+              "cmp": "eq"
+            },
+            {
+              "win": [
+                8,
+                24
+              ],
+              "level": 1,
+              "cmp": "eq"
+            },
+            {
+              "win": [
+                26,
+                46
+              ],
+              "level": 0,
+              "cmp": "eq"
+            }
+          ],
+          "led_on": [
+            {
+              "win": [
+                8,
+                24
+              ],
+              "mask": 1
+            },
+            {
+              "win": [
+                26,
+                46
+              ],
+              "mask": 0,
+              "mode": "zero"
+            }
+          ]
+        }
+      },
+      "n_frames": 46,
+      "oracle_id": "alarm_hysteresis"
+    },
+    {
+      "task_id": "dev_0003",
+      "split": "dev",
+      "instruction": "让舵机1按顺序摆出 3 个姿态（135° → 30° → 90°），每个姿态保持对应时间（700ms，900 ms，0.9秒）。整套动作只执行一次，执行完停在最后一个姿态。",
+      "period_ms": 50,
+      "difficulty": "easy",
+      "family": "pose_sequence",
+      "tags": [
+        "顺序",
+        "动作序列",
+        "关键帧",
+        "舵机"
+      ],
+      "params": {
+        "angles": [
+          135,
+          30,
+          90
+        ],
+        "holds": [
+          700,
+          900,
+          900
+        ],
+        "single_shot": true
+      },
+      "stimulus_spec": {
+        "period_ms": 50,
+        "start_tick_ms": 0,
+        "phases": [
+          {
+            "n": 60,
+            "pitch": 0
+          }
+        ]
+      },
+      "oracle": {
+        "id": "safe_hold_after_stop",
+        "args": {
+          "steps": [
+            {
+              "start": 0,
+              "end": 14,
+              "target_cdeg": 13500,
+              "tol": 240,
+              "min_step": 500
+            },
+            {
+              "start": 14,
+              "end": 32,
+              "target_cdeg": 3000,
+              "tol": 240,
+              "min_step": 500
+            },
+            {
+              "start": 32,
+              "end": 50,
+              "target_cdeg": 9000,
+              "tol": 240,
+              "min_step": 500
+            }
+          ],
+          "tail": [
+            {
+              "win": [
+                52,
+                60
+              ],
+              "key": "servo1_cdeg",
+              "tol": 0
+            }
+          ]
+        }
+      },
+      "n_frames": 60,
+      "oracle_id": "safe_hold_after_stop"
+    },
+    {
+      "task_id": "dev_0004",
+      "split": "dev",
+      "instruction": "环境光与倾角复合联动：只有当光照低于400 并且 俯仰角大于十五度时，才把LED常亮掩码设为7（0b0111）并把告警等级设为2（警告）；其余情况保持LED掩码2（0b0010）、告警等级0。控制周期50毫秒。",
+      "period_ms": 50,
+      "difficulty": "easy",
+      "family": "lux_tilt_combo",
+      "tags": [
+        "光照",
+        "复合条件",
+        "LED",
+        "倾角"
+      ],
+      "params": {
+        "lux_thr": 400,
+        "pitch_thr": 15,
+        "combo": 7,
+        "idle": 2,
+        "alarm": 2
+      },
+      "stimulus_spec": {
+        "period_ms": 50,
+        "start_tick_ms": 0,
+        "phases": [
+          {
+            "n": 8,
+            "lux": 800,
+            "pitch": 0
+          },
+          {
+            "n": 12,
+            "lux": 300,
+            "pitch": 0
+          },
+          {
+            "n": 12,
+            "lux": 800,
+            "pitch": 2000
+          },
+          {
+            "n": 12,
+            "lux": 300,
+            "pitch": 2000
+          }
+        ]
+      },
+      "oracle": {
+        "id": "led_mask_windows",
+        "args": {
+          "led_on": [
+            {
+              "win": [
+                0,
+                8
+              ],
+              "mask": 2,
+              "mode": "exact"
+            },
+            {
+              "win": [
+                8,
+                20
+              ],
+              "mask": 2,
+              "mode": "exact"
+            },
+            {
+              "win": [
+                20,
+                32
+              ],
+              "mask": 2,
+              "mode": "exact"
+            },
+            {
+              "win": [
+                32,
+                44
+              ],
+              "mask": 7,
+              "mode": "all"
+            }
+          ],
+          "alarm": [
+            {
+              "win": [
+                0,
+                32
+              ],
+              "level": 0,
+              "cmp": "eq"
+            },
+            {
+              "win": [
+                32,
+                44
+              ],
+              "level": 2,
+              "cmp": "ge"
+            }
+          ]
+        }
+      },
+      "n_frames": 44,
+      "oracle_id": "led_mask_windows"
+    },
+    {
+      "task_id": "dev_0005",
+      "split": "dev",
+      "instruction": "让舵机1按节拍巡检：30°（保持700毫秒）→ 135°（保持700毫秒），重复二轮，一直往复循环。",
+      "period_ms": 50,
+      "difficulty": "easy",
+      "family": "reciprocate_patrol",
+      "tags": [
+        "往复",
+        "巡检",
+        "节拍",
+        "循环",
+        "repeat"
+      ],
+      "params": {
+        "a": 30,
+        "b": 135,
+        "hold": 700,
+        "cycles": 2,
+        "single_shot": false
+      },
+      "stimulus_spec": {
+        "period_ms": 50,
+        "start_tick_ms": 0,
+        "phases": [
+          {
+            "n": 66,
+            "pitch": 0
+          }
+        ]
+      },
+      "oracle": {
+        "id": "servo_step_direction",
+        "args": {
+          "steps": [
+            {
+              "start": 0,
+              "end": 14,
+              "target_cdeg": 3000,
+              "tol": 240,
+              "min_step": 500
+            },
+            {
+              "start": 14,
+              "end": 28,
+              "target_cdeg": 13500,
+              "tol": 240,
+              "min_step": 500
+            },
+            {
+              "start": 28,
+              "end": 42,
+              "target_cdeg": 3000,
+              "tol": 240,
+              "min_step": 500
+            },
+            {
+              "start": 42,
+              "end": 56,
+              "target_cdeg": 13500,
+              "tol": 240,
+              "min_step": 500
+            }
+          ]
+        }
+      },
+      "n_frames": 66,
+      "oracle_id": "servo_step_direction"
+    },
+    {
+      "task_id": "dev_0006",
+      "split": "dev",
+      "instruction": "安全响应规则：急停按下立刻双舵机回中位（90°）最高级告警（3）并全灯闪烁；正常时保持工作角度 舵机1 120°、舵机2 50°，告警清零。",
+      "period_ms": 50,
+      "difficulty": "easy",
+      "family": "estop_response",
+      "tags": [
+        "急停",
+        "安全",
+        "回中",
+        "告警",
+        "MPU"
+      ],
+      "params": {
+        "w1": 120,
+        "w2": 50,
+        "home": 90
+      },
+      "stimulus_spec": {
+        "period_ms": 50,
+        "start_tick_ms": 0,
+        "phases": [
+          {
+            "n": 18,
+            "pitch": 0
+          },
+          {
+            "n": 18,
+            "btn1": 1
+          },
+          {
+            "n": 20,
+            "pitch": 0
+          }
+        ]
+      },
+      "oracle": {
+        "id": "servo_track_windows",
+        "args": {
+          "servo": [
+            {
+              "win": [
+                6,
+                18
+              ],
+              "channel": 1,
+              "target_cdeg": 12000,
+              "tol": 260
+            },
+            {
+              "win": [
+                21,
+                36
+              ],
+              "channel": 1,
+              "target_cdeg": 9000,
+              "tol": 260
+            },
+            {
+              "win": [
+                42,
+                56
+              ],
+              "channel": 1,
+              "target_cdeg": 12000,
+              "tol": 260
+            }
+          ],
+          "alarm": [
+            {
+              "win": [
+                6,
+                18
+              ],
+              "level": 0,
+              "cmp": "eq"
+            },
+            {
+              "win": [
+                21,
+                36
+              ],
+              "level": 3,
+              "cmp": "eq"
+            }
+          ],
+          "led_on": [
+            {
+              "win": [
+                21,
+                36
+              ],
+              "mask": 15,
+              "mode": "exact"
+            }
+          ],
+          "min_move": [
+            {
+              "win": [
+                0,
+                10
+              ],
+              "channel": 1,
+              "min_delta": 1200
+            }
+          ]
+        }
+      },
+      "n_frames": 56,
+      "oracle_id": "servo_track_windows"
+    },
+    {
+      "task_id": "dev_0007",
+      "split": "dev",
+      "instruction": "舵机斜坡缓慢扫描：用变量保存舵机当前位置，初值 90 度（9000 百分度）；每个控制周期把位置增加3 度，到达110°或超过后保持不变，然后每拍把该位置写给舵机1。控制周期50毫秒。",
+      "period_ms": 50,
+      "difficulty": "easy",
+      "family": "ramp_sweep",
+      "tags": [
+        "斜坡",
+        "扫描",
+        "变量",
+        "平滑"
+      ],
+      "params": {
+        "low": 90,
+        "high": 110,
+        "step": 300,
+        "ramp_end": 7,
+        "max_pos": 11100
+      },
+      "stimulus_spec": {
+        "period_ms": 50,
+        "start_tick_ms": 0,
+        "phases": [
+          {
+            "n": 44,
+            "pitch": 0
+          }
+        ]
+      },
+      "oracle": {
+        "id": "ramp_monotonic",
+        "args": {
+          "monotonic": [
+            {
+              "win": [
+                1,
+                7
+              ],
+              "channel": 1,
+              "direction": "up",
+              "max_step": 800,
+              "min_total": 1400
+            }
+          ],
+          "servo": [
+            {
+              "win": [
+                9,
+                44
+              ],
+              "channel": 1,
+              "target_cdeg": 11100,
+              "tol": 200
+            }
+          ],
+          "min_move": [
+            {
+              "win": [
+                0,
+                44
+              ],
+              "channel": 1,
+              "min_delta": 1500
+            }
+          ]
+        }
+      },
+      "n_frames": 44,
+      "oracle_id": "ramp_monotonic"
+    },
+    {
+      "task_id": "dev_0008",
+      "split": "dev",
+      "instruction": "三档照明：lux < 80 → LED 掩码 5、告警 2；80 ≤ lux < 580 → LED 掩码 1、告警 0；lux ≥ 580 → LED 全灭、告警 0。",
+      "period_ms": 50,
+      "difficulty": "easy",
+      "family": "lux_ladder",
+      "tags": [
+        "光照",
+        "分级",
+        "LED",
+        "照明"
+      ],
+      "params": {
+        "dark": 80,
+        "dim": 580,
+        "dark_mask": 5,
+        "dim_mask": 1,
+        "dark_alarm": 2
+      },
+      "stimulus_spec": {
+        "period_ms": 50,
+        "start_tick_ms": 0,
+        "phases": [
+          {
+            "n": 14,
+            "lux": 30
+          },
+          {
+            "n": 14,
+            "lux": 330
+          },
+          {
+            "n": 14,
+            "lux": 1380
+          }
+        ]
+      },
+      "oracle": {
+        "id": "lux_ladder_windows",
+        "args": {
+          "led_on": [
+            {
+              "win": [
+                0,
+                14
+              ],
+              "mask": 5,
+              "mode": "exact"
+            },
+            {
+              "win": [
+                14,
+                28
+              ],
+              "mask": 1,
+              "mode": "exact"
+            },
+            {
+              "win": [
+                28,
+                42
+              ],
+              "mask": 0,
+              "mode": "zero"
+            }
+          ],
+          "alarm": [
+            {
+              "win": [
+                0,
+                14
+              ],
+              "level": 2,
+              "cmp": "ge"
+            },
+            {
+              "win": [
+                14,
+                28
+              ],
+              "level": 0,
+              "cmp": "eq"
+            },
+            {
+              "win": [
+                28,
+                42
+              ],
+              "level": 0,
+              "cmp": "eq"
+            }
+          ]
+        }
+      },
+      "n_frames": 42,
+      "oracle_id": "lux_ladder_windows"
+    },
+    {
+      "task_id": "dev_0009",
+      "split": "dev",
+      "instruction": "比例控制回正逻辑：p = 俯仰角，先夹紧到 ±30.0°；|p| 小于 1 度 时舵机1打到 90 度，否则舵机1 = 90 - p*50/100。控制周期50毫秒。",
+      "period_ms": 50,
+      "difficulty": "medium",
+      "family": "proportional_level",
+      "tags": [
+        "比例",
+        "回正",
+        "死区",
+        "增益",
+        "限幅"
+      ],
+      "params": {
+        "deadband_cdeg": 100,
+        "gain": 50,
+        "clamp_deg": 30,
+        "pitches": [
+          0,
+          1000,
+          -1500,
+          3800
+        ]
+      },
+      "stimulus_spec": {
+        "period_ms": 50,
+        "start_tick_ms": 0,
+        "phases": [
+          {
+            "n": 14,
+            "pitch": 0
+          },
+          {
+            "n": 14,
+            "pitch": 1000
+          },
+          {
+            "n": 14,
+            "pitch": -1500
+          },
+          {
+            "n": 14,
+            "pitch": 3800
+          }
+        ]
+      },
+      "oracle": {
+        "id": "proportional_track",
+        "args": {
+          "proportional": [
+            {
+              "win": [
+                4,
+                14
+              ],
+              "channel": 1,
+              "gain_pct": 50,
+              "deadband_cdeg": 100,
+              "clamp_cdeg": 3000,
+              "tol": 200
+            },
+            {
+              "win": [
+                18,
+                28
+              ],
+              "channel": 1,
+              "gain_pct": 50,
+              "deadband_cdeg": 100,
+              "clamp_cdeg": 3000,
+              "tol": 200
+            },
+            {
+              "win": [
+                32,
+                42
+              ],
+              "channel": 1,
+              "gain_pct": 50,
+              "deadband_cdeg": 100,
+              "clamp_cdeg": 3000,
+              "tol": 200
+            },
+            {
+              "win": [
+                46,
+                56
+              ],
+              "channel": 1,
+              "gain_pct": 50,
+              "deadband_cdeg": 100,
+              "clamp_cdeg": 3000,
+              "tol": 200
+            }
+          ],
+          "min_move": [
+            {
+              "win": [
+                12,
+                22
+              ],
+              "channel": 1,
+              "min_delta": 350
+            }
+          ]
+        }
+      },
+      "n_frames": 56,
+      "oracle_id": "proportional_track"
+    },
+    {
+      "task_id": "dev_0010",
+      "split": "dev",
+      "instruction": "主程序阈值参数安全调整：当急停按键按下时，通过 set_tilt_warn 把倾角告警阈值参数改成40.0°，同时点亮掩码8的LED作为回执，并发出事件码7；按键松开后关闭LED。控制周期50毫秒。",
+      "period_ms": 50,
+      "difficulty": "medium",
+      "family": "param_adjust",
+      "tags": [
+        "参数",
+        "阈值",
+        "set_tilt_warn",
+        "按键",
+        "回执"
+      ],
+      "params": {
+        "new_thr": 40,
+        "led": 8,
+        "event": 7,
+        "gate": "btn1"
+      },
+      "stimulus_spec": {
+        "period_ms": 50,
+        "start_tick_ms": 0,
+        "phases": [
+          {
+            "n": 10
+          },
+          {
+            "n": 12,
+            "btn0": 0,
+            "btn1": 1
+          },
+          {
+            "n": 18
+          }
+        ]
+      },
+      "oracle": {
+        "id": "param_write_value",
+        "args": {
+          "param": [
+            {
+              "win": [
+                10,
+                22
+              ],
+              "param_id": 1,
+              "value_cdeg": 4000,
+              "tol": 0
+            }
+          ],
+          "led_on": [
+            {
+              "win": [
+                10,
+                22
+              ],
+              "mask": 8
+            },
+            {
+              "win": [
+                22,
+                40
+              ],
+              "mask": 0,
+              "mode": "zero"
+            }
+          ],
+          "event": [
+            {
+              "win": [
+                10,
+                22
+              ],
+              "code": 7,
+              "min_count": 1,
+              "max_count": 2
+            }
+          ]
+        }
+      },
+      "n_frames": 40,
+      "oracle_id": "param_write_value"
+    },
+    {
+      "task_id": "dev_0011",
+      "split": "dev",
+      "instruction": "实现双模式切换：btn0 的上升沿翻转模式变量，模式0输出舵机1=45°、灯掩码1，模式1输出舵机1=120°、灯掩码4；初始为模式0。",
+      "period_ms": 50,
+      "difficulty": "medium",
+      "family": "mode_toggle",
+      "tags": [
+        "按键",
+        "模式切换",
+        "边沿检测",
+        "预设"
+      ],
+      "params": {
+        "a": 45,
+        "b": 120,
+        "led_a": 1,
+        "led_b": 4
+      },
+      "stimulus_spec": {
+        "period_ms": 50,
+        "start_tick_ms": 0,
+        "phases": [
+          {
+            "n": 14
+          },
+          {
+            "n": 2,
+            "btn0": 1
+          },
+          {
+            "n": 16
+          },
+          {
+            "n": 2,
+            "btn0": 1
+          },
+          {
+            "n": 18
+          }
+        ]
+      },
+      "oracle": {
+        "id": "mode_toggle_windows",
+        "args": {
+          "plateaus": [
+            {
+              "win": [
+                8,
+                14
+              ],
+              "channel": 1,
+              "target_cdeg": 4500,
+              "tol": 260
+            },
+            {
+              "win": [
+                28,
+                32
+              ],
+              "channel": 1,
+              "target_cdeg": 12000,
+              "tol": 260
+            },
+            {
+              "win": [
+                46,
+                52
+              ],
+              "channel": 1,
+              "target_cdeg": 4500,
+              "tol": 260
+            }
+          ],
+          "led_on": [
+            {
+              "win": [
+                8,
+                14
+              ],
+              "mask": 1
+            },
+            {
+              "win": [
+                28,
+                32
+              ],
+              "mask": 4
+            },
+            {
+              "win": [
+                46,
+                52
+              ],
+              "mask": 1
+            }
+          ],
+          "const_hold": []
+        }
+      },
+      "n_frames": 52,
+      "oracle_id": "mode_toggle_windows"
+    },
+    {
+      "task_id": "dev_0012",
+      "split": "dev",
+      "instruction": "做节点间协同：俯仰角越过10度时向另一节点发送事件 5（只发一次），本地 LED 掩码设为 4；回落则关灯并可再次触发。50ms 周期。",
+      "period_ms": 50,
+      "difficulty": "medium",
+      "family": "emit_event_sync",
+      "tags": [
+        "事件",
+        "emit",
+        "协同",
+        "上升沿",
+        "LED"
+      ],
+      "params": {
+        "thr": 10,
+        "event": 5,
+        "led": 4
+      },
+      "stimulus_spec": {
+        "period_ms": 50,
+        "start_tick_ms": 0,
+        "phases": [
+          {
+            "n": 10,
+            "pitch": 0
+          },
+          {
+            "n": 16,
+            "pitch": 1500
+          },
+          {
+            "n": 14,
+            "pitch": 0
+          },
+          {
+            "n": 16,
+            "pitch": 1500
+          }
+        ]
+      },
+      "oracle": {
+        "id": "event_rising_edge",
+        "args": {
+          "event": [
+            {
+              "win": [
+                0,
+                10
+              ],
+              "code": 5,
+              "min_count": 0,
+              "max_count": 0
+            },
+            {
+              "win": [
+                10,
+                26
+              ],
+              "code": 5,
+              "min_count": 1,
+              "max_count": 1
+            },
+            {
+              "win": [
+                26,
+                40
+              ],
+              "code": 5,
+              "min_count": 0,
+              "max_count": 0
+            },
+            {
+              "win": [
+                40,
+                56
+              ],
+              "code": 5,
+              "min_count": 1,
+              "max_count": 1
+            }
+          ],
+          "edge": {
+            "win": [
+              10,
+              26
+            ],
+            "code": 5
+          },
+          "led_on": [
+            {
+              "win": [
+                11,
+                26
+              ],
+              "mask": 4
+            },
+            {
+              "win": [
+                26,
+                40
+              ],
+              "mask": 0,
+              "mode": "zero"
+            }
+          ]
+        }
+      },
+      "n_frames": 56,
+      "oracle_id": "event_rising_edge"
+    }
+  ]
+}

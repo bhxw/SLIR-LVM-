@@ -1,0 +1,8594 @@
+{
+ "note": "offline prompt audit; public_grammar hits are false positives of the frozen leak assertion and are filtered by leak_patch.py",
+ "splits": {
+  "strategy_eval": {
+   "tasks": 60,
+   "true_leak_tasks": [],
+   "structural_leak_tasks": [],
+   "false_positive_tasks": [
+    "strat_0005",
+    "strat_0012",
+    "strat_0023",
+    "strat_0030",
+    "strat_0041",
+    "strat_0048",
+    "strat_0059"
+   ],
+   "false_positive_tokens": [
+    "btn0",
+    "btn1"
+   ],
+   "per_task": [
+    {
+     "task_id": "strat_0001",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2317,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4350,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 4262,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "strat_0002",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2284,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4316,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 4000,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "strat_0003",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2334,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4367,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 4142,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "strat_0004",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2288,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4430,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 4285,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "strat_0005",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2309,
+       "hits": [
+        "btn1"
+       ],
+       "public_grammar_hits": [
+        "btn1"
+       ],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4168,
+       "hits": [
+        "btn1"
+       ],
+       "public_grammar_hits": [
+        "btn1"
+       ],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 3855,
+       "hits": [
+        "btn1"
+       ],
+       "public_grammar_hits": [
+        "btn1"
+       ],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "strat_0006",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2324,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4492,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 4325,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "strat_0007",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2310,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4163,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 3926,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "strat_0008",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2295,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4561,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 4373,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "strat_0009",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2339,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4255,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 4013,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "strat_0010",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2361,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4778,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 5047,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "strat_0011",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2316,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4349,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 4153,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "strat_0012",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2347,
+       "hits": [
+        "btn1"
+       ],
+       "public_grammar_hits": [
+        "btn1"
+       ],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4476,
+       "hits": [
+        "btn1"
+       ],
+       "public_grammar_hits": [
+        "btn1"
+       ],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 4352,
+       "hits": [
+        "btn1"
+       ],
+       "public_grammar_hits": [
+        "btn1"
+       ],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "strat_0013",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2344,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4441,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 4245,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "strat_0014",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2293,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4220,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 4065,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "strat_0015",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2328,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4334,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 4159,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "strat_0016",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2299,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4402,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 4093,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "strat_0017",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2308,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4198,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 3912,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "strat_0018",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2291,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4394,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 4078,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "strat_0019",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2317,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4350,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 4262,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "strat_0020",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2284,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4316,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 4000,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "strat_0021",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2334,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4367,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 4142,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "strat_0022",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2289,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4431,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 4286,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "strat_0023",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2301,
+       "hits": [
+        "btn0"
+       ],
+       "public_grammar_hits": [
+        "btn0"
+       ],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4191,
+       "hits": [
+        "btn0"
+       ],
+       "public_grammar_hits": [
+        "btn0"
+       ],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 3878,
+       "hits": [
+        "btn0"
+       ],
+       "public_grammar_hits": [
+        "btn0"
+       ],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "strat_0024",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2324,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4389,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 4222,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "strat_0025",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2310,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4163,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 3926,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "strat_0026",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2295,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4561,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 4373,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "strat_0027",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2337,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4253,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 4011,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "strat_0028",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2359,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4776,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 5045,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "strat_0029",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2315,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4348,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 4152,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "strat_0030",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2347,
+       "hits": [
+        "btn1"
+       ],
+       "public_grammar_hits": [
+        "btn1"
+       ],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4476,
+       "hits": [
+        "btn1"
+       ],
+       "public_grammar_hits": [
+        "btn1"
+       ],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 4352,
+       "hits": [
+        "btn1"
+       ],
+       "public_grammar_hits": [
+        "btn1"
+       ],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "strat_0031",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2344,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4441,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 4245,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "strat_0032",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2344,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4389,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 4234,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "strat_0033",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2332,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4338,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 4163,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "strat_0034",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2299,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4402,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 4093,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "strat_0035",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2310,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4200,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 3914,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "strat_0036",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2294,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4470,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 4154,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "strat_0037",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2317,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4350,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 4262,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "strat_0038",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2284,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4316,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 4000,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "strat_0039",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2334,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4367,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 4142,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "strat_0040",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2289,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4431,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 4286,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "strat_0041",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2309,
+       "hits": [
+        "btn0"
+       ],
+       "public_grammar_hits": [
+        "btn0"
+       ],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4168,
+       "hits": [
+        "btn0"
+       ],
+       "public_grammar_hits": [
+        "btn0"
+       ],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 3855,
+       "hits": [
+        "btn0"
+       ],
+       "public_grammar_hits": [
+        "btn0"
+       ],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "strat_0042",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2327,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4495,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 4328,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "strat_0043",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2311,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4164,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 3927,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "strat_0044",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2295,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4561,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 4373,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "strat_0045",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2336,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4252,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 4010,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "strat_0046",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2360,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4777,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 5046,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "strat_0047",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2315,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4348,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 4152,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "strat_0048",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2352,
+       "hits": [
+        "btn1"
+       ],
+       "public_grammar_hits": [
+        "btn1"
+       ],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4481,
+       "hits": [
+        "btn1"
+       ],
+       "public_grammar_hits": [
+        "btn1"
+       ],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 4357,
+       "hits": [
+        "btn1"
+       ],
+       "public_grammar_hits": [
+        "btn1"
+       ],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "strat_0049",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2344,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4441,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 4245,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "strat_0050",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2294,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4221,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 4066,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "strat_0051",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2327,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4333,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 4158,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "strat_0052",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2296,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4380,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 4071,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "strat_0053",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2308,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4198,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 3912,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "strat_0054",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2287,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4390,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 4074,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "strat_0055",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2317,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4350,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 4262,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "strat_0056",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2284,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4316,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 4000,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "strat_0057",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2332,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4365,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 4140,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "strat_0058",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2288,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4430,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 4285,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "strat_0059",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2310,
+       "hits": [
+        "btn0"
+       ],
+       "public_grammar_hits": [
+        "btn0"
+       ],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4169,
+       "hits": [
+        "btn0"
+       ],
+       "public_grammar_hits": [
+        "btn0"
+       ],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 3856,
+       "hits": [
+        "btn0"
+       ],
+       "public_grammar_hits": [
+        "btn0"
+       ],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "strat_0060",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2326,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4494,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 4327,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    }
+   ]
+  },
+  "holdout": {
+   "tasks": 120,
+   "true_leak_tasks": [],
+   "structural_leak_tasks": [],
+   "false_positive_tasks": [
+    "hold_0042",
+    "hold_0048",
+    "hold_0054",
+    "hold_0060",
+    "hold_0066",
+    "hold_0072",
+    "hold_0078",
+    "hold_0083",
+    "hold_0087",
+    "hold_0091",
+    "hold_0095",
+    "hold_0099",
+    "hold_0103",
+    "hold_0107",
+    "hold_0111",
+    "hold_0115",
+    "hold_0119"
+   ],
+   "false_positive_tokens": [
+    "btn0",
+    "btn1"
+   ],
+   "per_task": [
+    {
+     "task_id": "hold_0001",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2344,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4389,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 4234,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "hold_0002",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2308,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4703,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 4528,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "hold_0003",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2300,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4403,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 4094,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "hold_0004",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2330,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4439,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 4153,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "hold_0005",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2283,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4562,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 4253,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "hold_0006",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2296,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4329,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 4241,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "hold_0007",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2317,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4721,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 4405,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "hold_0008",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2313,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4234,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 4009,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "hold_0009",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2343,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4388,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 4233,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "hold_0010",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2327,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4333,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 4158,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "hold_0011",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2286,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4422,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 4113,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "hold_0012",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2309,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4199,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 3913,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "hold_0013",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2298,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4401,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 4085,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "hold_0014",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2317,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4350,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 4262,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "hold_0015",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2284,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4316,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 4000,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "hold_0016",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2332,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4365,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 4140,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "hold_0017",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2343,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4388,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 4233,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "hold_0018",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2297,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4303,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 4148,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "hold_0019",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2337,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4440,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 4131,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "hold_0020",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2300,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4190,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 3904,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "hold_0021",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2282,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4561,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 4245,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "hold_0022",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2347,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4380,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 4292,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "hold_0023",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2297,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4381,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 4065,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "hold_0024",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2303,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4224,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 3999,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "hold_0025",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2341,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4386,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 4231,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "hold_0026",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2310,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4705,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 4530,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "hold_0027",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2313,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4416,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 4107,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "hold_0028",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2333,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4442,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 4156,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "hold_0029",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2282,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4561,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 4245,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "hold_0030",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2296,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4329,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 4241,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "hold_0031",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2318,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4722,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 4406,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "hold_0032",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2311,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4232,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 4007,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "hold_0033",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2342,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4387,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 4232,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "hold_0034",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2327,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4333,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 4158,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "hold_0035",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2297,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4381,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 4072,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "hold_0036",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2307,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4197,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 3911,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "hold_0037",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2298,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4474,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 4158,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "hold_0038",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2317,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4350,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 4262,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "hold_0039",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2284,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4316,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 4000,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "hold_0040",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2332,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4365,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 4140,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "hold_0041",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2356,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4583,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 4438,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "hold_0042",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2314,
+       "hits": [
+        "btn0"
+       ],
+       "public_grammar_hits": [
+        "btn0"
+       ],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4339,
+       "hits": [
+        "btn0"
+       ],
+       "public_grammar_hits": [
+        "btn0"
+       ],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 4026,
+       "hits": [
+        "btn0"
+       ],
+       "public_grammar_hits": [
+        "btn0"
+       ],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "hold_0043",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2301,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4670,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 4503,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "hold_0044",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2322,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4221,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 3984,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "hold_0045",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2308,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4450,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 4262,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "hold_0046",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2308,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4224,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 3982,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "hold_0047",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2352,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4579,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 4434,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "hold_0048",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2302,
+       "hits": [
+        "btn1"
+       ],
+       "public_grammar_hits": [
+        "btn1"
+       ],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4476,
+       "hits": [
+        "btn1"
+       ],
+       "public_grammar_hits": [
+        "btn1"
+       ],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 4163,
+       "hits": [
+        "btn1"
+       ],
+       "public_grammar_hits": [
+        "btn1"
+       ],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "hold_0049",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2301,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4469,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 4302,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "hold_0050",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2324,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4223,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 3986,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "hold_0051",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2308,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4450,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 4262,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "hold_0052",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2308,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4224,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 3982,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "hold_0053",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2353,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4580,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 4435,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "hold_0054",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2301,
+       "hits": [
+        "btn0"
+       ],
+       "public_grammar_hits": [
+        "btn0"
+       ],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4475,
+       "hits": [
+        "btn0"
+       ],
+       "public_grammar_hits": [
+        "btn0"
+       ],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 4162,
+       "hits": [
+        "btn0"
+       ],
+       "public_grammar_hits": [
+        "btn0"
+       ],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "hold_0055",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2301,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4670,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 4503,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "hold_0056",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2321,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4220,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 3983,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "hold_0057",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2308,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4450,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 4262,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "hold_0058",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2308,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4224,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 3982,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "hold_0059",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2353,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4580,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 4435,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "hold_0060",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2315,
+       "hits": [
+        "btn0"
+       ],
+       "public_grammar_hits": [
+        "btn0"
+       ],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4340,
+       "hits": [
+        "btn0"
+       ],
+       "public_grammar_hits": [
+        "btn0"
+       ],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 4027,
+       "hits": [
+        "btn0"
+       ],
+       "public_grammar_hits": [
+        "btn0"
+       ],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "hold_0061",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2301,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4670,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 4503,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "hold_0062",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2321,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4220,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 3983,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "hold_0063",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2308,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4450,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 4262,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "hold_0064",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2308,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4224,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 3982,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "hold_0065",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2355,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4582,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 4437,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "hold_0066",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2314,
+       "hits": [
+        "btn0"
+       ],
+       "public_grammar_hits": [
+        "btn0"
+       ],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4339,
+       "hits": [
+        "btn0"
+       ],
+       "public_grammar_hits": [
+        "btn0"
+       ],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 4026,
+       "hits": [
+        "btn0"
+       ],
+       "public_grammar_hits": [
+        "btn0"
+       ],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "hold_0067",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2301,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4469,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 4302,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "hold_0068",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2322,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4221,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 3984,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "hold_0069",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2308,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4450,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 4262,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "hold_0070",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2308,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4224,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 3982,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "hold_0071",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2352,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4579,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 4434,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "hold_0072",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2314,
+       "hits": [
+        "btn0"
+       ],
+       "public_grammar_hits": [
+        "btn0"
+       ],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4339,
+       "hits": [
+        "btn0"
+       ],
+       "public_grammar_hits": [
+        "btn0"
+       ],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 4026,
+       "hits": [
+        "btn0"
+       ],
+       "public_grammar_hits": [
+        "btn0"
+       ],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "hold_0073",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2301,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4670,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 4503,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "hold_0074",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2322,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4221,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 3984,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "hold_0075",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2308,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4450,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 4262,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "hold_0076",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2308,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4224,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 3982,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "hold_0077",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2354,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4581,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 4436,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "hold_0078",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2313,
+       "hits": [
+        "btn0"
+       ],
+       "public_grammar_hits": [
+        "btn0"
+       ],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4338,
+       "hits": [
+        "btn0"
+       ],
+       "public_grammar_hits": [
+        "btn0"
+       ],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 4025,
+       "hits": [
+        "btn0"
+       ],
+       "public_grammar_hits": [
+        "btn0"
+       ],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "hold_0079",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2301,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4469,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 4302,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "hold_0080",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2321,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4220,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 3983,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "hold_0081",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2429,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4846,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 5115,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "hold_0082",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2328,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4361,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 4165,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "hold_0083",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2333,
+       "hits": [
+        "btn1"
+       ],
+       "public_grammar_hits": [
+        "btn1"
+       ],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4559,
+       "hits": [
+        "btn1"
+       ],
+       "public_grammar_hits": [
+        "btn1"
+       ],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 4435,
+       "hits": [
+        "btn1"
+       ],
+       "public_grammar_hits": [
+        "btn1"
+       ],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "hold_0084",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2364,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4533,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 4337,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "hold_0085",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2363,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4780,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 5049,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "hold_0086",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2316,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4349,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 4153,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "hold_0087",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2349,
+       "hits": [
+        "btn1"
+       ],
+       "public_grammar_hits": [
+        "btn1"
+       ],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4478,
+       "hits": [
+        "btn1"
+       ],
+       "public_grammar_hits": [
+        "btn1"
+       ],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 4354,
+       "hits": [
+        "btn1"
+       ],
+       "public_grammar_hits": [
+        "btn1"
+       ],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "hold_0088",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2344,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4441,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 4245,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "hold_0089",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2343,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4662,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 4931,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "hold_0090",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2358,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4391,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 4195,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "hold_0091",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2298,
+       "hits": [
+        "btn1"
+       ],
+       "public_grammar_hits": [
+        "btn1"
+       ],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4336,
+       "hits": [
+        "btn1"
+       ],
+       "public_grammar_hits": [
+        "btn1"
+       ],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 4212,
+       "hits": [
+        "btn1"
+       ],
+       "public_grammar_hits": [
+        "btn1"
+       ],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "hold_0092",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2322,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4739,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 4584,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "hold_0093",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2429,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4846,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 5115,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "hold_0094",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2328,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4361,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 4165,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "hold_0095",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2334,
+       "hits": [
+        "btn1"
+       ],
+       "public_grammar_hits": [
+        "btn1"
+       ],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4560,
+       "hits": [
+        "btn1"
+       ],
+       "public_grammar_hits": [
+        "btn1"
+       ],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 4436,
+       "hits": [
+        "btn1"
+       ],
+       "public_grammar_hits": [
+        "btn1"
+       ],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "hold_0096",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2369,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4538,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 4342,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "hold_0097",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2363,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4780,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 5049,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "hold_0098",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2316,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4349,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 4153,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "hold_0099",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2355,
+       "hits": [
+        "btn1"
+       ],
+       "public_grammar_hits": [
+        "btn1"
+       ],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4484,
+       "hits": [
+        "btn1"
+       ],
+       "public_grammar_hits": [
+        "btn1"
+       ],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 4360,
+       "hits": [
+        "btn1"
+       ],
+       "public_grammar_hits": [
+        "btn1"
+       ],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "hold_0100",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2344,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4441,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 4245,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "hold_0101",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2340,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4659,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 4928,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "hold_0102",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2358,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4391,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 4195,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "hold_0103",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2291,
+       "hits": [
+        "btn0"
+       ],
+       "public_grammar_hits": [
+        "btn0"
+       ],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4620,
+       "hits": [
+        "btn0"
+       ],
+       "public_grammar_hits": [
+        "btn0"
+       ],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 4496,
+       "hits": [
+        "btn0"
+       ],
+       "public_grammar_hits": [
+        "btn0"
+       ],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "hold_0104",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2322,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4739,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 4584,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "hold_0105",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2426,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4843,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 5112,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "hold_0106",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2327,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4360,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 4164,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "hold_0107",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2333,
+       "hits": [
+        "btn1"
+       ],
+       "public_grammar_hits": [
+        "btn1"
+       ],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4559,
+       "hits": [
+        "btn1"
+       ],
+       "public_grammar_hits": [
+        "btn1"
+       ],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 4435,
+       "hits": [
+        "btn1"
+       ],
+       "public_grammar_hits": [
+        "btn1"
+       ],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "hold_0108",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2363,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4532,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 4336,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "hold_0109",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2363,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4780,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 5049,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "hold_0110",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2316,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4349,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 4153,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "hold_0111",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2354,
+       "hits": [
+        "btn1"
+       ],
+       "public_grammar_hits": [
+        "btn1"
+       ],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4483,
+       "hits": [
+        "btn1"
+       ],
+       "public_grammar_hits": [
+        "btn1"
+       ],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 4359,
+       "hits": [
+        "btn1"
+       ],
+       "public_grammar_hits": [
+        "btn1"
+       ],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "hold_0112",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2344,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4467,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 4271,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "hold_0113",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2340,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4659,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 4928,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "hold_0114",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2360,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4393,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 4197,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "hold_0115",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2294,
+       "hits": [
+        "btn0"
+       ],
+       "public_grammar_hits": [
+        "btn0"
+       ],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4551,
+       "hits": [
+        "btn0"
+       ],
+       "public_grammar_hits": [
+        "btn0"
+       ],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 4427,
+       "hits": [
+        "btn0"
+       ],
+       "public_grammar_hits": [
+        "btn0"
+       ],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "hold_0116",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2322,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4739,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 4584,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "hold_0117",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2431,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4848,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 5117,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "hold_0118",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2328,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4361,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 4165,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "hold_0119",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2335,
+       "hits": [
+        "btn0"
+       ],
+       "public_grammar_hits": [
+        "btn0"
+       ],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4561,
+       "hits": [
+        "btn0"
+       ],
+       "public_grammar_hits": [
+        "btn0"
+       ],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 4437,
+       "hits": [
+        "btn0"
+       ],
+       "public_grammar_hits": [
+        "btn0"
+       ],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "hold_0120",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2363,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4532,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 4336,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    }
+   ]
+  },
+  "dev": {
+   "tasks": 60,
+   "true_leak_tasks": [],
+   "structural_leak_tasks": [],
+   "false_positive_tasks": [
+    "dev_0010",
+    "dev_0017",
+    "dev_0028",
+    "dev_0035",
+    "dev_0046",
+    "dev_0053"
+   ],
+   "false_positive_tokens": [
+    "btn0",
+    "btn1"
+   ],
+   "per_task": [
+    {
+     "task_id": "dev_0001",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2344,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4389,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 4234,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "dev_0002",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2308,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4703,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 4528,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "dev_0003",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2312,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4415,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 4106,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "dev_0004",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2331,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4440,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 4154,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "dev_0005",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2276,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4360,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 4044,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "dev_0006",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2296,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4329,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 4241,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "dev_0007",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2318,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4722,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 4406,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "dev_0008",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2311,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4232,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 4007,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "dev_0009",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2309,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4451,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 4306,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "dev_0010",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2325,
+       "hits": [
+        "btn1"
+       ],
+       "public_grammar_hits": [
+        "btn1"
+       ],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4184,
+       "hits": [
+        "btn1"
+       ],
+       "public_grammar_hits": [
+        "btn1"
+       ],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 3871,
+       "hits": [
+        "btn1"
+       ],
+       "public_grammar_hits": [
+        "btn1"
+       ],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "dev_0011",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2294,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4075,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 3908,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "dev_0012",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2294,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4365,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 4128,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "dev_0013",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2317,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4459,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 4271,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "dev_0014",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2303,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4219,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 3977,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "dev_0015",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2343,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4662,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 4931,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "dev_0016",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2355,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4388,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 4192,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "dev_0017",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2294,
+       "hits": [
+        "btn0"
+       ],
+       "public_grammar_hits": [
+        "btn0"
+       ],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4623,
+       "hits": [
+        "btn0"
+       ],
+       "public_grammar_hits": [
+        "btn0"
+       ],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 4499,
+       "hits": [
+        "btn0"
+       ],
+       "public_grammar_hits": [
+        "btn0"
+       ],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "dev_0018",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2323,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4740,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 4585,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "dev_0019",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2291,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4218,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 4063,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "dev_0020",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2308,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4703,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 4528,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "dev_0021",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2300,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4403,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 4094,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "dev_0022",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2333,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4442,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 4156,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "dev_0023",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2283,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4562,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 4253,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "dev_0024",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2296,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4329,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 4241,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "dev_0025",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2321,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4725,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 4409,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "dev_0026",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2313,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4234,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 4009,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "dev_0027",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2307,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4449,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 4304,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "dev_0028",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2324,
+       "hits": [
+        "btn1"
+       ],
+       "public_grammar_hits": [
+        "btn1"
+       ],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4183,
+       "hits": [
+        "btn1"
+       ],
+       "public_grammar_hits": [
+        "btn1"
+       ],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 3870,
+       "hits": [
+        "btn1"
+       ],
+       "public_grammar_hits": [
+        "btn1"
+       ],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "dev_0029",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2294,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4075,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 3908,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "dev_0030",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2295,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4366,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 4129,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "dev_0031",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2318,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4460,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 4272,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "dev_0032",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2303,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4219,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 3977,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "dev_0033",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2342,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4661,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 4930,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "dev_0034",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2359,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4392,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 4196,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "dev_0035",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2296,
+       "hits": [
+        "btn0"
+       ],
+       "public_grammar_hits": [
+        "btn0"
+       ],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4625,
+       "hits": [
+        "btn0"
+       ],
+       "public_grammar_hits": [
+        "btn0"
+       ],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 4501,
+       "hits": [
+        "btn0"
+       ],
+       "public_grammar_hits": [
+        "btn0"
+       ],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "dev_0036",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2322,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4739,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 4584,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "dev_0037",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2342,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4420,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 4265,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "dev_0038",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2308,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4703,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 4528,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "dev_0039",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2311,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4414,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 4105,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "dev_0040",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2333,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4442,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 4156,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "dev_0041",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2282,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4418,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 4109,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "dev_0042",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2296,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4329,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 4241,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "dev_0043",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2317,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4721,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 4405,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "dev_0044",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2313,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4234,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 4009,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "dev_0045",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2307,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4449,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 4304,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "dev_0046",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2322,
+       "hits": [
+        "btn0"
+       ],
+       "public_grammar_hits": [
+        "btn0"
+       ],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4181,
+       "hits": [
+        "btn0"
+       ],
+       "public_grammar_hits": [
+        "btn0"
+       ],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 3868,
+       "hits": [
+        "btn0"
+       ],
+       "public_grammar_hits": [
+        "btn0"
+       ],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "dev_0047",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2294,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4075,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 3908,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "dev_0048",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2294,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4365,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 4128,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "dev_0049",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2316,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4458,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 4270,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "dev_0050",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2303,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4219,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 3977,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "dev_0051",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2346,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4665,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 4934,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "dev_0052",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2355,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4388,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 4192,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "dev_0053",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2298,
+       "hits": [
+        "btn1"
+       ],
+       "public_grammar_hits": [
+        "btn1"
+       ],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4537,
+       "hits": [
+        "btn1"
+       ],
+       "public_grammar_hits": [
+        "btn1"
+       ],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 4413,
+       "hits": [
+        "btn1"
+       ],
+       "public_grammar_hits": [
+        "btn1"
+       ],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "dev_0054",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2323,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4740,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 4585,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "dev_0055",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2293,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4220,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 4065,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "dev_0056",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2305,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4700,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 4525,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "dev_0057",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2299,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4402,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 4093,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "dev_0058",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2333,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4442,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 4156,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "dev_0059",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2285,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4564,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 4248,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    },
+    {
+     "task_id": "dev_0060",
+     "strategies": {
+      "S1": {
+       "prompt_chars": 2296,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S2": {
+       "prompt_chars": 4329,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      },
+      "S3": {
+       "prompt_chars": 4241,
+       "hits": [],
+       "public_grammar_hits": [],
+       "real_hits": []
+      }
+     },
+     "structural": {
+      "S1:oracle": false,
+      "S1:params": false,
+      "S1:stimulus_spec": false,
+      "S2:oracle": false,
+      "S2:params": false,
+      "S2:stimulus_spec": false,
+      "S3:oracle": false,
+      "S3:params": false,
+      "S3:stimulus_spec": false
+     }
+    }
+   ]
+  }
+ }
+}

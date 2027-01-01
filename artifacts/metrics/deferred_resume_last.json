@@ -1,0 +1,12 @@
+{
+  "item": "voice_i2s_front",
+  "title": "ESP32-S3 本地 I2S 语音拾音与功放播报（INMP441 + MAX98357A）",
+  "physical_setup": [
+    "采购已焊好排针的 INMP441、MAX98357A 与带端子 4Ω3W 小喇叭",
+    "INMP441：VDD->3.3V，GND->GND，L/R->GND（左声道），WS->GPIO4，SCK->GPIO5，SD->GPIO6",
+    "MAX98357A：VIN->5V（或 3.3V 低音量），GND->GND（必须共地），BCLK->GPIO15，LRC/LRCK->GPIO16，DIN->GPIO7",
+    "若板上已有 BOOT 跳线或其他占用请先核对 board_pins.json"
+  ],
+  "resumed_now": false,
+  "reason": "awaiting physical wiring; user must pass --confirm-wired after checklist"
+}

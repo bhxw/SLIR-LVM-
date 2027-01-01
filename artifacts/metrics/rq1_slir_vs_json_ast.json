@@ -1,0 +1,258 @@
+{
+  "date": "2027-01-01 04:01:13",
+  "method_zh": "对 tasks_dev 前 30 条参考规则分别统计：SLIR 源码 UTF-8 字节数、编译器规范化 JSON AST 紧凑字节数、SafeVM 字节码主体字节数、完整 HMAC 签名包字节数。所有数值由真实编译与编码计算。",
+  "n_tasks": 30,
+  "mean_sizes_bytes": {
+    "body": 60.1,
+    "pkg_signed": 156.1,
+    "slir_source": 247.03,
+    "ast_json_compact": 698.63
+  },
+  "compression_ratios_vs_body": {
+    "ast_json_compact_over_body": 11.62,
+    "slir_source_over_body": 4.11,
+    "ast_json_over_signed_pkg": 4.48
+  },
+  "per_task": [
+    {
+      "task_id": "dev_0001",
+      "body_bytes": 71,
+      "pkg_bytes": 167,
+      "slir_source_bytes": 294,
+      "ast_json_bytes": 849,
+      "ast_json_pretty_bytes": 2015
+    },
+    {
+      "task_id": "dev_0002",
+      "body_bytes": 65,
+      "pkg_bytes": 161,
+      "slir_source_bytes": 275,
+      "ast_json_bytes": 799,
+      "ast_json_pretty_bytes": 1919
+    },
+    {
+      "task_id": "dev_0003",
+      "body_bytes": 29,
+      "pkg_bytes": 125,
+      "slir_source_bytes": 140,
+      "ast_json_bytes": 321,
+      "ast_json_pretty_bytes": 547
+    },
+    {
+      "task_id": "dev_0004",
+      "body_bytes": 36,
+      "pkg_bytes": 132,
+      "slir_source_bytes": 163,
+      "ast_json_bytes": 448,
+      "ast_json_pretty_bytes": 1006
+    },
+    {
+      "task_id": "dev_0005",
+      "body_bytes": 37,
+      "pkg_bytes": 133,
+      "slir_source_bytes": 133,
+      "ast_json_bytes": 266,
+      "ast_json_pretty_bytes": 534
+    },
+    {
+      "task_id": "dev_0006",
+      "body_bytes": 76,
+      "pkg_bytes": 172,
+      "slir_source_bytes": 361,
+      "ast_json_bytes": 860,
+      "ast_json_pretty_bytes": 2168
+    },
+    {
+      "task_id": "dev_0007",
+      "body_bytes": 30,
+      "pkg_bytes": 126,
+      "slir_source_bytes": 111,
+      "ast_json_bytes": 339,
+      "ast_json_pretty_bytes": 689
+    },
+    {
+      "task_id": "dev_0008",
+      "body_bytes": 47,
+      "pkg_bytes": 143,
+      "slir_source_bytes": 223,
+      "ast_json_bytes": 563,
+      "ast_json_pretty_bytes": 1427
+    },
+    {
+      "task_id": "dev_0009",
+      "body_bytes": 95,
+      "pkg_bytes": 191,
+      "slir_source_bytes": 304,
+      "ast_json_bytes": 1080,
+      "ast_json_pretty_bytes": 2860
+    },
+    {
+      "task_id": "dev_0010",
+      "body_bytes": 31,
+      "pkg_bytes": 127,
+      "slir_source_bytes": 136,
+      "ast_json_bytes": 332,
+      "ast_json_pretty_bytes": 710
+    },
+    {
+      "task_id": "dev_0011",
+      "body_bytes": 73,
+      "pkg_bytes": 169,
+      "slir_source_bytes": 282,
+      "ast_json_bytes": 853,
+      "ast_json_pretty_bytes": 2005
+    },
+    {
+      "task_id": "dev_0012",
+      "body_bytes": 51,
+      "pkg_bytes": 147,
+      "slir_source_bytes": 212,
+      "ast_json_bytes": 618,
+      "ast_json_pretty_bytes": 1446
+    },
+    {
+      "task_id": "dev_0013",
+      "body_bytes": 57,
+      "pkg_bytes": 153,
+      "slir_source_bytes": 261,
+      "ast_json_bytes": 618,
+      "ast_json_pretty_bytes": 1528
+    },
+    {
+      "task_id": "dev_0014",
+      "body_bytes": 47,
+      "pkg_bytes": 143,
+      "slir_source_bytes": 207,
+      "ast_json_bytes": 558,
+      "ast_json_pretty_bytes": 1260
+    },
+    {
+      "task_id": "dev_0015",
+      "body_bytes": 181,
+      "pkg_bytes": 277,
+      "slir_source_bytes": 719,
+      "ast_json_bytes": 2252,
+      "ast_json_pretty_bytes": 6154
+    },
+    {
+      "task_id": "dev_0016",
+      "body_bytes": 63,
+      "pkg_bytes": 159,
+      "slir_source_bytes": 251,
+      "ast_json_bytes": 749,
+      "ast_json_pretty_bytes": 1835
+    },
+    {
+      "task_id": "dev_0017",
+      "body_bytes": 82,
+      "pkg_bytes": 178,
+      "slir_source_bytes": 325,
+      "ast_json_bytes": 1009,
+      "ast_json_pretty_bytes": 2395
+    },
+    {
+      "task_id": "dev_0018",
+      "body_bytes": 91,
+      "pkg_bytes": 187,
+      "slir_source_bytes": 376,
+      "ast_json_bytes": 1113,
+      "ast_json_pretty_bytes": 2823
+    },
+    {
+      "task_id": "dev_0019",
+      "body_bytes": 71,
+      "pkg_bytes": 167,
+      "slir_source_bytes": 294,
+      "ast_json_bytes": 849,
+      "ast_json_pretty_bytes": 2015
+    },
+    {
+      "task_id": "dev_0020",
+      "body_bytes": 65,
+      "pkg_bytes": 161,
+      "slir_source_bytes": 275,
+      "ast_json_bytes": 799,
+      "ast_json_pretty_bytes": 1919
+    },
+    {
+      "task_id": "dev_0021",
+      "body_bytes": 29,
+      "pkg_bytes": 125,
+      "slir_source_bytes": 136,
+      "ast_json_bytes": 306,
+      "ast_json_pretty_bytes": 516
+    },
+    {
+      "task_id": "dev_0022",
+      "body_bytes": 36,
+      "pkg_bytes": 132,
+      "slir_source_bytes": 163,
+      "ast_json_bytes": 448,
+      "ast_json_pretty_bytes": 1006
+    },
+    {
+      "task_id": "dev_0023",
+      "body_bytes": 37,
+      "pkg_bytes": 133,
+      "slir_source_bytes": 138,
+      "ast_json_bytes": 282,
+      "ast_json_pretty_bytes": 566
+    },
+    {
+      "task_id": "dev_0024",
+      "body_bytes": 76,
+      "pkg_bytes": 172,
+      "slir_source_bytes": 361,
+      "ast_json_bytes": 860,
+      "ast_json_pretty_bytes": 2168
+    },
+    {
+      "task_id": "dev_0025",
+      "body_bytes": 30,
+      "pkg_bytes": 126,
+      "slir_source_bytes": 111,
+      "ast_json_bytes": 339,
+      "ast_json_pretty_bytes": 689
+    },
+    {
+      "task_id": "dev_0026",
+      "body_bytes": 47,
+      "pkg_bytes": 143,
+      "slir_source_bytes": 224,
+      "ast_json_bytes": 564,
+      "ast_json_pretty_bytes": 1428
+    },
+    {
+      "task_id": "dev_0027",
+      "body_bytes": 95,
+      "pkg_bytes": 191,
+      "slir_source_bytes": 304,
+      "ast_json_bytes": 1080,
+      "ast_json_pretty_bytes": 2860
+    },
+    {
+      "task_id": "dev_0028",
+      "body_bytes": 31,
+      "pkg_bytes": 127,
+      "slir_source_bytes": 137,
+      "ast_json_bytes": 333,
+      "ast_json_pretty_bytes": 711
+    },
+    {
+      "task_id": "dev_0029",
+      "body_bytes": 73,
+      "pkg_bytes": 169,
+      "slir_source_bytes": 282,
+      "ast_json_bytes": 853,
+      "ast_json_pretty_bytes": 2005
+    },
+    {
+      "task_id": "dev_0030",
+      "body_bytes": 51,
+      "pkg_bytes": 147,
+      "slir_source_bytes": 213,
+      "ast_json_bytes": 619,
+      "ast_json_pretty_bytes": 1447
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+# step: metrics_scan
+# group: D  实验指标完整性/真实性扫描
+# command: [builtin] 扫描 artifacts/metrics/*.json
+# status: pass  exit=0  elapsed=0.05s
+# notes: 扫描 47 个 metrics JSON，全部可解析且非空 | P0 指标全部存在 | RQ 指标已齐 | 历史失败对照（link_baud_test / stream_rx_fix_test）保留原样，不作为通过门禁
+
+## stdout
+
+
+## stderr
+

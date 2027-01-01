@@ -1,0 +1,61 @@
+{
+  "date": "2027-01-01 04:16:54",
+  "unit_mocked_branches": [
+    {
+      "tag": "ok_deploy",
+      "expected_ok": true,
+      "got_ok": true,
+      "text": "新规则已下发并成功激活运行。",
+      "called_play": 1
+    },
+    {
+      "tag": "rollback_deploy",
+      "expected_ok": true,
+      "got_ok": true,
+      "text": "新规则下发或试运行未通过，设备已自动回滚到安全版本，请查看控制台详情。",
+      "called_play": 2
+    },
+    {
+      "tag": "compile_fail",
+      "expected_ok": true,
+      "got_ok": true,
+      "text": "抱歉，这次描述的控制逻辑未能通过编译与安全检查，请换个说法再试一次。",
+      "called_play": 3
+    }
+  ],
+  "unit_all_pass": true,
+  "real_tts_and_pc_speaker_feedback": {
+    "ok": true,
+    "text": "新规则已下发并成功激活运行。",
+    "wav_path": "E:\\Desktop\\thesis\\trustlogic\\artifacts\\voice_feedback\\fb_d939b3d0df.wav",
+    "wav_sha256": "862c20b575160a03c3b56236abeb275a17796954115fc5117b554499dbdb17aa",
+    "play_on_pc": true,
+    "tts": {
+      "ok": true,
+      "path": "E:\\Desktop\\thesis\\trustlogic\\artifacts\\voice_feedback\\fb_d939b3d0df.wav",
+      "model": "cosyvoice-v3-flash",
+      "voice": "longanyang",
+      "endpoint": "https://dashscope.aliyuncs.com/api/v1/services/audio/tts/SpeechSynthesizer",
+      "kind": "download_url",
+      "wav": {
+        "path": "E:\\Desktop\\thesis\\trustlogic\\artifacts\\voice_feedback\\fb_d939b3d0df.wav",
+        "channels": 1,
+        "sampwidth": 2,
+        "framerate": 16000,
+        "nframes": 1073741773,
+        "duration_s": 67108.8608,
+        "size_bytes": 112684
+      },
+      "request_id": "ec24b6d3-2b40-9a89-8703-07d57a97e492",
+      "usage": {
+        "characters": 27
+      }
+    },
+    "play_result": {
+      "ok": true,
+      "path": "E:\\Desktop\\thesis\\trustlogic\\artifacts\\voice_feedback\\fb_d939b3d0df.wav",
+      "reason_zh": ""
+    }
+  },
+  "ok": true
+}

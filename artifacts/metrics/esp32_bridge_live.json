@@ -1,0 +1,24 @@
+{
+  "tests": {
+    "bridge_connect": {
+      "port": "COM7",
+      "baud": 921600,
+      "connected": true
+    },
+    "ping_0B_rtt_ms": {
+      "p50": 77.18,
+      "p95": 77.62,
+      "min": 76.61,
+      "n": 25
+    },
+    "ping_120B_rtt_ms": {
+      "p50": 77.34,
+      "p95": 77.96,
+      "min": 76.25,
+      "n": 25
+    },
+    "loopback_480B_matched_count": 10,
+    "loopback_10frames_ms": 926.8
+  },
+  "pass": true
+}

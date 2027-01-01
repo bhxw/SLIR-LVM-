@@ -1,0 +1,8 @@
+{
+  "baud": 230400,
+  "clock": "HSE 8MHz PLL 72MHz",
+  "uploads_ok": 0,
+  "attempts": 20,
+  "success_rate": 0.0,
+  "upload_ms_list": []
+}

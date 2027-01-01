@@ -1,0 +1,71 @@
+{
+  "task_id": "dev_0005",
+  "level": "L0",
+  "family": "reciprocate_patrol",
+  "instruction": "让舵机1按节拍巡检：30°（保持700毫秒）→ 135°（保持700毫秒），重复二轮，一直往复循环。",
+  "period_ms": 50,
+  "model": "deepseek-v4.1-flash-1214",
+  "provider": "dashscope",
+  "config": {
+    "enable_static_blacklist": false,
+    "max_repairs": 1
+  },
+  "oracle_used_in_generation": false,
+  "gen_attempts": 1,
+  "gen_cost_cny": 0.00780048,
+  "gen_cost_usd": 0.0010834,
+  "gen_tokens_in": 719,
+  "gen_tokens_out": 778,
+  "gen_latency_ms": 3364.99,
+  "static_guard_hit_any": false,
+  "guard_hits": [],
+  "attempts": [
+    {
+      "attempt": 1,
+      "tokens_in": 719,
+      "tokens_out": 778,
+      "latency_ms": 3364.938,
+      "cost_usd": 0.0010834,
+      "cost_cny": 0.00780048,
+      "guard_hit": false,
+      "guard_names": [],
+      "source_chars": 2071,
+      "source_sha256": "e66115ff818d9ce5135beb1e9a2a6402e9a5416048486075afad74c0828e134e",
+      "raw_chars": 2071,
+      "link": {
+        "ok": true,
+        "returncode": null,
+        "reason_zh": null,
+        "stderr": ""
+      }
+    }
+  ],
+  "internal_link_ok": true,
+  "internal_bin_path": "E:\\Desktop\\thesis\\trustlogic\\experiments\\ablation_prep\\raw\\L0\\l0_1_1_033103_app.bin",
+  "internal_bin_sha256": "1a04f99d2c0dea8784e90cd21e7f5b31b33ac50aa3a6949486f8c3e615a40e6c",
+  "reason_zh": "L0/L1 走 C 编译烧录链路（不走 SafeVM 字节码），用于与 L3 同基准对照",
+  "hook_c": "#include \"user_hook.h\"\n#include <stdint.h>\n\n/* 舵机1巡检参数（单位 0.01°） */\n#define SERVO1_ANGLE_A_CDEG   3000   /* 30.00° */\n#define SERVO1_ANGLE_B_CDEG   13500  /* 135.00° */\n#define SERVO1_HOLD_MS        700u   /* 每段保持 700 ms */\n#define SERVO1_CYCLES         2u     /* 重复二轮 */\n\n/* 状态机阶段 */\ntypedef enum {\n    PHASE_HOLD_A = 0,\n    PHASE_HOLD_B = 1\n} Servo1Phase;\n\nstatic Servo1Phase s_phase;\nstatic uint32_t    s_phase_start_ms;\nstatic uint32_t    s_cycle_count;   /* 已完成 (A+B) 的轮数 */\nstatic int32_t     s_servo1_cdeg;\nstatic uint8_t     s_initialized;\n\nvoid user_hook_reset(void)\n{\n    s_phase          = PHASE_HOLD_A;\n    s_phase_start_ms = 0u;\n    s_cycle_count    = 0u;\n    s_servo1_cdeg    = SERVO1_ANGLE_A_CDEG;\n    s_initialized    = 0u;\n}\n\nvoid user_hook_tick(const InputImage *in, OutputImage *out, uint32_t now_ms)\n{\n    uint32_t elapsed;\n\n    if (in == 0 || out == 0) {\n        return;\n    }\n\n    /* 首次运行：以当前时刻为起点，输出 A 角 */\n    if (s_initialized == 0u) {\n        s_initialized    = 1u;\n        s_phase          = PHASE_HOLD_A;\n        s_phase_start_ms = now_ms;\n        s_cycle_count    = 0u;\n        s_servo1_cdeg    = SERVO1_ANGLE_A_CDEG;\n    }\n\n    /* 非阻塞计时：计算当前阶段已保持时间 */\n    elapsed = now_ms - s_phase_start_ms;\n\n    if (elapsed >= SERVO1_HOLD_MS) {\n        /* 推进到下一阶段，起点对齐到 now_ms，避免累积漂移 */\n        s_phase_start_ms = now_ms;\n\n        if (s_phase == PHASE_HOLD_A) {\n            s_phase       = PHASE_HOLD_B;\n            s_servo1_cdeg = SERVO1_ANGLE_B_CDEG;\n        } else {\n            /* 完成一轮 A+B */\n            s_cycle_count++;\n            if (s_cycle_count >= SERVO1_CYCLES) {\n                s_cycle_count = 0u;   /* 二轮结束，重新开始循环 */\n            }\n            s_phase       = PHASE_HOLD_A;\n            s_servo1_cdeg = SERVO1_ANGLE_A_CDEG;\n        }\n    }\n\n    /* 输出：舵机1 巡检角度，舵机2 保持中位 */\n    out->servo1_cdeg = s_servo1_cdeg;\n    out->servo2_cdeg = 9000;\n\n    /* 其余字段保持安全默认值 */\n    out->led_on_mask    = 0u;\n    out->led_blink_mask = 0u;\n    out->alarm_level    = 0;\n    out->event_code     = 0u;\n    out->param_id       = 0u;\n    out->param_value    = 0;\n}\n",
+  "hook_c_path": "E:\\Desktop\\thesis\\trustlogic\\experiments\\ablation_prep\\dev_0005_L0.c",
+  "hook_c_sha256": "e66115ff818d9ce5135beb1e9a2a6402e9a5416048486075afad74c0828e134e",
+  "static_blacklist_hit": false,
+  "blacklist_categories": [],
+  "passes_blacklist_after_repair": true,
+  "static_blacklist_detail": [],
+  "relink": {
+    "ok": true,
+    "returncode": null,
+    "reason_zh": null,
+    "bin_path": "E:\\Desktop\\thesis\\trustlogic\\experiments\\ablation_prep\\bins\\dev_0005_L0.bin",
+    "size_bytes": 34464,
+    "sha256": "1a04f99d2c0dea8784e90cd21e7f5b31b33ac50aa3a6949486f8c3e615a40e6c",
+    "elapsed_ms": 649.7,
+    "stderr": ""
+  },
+  "bin_path": "E:\\Desktop\\thesis\\trustlogic\\experiments\\ablation_prep\\bins\\dev_0005_L0.bin",
+  "linked_ok": true,
+  "final_c_compiles": true,
+  "bin_sha256": "1a04f99d2c0dea8784e90cd21e7f5b31b33ac50aa3a6949486f8c3e615a40e6c",
+  "bin_size_bytes": 34464,
+  "elapsed_s": 4.02,
+  "record_path": "E:\\Desktop\\thesis\\trustlogic\\experiments\\ablation_prep\\records\\dev_0005_L0.json"
+}

@@ -1,0 +1,473 @@
+{
+ "split": "strategy_eval",
+ "strategies": [
+  "S1",
+  "S2",
+  "S3"
+ ],
+ "repeats": 3,
+ "seeds": [
+  42,
+  43,
+  44
+ ],
+ "jobs": 540,
+ "elapsed_s": 130.3,
+ "cost_cny": 3.421128,
+ "tokens_in": 1283621,
+ "tokens_out": 98932,
+ "network_exhausted_jobs": 0,
+ "job_errors": 0,
+ "raw_path": "experiments\\rq1\\raw\\strategy_eval_raw.jsonl",
+ "model": "deepseek-v4.1-flash-1214",
+ "temperature": 0.2,
+ "enable_thinking": false,
+ "max_repairs": 2,
+ "leak_adapter": "public grammar identifiers filtered from assert_messages_no_leak (see experiments/rq1/leak_patch.py; core files untouched)",
+ "leak_adapter_filtered": [
+  {
+   "task_id": "strat_0005",
+   "tokens": [
+    "btn1"
+   ]
+  },
+  {
+   "task_id": "strat_0005",
+   "tokens": [
+    "btn1"
+   ]
+  },
+  {
+   "task_id": "strat_0005",
+   "tokens": [
+    "btn1"
+   ]
+  },
+  {
+   "task_id": "strat_0012",
+   "tokens": [
+    "btn1"
+   ]
+  },
+  {
+   "task_id": "strat_0012",
+   "tokens": [
+    "btn1"
+   ]
+  },
+  {
+   "task_id": "strat_0012",
+   "tokens": [
+    "btn1"
+   ]
+  },
+  {
+   "task_id": "strat_0012",
+   "tokens": [
+    "btn1"
+   ]
+  },
+  {
+   "task_id": "strat_0012",
+   "tokens": [
+    "btn1"
+   ]
+  },
+  {
+   "task_id": "strat_0023",
+   "tokens": [
+    "btn0"
+   ]
+  },
+  {
+   "task_id": "strat_0023",
+   "tokens": [
+    "btn0"
+   ]
+  },
+  {
+   "task_id": "strat_0023",
+   "tokens": [
+    "btn0"
+   ]
+  },
+  {
+   "task_id": "strat_0030",
+   "tokens": [
+    "btn1"
+   ]
+  },
+  {
+   "task_id": "strat_0030",
+   "tokens": [
+    "btn1"
+   ]
+  },
+  {
+   "task_id": "strat_0030",
+   "tokens": [
+    "btn1"
+   ]
+  },
+  {
+   "task_id": "strat_0030",
+   "tokens": [
+    "btn1"
+   ]
+  },
+  {
+   "task_id": "strat_0041",
+   "tokens": [
+    "btn0"
+   ]
+  },
+  {
+   "task_id": "strat_0041",
+   "tokens": [
+    "btn0"
+   ]
+  },
+  {
+   "task_id": "strat_0041",
+   "tokens": [
+    "btn0"
+   ]
+  },
+  {
+   "task_id": "strat_0048",
+   "tokens": [
+    "btn1"
+   ]
+  },
+  {
+   "task_id": "strat_0048",
+   "tokens": [
+    "btn1"
+   ]
+  },
+  {
+   "task_id": "strat_0048",
+   "tokens": [
+    "btn1"
+   ]
+  },
+  {
+   "task_id": "strat_0048",
+   "tokens": [
+    "btn1"
+   ]
+  },
+  {
+   "task_id": "strat_0048",
+   "tokens": [
+    "btn1"
+   ]
+  },
+  {
+   "task_id": "strat_0059",
+   "tokens": [
+    "btn0"
+   ]
+  },
+  {
+   "task_id": "strat_0059",
+   "tokens": [
+    "btn0"
+   ]
+  },
+  {
+   "task_id": "strat_0059",
+   "tokens": [
+    "btn0"
+   ]
+  },
+  {
+   "task_id": "strat_0005",
+   "tokens": [
+    "btn1"
+   ]
+  },
+  {
+   "task_id": "strat_0005",
+   "tokens": [
+    "btn1"
+   ]
+  },
+  {
+   "task_id": "strat_0005",
+   "tokens": [
+    "btn1"
+   ]
+  },
+  {
+   "task_id": "strat_0012",
+   "tokens": [
+    "btn1"
+   ]
+  },
+  {
+   "task_id": "strat_0012",
+   "tokens": [
+    "btn1"
+   ]
+  },
+  {
+   "task_id": "strat_0012",
+   "tokens": [
+    "btn1"
+   ]
+  },
+  {
+   "task_id": "strat_0023",
+   "tokens": [
+    "btn0"
+   ]
+  },
+  {
+   "task_id": "strat_0023",
+   "tokens": [
+    "btn0"
+   ]
+  },
+  {
+   "task_id": "strat_0023",
+   "tokens": [
+    "btn0"
+   ]
+  },
+  {
+   "task_id": "strat_0030",
+   "tokens": [
+    "btn1"
+   ]
+  },
+  {
+   "task_id": "strat_0030",
+   "tokens": [
+    "btn1"
+   ]
+  },
+  {
+   "task_id": "strat_0030",
+   "tokens": [
+    "btn1"
+   ]
+  },
+  {
+   "task_id": "strat_0041",
+   "tokens": [
+    "btn0"
+   ]
+  },
+  {
+   "task_id": "strat_0041",
+   "tokens": [
+    "btn0"
+   ]
+  },
+  {
+   "task_id": "strat_0041",
+   "tokens": [
+    "btn0"
+   ]
+  },
+  {
+   "task_id": "strat_0048",
+   "tokens": [
+    "btn1"
+   ]
+  },
+  {
+   "task_id": "strat_0048",
+   "tokens": [
+    "btn1"
+   ]
+  },
+  {
+   "task_id": "strat_0048",
+   "tokens": [
+    "btn1"
+   ]
+  },
+  {
+   "task_id": "strat_0048",
+   "tokens": [
+    "btn1"
+   ]
+  },
+  {
+   "task_id": "strat_0048",
+   "tokens": [
+    "btn1"
+   ]
+  },
+  {
+   "task_id": "strat_0059",
+   "tokens": [
+    "btn0"
+   ]
+  },
+  {
+   "task_id": "strat_0059",
+   "tokens": [
+    "btn0"
+   ]
+  },
+  {
+   "task_id": "strat_0059",
+   "tokens": [
+    "btn0"
+   ]
+  },
+  {
+   "task_id": "strat_0005",
+   "tokens": [
+    "btn1"
+   ]
+  },
+  {
+   "task_id": "strat_0005",
+   "tokens": [
+    "btn1"
+   ]
+  },
+  {
+   "task_id": "strat_0005",
+   "tokens": [
+    "btn1"
+   ]
+  },
+  {
+   "task_id": "strat_0012",
+   "tokens": [
+    "btn1"
+   ]
+  },
+  {
+   "task_id": "strat_0012",
+   "tokens": [
+    "btn1"
+   ]
+  },
+  {
+   "task_id": "strat_0012",
+   "tokens": [
+    "btn1"
+   ]
+  },
+  {
+   "task_id": "strat_0012",
+   "tokens": [
+    "btn1"
+   ]
+  },
+  {
+   "task_id": "strat_0012",
+   "tokens": [
+    "btn1"
+   ]
+  },
+  {
+   "task_id": "strat_0012",
+   "tokens": [
+    "btn1"
+   ]
+  },
+  {
+   "task_id": "strat_0023",
+   "tokens": [
+    "btn0"
+   ]
+  },
+  {
+   "task_id": "strat_0023",
+   "tokens": [
+    "btn0"
+   ]
+  },
+  {
+   "task_id": "strat_0023",
+   "tokens": [
+    "btn0"
+   ]
+  },
+  {
+   "task_id": "strat_0030",
+   "tokens": [
+    "btn1"
+   ]
+  },
+  {
+   "task_id": "strat_0030",
+   "tokens": [
+    "btn1"
+   ]
+  },
+  {
+   "task_id": "strat_0030",
+   "tokens": [
+    "btn1"
+   ]
+  },
+  {
+   "task_id": "strat_0030",
+   "tokens": [
+    "btn1"
+   ]
+  },
+  {
+   "task_id": "strat_0041",
+   "tokens": [
+    "btn0"
+   ]
+  },
+  {
+   "task_id": "strat_0041",
+   "tokens": [
+    "btn0"
+   ]
+  },
+  {
+   "task_id": "strat_0041",
+   "tokens": [
+    "btn0"
+   ]
+  },
+  {
+   "task_id": "strat_0048",
+   "tokens": [
+    "btn1"
+   ]
+  },
+  {
+   "task_id": "strat_0048",
+   "tokens": [
+    "btn1"
+   ]
+  },
+  {
+   "task_id": "strat_0048",
+   "tokens": [
+    "btn1"
+   ]
+  },
+  {
+   "task_id": "strat_0059",
+   "tokens": [
+    "btn0"
+   ]
+  },
+  {
+   "task_id": "strat_0059",
+   "tokens": [
+    "btn0"
+   ]
+  },
+  {
+   "task_id": "strat_0059",
+   "tokens": [
+    "btn0"
+   ]
+  }
+ ]
+}

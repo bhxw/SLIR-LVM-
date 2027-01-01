@@ -1,0 +1,29 @@
+{
+ "dll": "E:\\Desktop\\thesis\\trustlogic\\runtime_c\\host\\safevm.dll",
+ "splits": {
+  "strategy_eval": {
+   "scenes": 540,
+   "final_judged": 481,
+   "final_agree": 481,
+   "first_attempt_judged": 538,
+   "first_agree": 538,
+   "final_mismatches": [],
+   "first_mismatches": [],
+   "dll_rejects": 0,
+   "final_agreement_pct": 100.0,
+   "first_attempt_agreement_pct": 100.0
+  },
+  "holdout": {
+   "scenes": 360,
+   "final_judged": 324,
+   "final_agree": 324,
+   "first_attempt_judged": 340,
+   "first_agree": 340,
+   "final_mismatches": [],
+   "first_mismatches": [],
+   "dll_rejects": 0,
+   "final_agreement_pct": 100.0,
+   "first_attempt_agreement_pct": 100.0
+  }
+ }
+}

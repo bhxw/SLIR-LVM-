@@ -1,0 +1,9 @@
+E:\Desktop\thesis\trustlogic\runtime_c\src\crypto_mini.c:58:13:sha256_compress	336	static
+E:\Desktop\thesis\trustlogic\runtime_c\src\crypto_mini.c:112:13:sha256_init	0	static
+E:\Desktop\thesis\trustlogic\runtime_c\src\crypto_mini.c:127:13:sha256_update.part.0	24	static
+E:\Desktop\thesis\trustlogic\runtime_c\src\crypto_mini.c:127:13:sha256_update	0	static
+E:\Desktop\thesis\trustlogic\runtime_c\src\crypto_mini.c:157:13:sha256_final	16	static
+E:\Desktop\thesis\trustlogic\runtime_c\src\crypto_mini.c:187:6:sha256_digest	128	static
+E:\Desktop\thesis\trustlogic\runtime_c\src\crypto_mini.c:201:6:hmac_sha256	232	static
+E:\Desktop\thesis\trustlogic\runtime_c\src\crypto_mini.c:245:10:crc32_ieee	12	static
+E:\Desktop\thesis\trustlogic\runtime_c\src\crypto_mini.c:264:5:const_time_eq	16	static

@@ -1,0 +1,59 @@
+{
+  "successes": 5,
+  "attempts": 5,
+  "success_rate": 1.0,
+  "runs": [
+    {
+      "rep": 1,
+      "status": 0,
+      "boot_check_ms": 69,
+      "upload_ms": 5063.4,
+      "flash_total_ms": 10992,
+      "wall_s": 16.45,
+      "write_ms": 4554,
+      "verify_ms": 3926
+    },
+    {
+      "rep": 2,
+      "status": 0,
+      "boot_check_ms": 69,
+      "upload_ms": 5242.4,
+      "flash_total_ms": 10991,
+      "wall_s": 16.64,
+      "write_ms": 4554,
+      "verify_ms": 3926
+    },
+    {
+      "rep": 3,
+      "status": 0,
+      "boot_check_ms": 69,
+      "upload_ms": 5243.9,
+      "flash_total_ms": 10992,
+      "wall_s": 16.63,
+      "write_ms": 4554,
+      "verify_ms": 3926
+    },
+    {
+      "rep": 4,
+      "status": 0,
+      "boot_check_ms": 69,
+      "upload_ms": 5246.0,
+      "flash_total_ms": 10994,
+      "wall_s": 16.63,
+      "write_ms": 4554,
+      "verify_ms": 3927
+    },
+    {
+      "rep": 5,
+      "status": 0,
+      "boot_check_ms": 69,
+      "upload_ms": 5252.1,
+      "flash_total_ms": 10996,
+      "wall_s": 16.63,
+      "write_ms": 4554,
+      "verify_ms": 3926
+    }
+  ],
+  "wall_s_mean": 16.6,
+  "upload_ms_mean": 5209.6
+}

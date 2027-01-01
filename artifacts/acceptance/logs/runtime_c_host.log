@@ -1,0 +1,12 @@
+# step: runtime_c_host
+# group: B  SafeVM/Safety 宿主测试（70 用例）
+# command: [python] runtime_c/host/test_host.py --json
+# status: pass  exit=0  elapsed=2.67s
+# notes: unittest: 70/70 passed, failures=0（含 DLL 强制重建）
+
+## stdout
+{"tests_total": 70, "tests_passed": 70, "failures": 0, "errors": 0, "skipped": 0, "elapsed_s": 0.42, "detail": {"crc_random_buffers": 1000, "sha_vectors": 213, "hmac_matrix_cases": 88, "safety_random_sequences": 5000, "safety_random_ticks": 17664, "differential_programs": 1200, "differential_frames": 3600, "differential_faulting_programs": 43}}
+
+
+## stderr
+

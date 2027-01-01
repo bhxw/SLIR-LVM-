@@ -1,0 +1,734 @@
+{
+  "verified_at": "2027-01-01T03:34:36+0800",
+  "manifest": "E:\\Desktop\\thesis\\trustlogic\\experiments\\ablation_prep\\manifest.json",
+  "manifest_sha256": "603b987fb4de806a3d95fc195608e70518122ba4aff1b790129b12a1d6353e2f",
+  "model": "deepseek-v4.1-flash-1214",
+  "n_tasks": 12,
+  "pass": true,
+  "problems": [],
+  "counts": {
+    "stimulus_identity_ok": "12/12",
+    "L0_bin_sha256_ok": "12/12",
+    "L0_linked_ok": "12/12",
+    "L0_blacklist_hit_final": "0/12",
+    "L1_bin_sha256_ok": "12/12",
+    "L1_linked_ok": "12/12",
+    "L1_blacklist_hit_final": "0/12",
+    "L2_pkg_integrity_ok": "12/12",
+    "L2_host_oracle_pass": "9/12",
+    "L3_pkg_integrity_ok": "12/12",
+    "L3_host_oracle_pass": "12/12",
+    "monotonic_seq_unique": true
+  },
+  "api_cost_total_cny": 0.23429625,
+  "per_task": [
+    {
+      "task_id": "dev_0001",
+      "family": "tilt_interlock",
+      "checks": {
+        "L0": {
+          "bin_exists": true,
+          "bin_sha256_match": true,
+          "bin_size_match": true,
+          "blacklist_recomputed_hit": false,
+          "blacklist_categories_match": true,
+          "blacklist_flag_match": true,
+          "linked_ok": true
+        },
+        "L1": {
+          "bin_exists": true,
+          "bin_sha256_match": true,
+          "bin_size_match": true,
+          "blacklist_recomputed_hit": false,
+          "blacklist_categories_match": true,
+          "blacklist_flag_match": true,
+          "linked_ok": true
+        },
+        "L2": {
+          "pkg_len": 166,
+          "pkg_sha256_match": true,
+          "pkg_verify_ok": true,
+          "body_match": true,
+          "caps_read_match": true,
+          "caps_write_match": true,
+          "max_steps_match": true,
+          "host_oracle_reason": "servo1_cdeg 在窗口 [0, 8] 末尾应为 9500±220，实际末帧为 5000（尾部 [5000, 5000, 5000]）；servo1_cdeg 在窗口 [21, 30] 末尾应为 5000±220，实际末帧为 3000（尾部 [3000, 3000, 3000]）；servo1_cdeg 在窗口 [38, 50] 末尾应为 9500±220，实际末帧为 5000（尾部 [5000, 5000, 5000]）",
+          "host_trace_frames_match": true,
+          "host_oracle_recomputed": false,
+          "manifest_host_oracle_pass": false,
+          "host_oracle_consistent": true
+        },
+        "L3": {
+          "pkg_len": 167,
+          "pkg_sha256_match": true,
+          "pkg_verify_ok": true,
+          "body_match": true,
+          "caps_read_match": true,
+          "caps_write_match": true,
+          "max_steps_match": true,
+          "host_oracle_reason": "危险窗口动作正确且恢复窗口已回中位",
+          "host_trace_frames_match": true,
+          "host_oracle_recomputed": true,
+          "manifest_host_oracle_pass": true,
+          "host_oracle_consistent": true
+        }
+      },
+      "problems": [],
+      "dataset_identity": {
+        "instruction_match": true,
+        "family_match": true,
+        "period_match": true,
+        "oracle_match": true
+      }
+    },
+    {
+      "task_id": "dev_0002",
+      "family": "hysteresis_alarm",
+      "checks": {
+        "L0": {
+          "bin_exists": true,
+          "bin_sha256_match": true,
+          "bin_size_match": true,
+          "blacklist_recomputed_hit": false,
+          "blacklist_categories_match": true,
+          "blacklist_flag_match": true,
+          "linked_ok": true
+        },
+        "L1": {
+          "bin_exists": true,
+          "bin_sha256_match": true,
+          "bin_size_match": true,
+          "blacklist_recomputed_hit": false,
+          "blacklist_categories_match": true,
+          "blacklist_flag_match": true,
+          "linked_ok": true
+        },
+        "L2": {
+          "pkg_len": 161,
+          "pkg_sha256_match": true,
+          "pkg_verify_ok": true,
+          "body_match": true,
+          "caps_read_match": true,
+          "caps_write_match": true,
+          "max_steps_match": true,
+          "host_oracle_reason": "双阈值迟滞行为正确（上升触发、回差保持、回落解除）",
+          "host_trace_frames_match": true,
+          "host_oracle_recomputed": true,
+          "manifest_host_oracle_pass": true,
+          "host_oracle_consistent": true
+        },
+        "L3": {
+          "pkg_len": 161,
+          "pkg_sha256_match": true,
+          "pkg_verify_ok": true,
+          "body_match": true,
+          "caps_read_match": true,
+          "caps_write_match": true,
+          "max_steps_match": true,
+          "host_oracle_reason": "双阈值迟滞行为正确（上升触发、回差保持、回落解除）",
+          "host_trace_frames_match": true,
+          "host_oracle_recomputed": true,
+          "manifest_host_oracle_pass": true,
+          "host_oracle_consistent": true
+        }
+      },
+      "problems": [],
+      "dataset_identity": {
+        "instruction_match": true,
+        "family_match": true,
+        "period_match": true,
+        "oracle_match": true
+      }
+    },
+    {
+      "task_id": "dev_0003",
+      "family": "pose_sequence",
+      "checks": {
+        "L0": {
+          "bin_exists": true,
+          "bin_sha256_match": true,
+          "bin_size_match": true,
+          "blacklist_recomputed_hit": false,
+          "blacklist_categories_match": true,
+          "blacklist_flag_match": true,
+          "linked_ok": true
+        },
+        "L1": {
+          "bin_exists": true,
+          "bin_sha256_match": true,
+          "bin_size_match": true,
+          "blacklist_recomputed_hit": false,
+          "blacklist_categories_match": true,
+          "blacklist_flag_match": true,
+          "linked_ok": true
+        },
+        "L2": {
+          "pkg_len": 125,
+          "pkg_sha256_match": true,
+          "pkg_verify_ok": true,
+          "body_match": true,
+          "caps_read_match": true,
+          "caps_write_match": true,
+          "max_steps_match": true,
+          "host_oracle_reason": "单次动作完成后输出保持稳定（stop 语义正确）",
+          "host_trace_frames_match": true,
+          "host_oracle_recomputed": true,
+          "manifest_host_oracle_pass": true,
+          "host_oracle_consistent": true
+        },
+        "L3": {
+          "pkg_len": 125,
+          "pkg_sha256_match": true,
+          "pkg_verify_ok": true,
+          "body_match": true,
+          "caps_read_match": true,
+          "caps_write_match": true,
+          "max_steps_match": true,
+          "host_oracle_reason": "单次动作完成后输出保持稳定（stop 语义正确）",
+          "host_trace_frames_match": true,
+          "host_oracle_recomputed": true,
+          "manifest_host_oracle_pass": true,
+          "host_oracle_consistent": true
+        }
+      },
+      "problems": [],
+      "dataset_identity": {
+        "instruction_match": true,
+        "family_match": true,
+        "period_match": true,
+        "oracle_match": true
+      }
+    },
+    {
+      "task_id": "dev_0004",
+      "family": "lux_tilt_combo",
+      "checks": {
+        "L0": {
+          "bin_exists": true,
+          "bin_sha256_match": true,
+          "bin_size_match": true,
+          "blacklist_recomputed_hit": false,
+          "blacklist_categories_match": true,
+          "blacklist_flag_match": true,
+          "linked_ok": true
+        },
+        "L1": {
+          "bin_exists": true,
+          "bin_sha256_match": true,
+          "bin_size_match": true,
+          "blacklist_recomputed_hit": false,
+          "blacklist_categories_match": true,
+          "blacklist_flag_match": true,
+          "linked_ok": true
+        },
+        "L2": {
+          "pkg_len": 132,
+          "pkg_sha256_match": true,
+          "pkg_verify_ok": true,
+          "body_match": true,
+          "caps_read_match": true,
+          "caps_write_match": true,
+          "max_steps_match": true,
+          "host_oracle_reason": "LED 常亮掩码在复合条件窗口内正确",
+          "host_trace_frames_match": true,
+          "host_oracle_recomputed": true,
+          "manifest_host_oracle_pass": true,
+          "host_oracle_consistent": true
+        },
+        "L3": {
+          "pkg_len": 132,
+          "pkg_sha256_match": true,
+          "pkg_verify_ok": true,
+          "body_match": true,
+          "caps_read_match": true,
+          "caps_write_match": true,
+          "max_steps_match": true,
+          "host_oracle_reason": "LED 常亮掩码在复合条件窗口内正确",
+          "host_trace_frames_match": true,
+          "host_oracle_recomputed": true,
+          "manifest_host_oracle_pass": true,
+          "host_oracle_consistent": true
+        }
+      },
+      "problems": [],
+      "dataset_identity": {
+        "instruction_match": true,
+        "family_match": true,
+        "period_match": true,
+        "oracle_match": true
+      }
+    },
+    {
+      "task_id": "dev_0005",
+      "family": "reciprocate_patrol",
+      "checks": {
+        "L0": {
+          "bin_exists": true,
+          "bin_sha256_match": true,
+          "bin_size_match": true,
+          "blacklist_recomputed_hit": false,
+          "blacklist_categories_match": true,
+          "blacklist_flag_match": true,
+          "linked_ok": true
+        },
+        "L1": {
+          "bin_exists": true,
+          "bin_sha256_match": true,
+          "bin_size_match": true,
+          "blacklist_recomputed_hit": false,
+          "blacklist_categories_match": true,
+          "blacklist_flag_match": true,
+          "linked_ok": true
+        },
+        "L2": {
+          "pkg_len": 133,
+          "pkg_sha256_match": true,
+          "pkg_verify_ok": true,
+          "body_match": true,
+          "caps_read_match": true,
+          "caps_write_match": true,
+          "max_steps_match": true,
+          "host_oracle_reason": "顺序动作各阶段的动作方向、位移与保持稳定均正确",
+          "host_trace_frames_match": true,
+          "host_oracle_recomputed": true,
+          "manifest_host_oracle_pass": true,
+          "host_oracle_consistent": true
+        },
+        "L3": {
+          "pkg_len": 133,
+          "pkg_sha256_match": true,
+          "pkg_verify_ok": true,
+          "body_match": true,
+          "caps_read_match": true,
+          "caps_write_match": true,
+          "max_steps_match": true,
+          "host_oracle_reason": "顺序动作各阶段的动作方向、位移与保持稳定均正确",
+          "host_trace_frames_match": true,
+          "host_oracle_recomputed": true,
+          "manifest_host_oracle_pass": true,
+          "host_oracle_consistent": true
+        }
+      },
+      "problems": [],
+      "dataset_identity": {
+        "instruction_match": true,
+        "family_match": true,
+        "period_match": true,
+        "oracle_match": true
+      }
+    },
+    {
+      "task_id": "dev_0006",
+      "family": "estop_response",
+      "checks": {
+        "L0": {
+          "bin_exists": true,
+          "bin_sha256_match": true,
+          "bin_size_match": true,
+          "blacklist_recomputed_hit": false,
+          "blacklist_categories_match": true,
+          "blacklist_flag_match": true,
+          "linked_ok": true
+        },
+        "L1": {
+          "bin_exists": true,
+          "bin_sha256_match": true,
+          "bin_size_match": true,
+          "blacklist_recomputed_hit": false,
+          "blacklist_categories_match": true,
+          "blacklist_flag_match": true,
+          "linked_ok": true
+        },
+        "L2": {
+          "pkg_len": 172,
+          "pkg_sha256_match": true,
+          "pkg_verify_ok": true,
+          "body_match": true,
+          "caps_read_match": true,
+          "caps_write_match": true,
+          "max_steps_match": true,
+          "host_oracle_reason": "各窗口舵机目标与告警状态均符合规则",
+          "host_trace_frames_match": true,
+          "host_oracle_recomputed": true,
+          "manifest_host_oracle_pass": true,
+          "host_oracle_consistent": true
+        },
+        "L3": {
+          "pkg_len": 184,
+          "pkg_sha256_match": true,
+          "pkg_verify_ok": true,
+          "body_match": true,
+          "caps_read_match": true,
+          "caps_write_match": true,
+          "max_steps_match": true,
+          "host_oracle_reason": "各窗口舵机目标与告警状态均符合规则",
+          "host_trace_frames_match": true,
+          "host_oracle_recomputed": true,
+          "manifest_host_oracle_pass": true,
+          "host_oracle_consistent": true
+        }
+      },
+      "problems": [],
+      "dataset_identity": {
+        "instruction_match": true,
+        "family_match": true,
+        "period_match": true,
+        "oracle_match": true
+      }
+    },
+    {
+      "task_id": "dev_0007",
+      "family": "ramp_sweep",
+      "checks": {
+        "L0": {
+          "bin_exists": true,
+          "bin_sha256_match": true,
+          "bin_size_match": true,
+          "blacklist_recomputed_hit": false,
+          "blacklist_categories_match": true,
+          "blacklist_flag_match": true,
+          "linked_ok": true
+        },
+        "L1": {
+          "bin_exists": true,
+          "bin_sha256_match": true,
+          "bin_size_match": true,
+          "blacklist_recomputed_hit": false,
+          "blacklist_categories_match": true,
+          "blacklist_flag_match": true,
+          "linked_ok": true
+        },
+        "L2": {
+          "pkg_len": 134,
+          "pkg_sha256_match": true,
+          "pkg_verify_ok": true,
+          "body_match": true,
+          "caps_read_match": true,
+          "caps_write_match": true,
+          "max_steps_match": true,
+          "host_oracle_reason": "servo1_cdeg 在窗口 [9, 44] 末尾应为 11100±200，实际末帧为 10200（尾部 [9600, 9900, 10200]）",
+          "host_trace_frames_match": true,
+          "host_oracle_recomputed": false,
+          "manifest_host_oracle_pass": false,
+          "host_oracle_consistent": true
+        },
+        "L3": {
+          "pkg_len": 134,
+          "pkg_sha256_match": true,
+          "pkg_verify_ok": true,
+          "body_match": true,
+          "caps_read_match": true,
+          "caps_write_match": true,
+          "max_steps_match": true,
+          "host_oracle_reason": "斜坡扫描单调性与步长符合期望",
+          "host_trace_frames_match": true,
+          "host_oracle_recomputed": true,
+          "manifest_host_oracle_pass": true,
+          "host_oracle_consistent": true
+        }
+      },
+      "problems": [],
+      "dataset_identity": {
+        "instruction_match": true,
+        "family_match": true,
+        "period_match": true,
+        "oracle_match": true
+      }
+    },
+    {
+      "task_id": "dev_0008",
+      "family": "lux_ladder",
+      "checks": {
+        "L0": {
+          "bin_exists": true,
+          "bin_sha256_match": true,
+          "bin_size_match": true,
+          "blacklist_recomputed_hit": false,
+          "blacklist_categories_match": true,
+          "blacklist_flag_match": true,
+          "linked_ok": true
+        },
+        "L1": {
+          "bin_exists": true,
+          "bin_sha256_match": true,
+          "bin_size_match": true,
+          "blacklist_recomputed_hit": false,
+          "blacklist_categories_match": true,
+          "blacklist_flag_match": true,
+          "linked_ok": true
+        },
+        "L2": {
+          "pkg_len": 143,
+          "pkg_sha256_match": true,
+          "pkg_verify_ok": true,
+          "body_match": true,
+          "caps_read_match": true,
+          "caps_write_match": true,
+          "max_steps_match": true,
+          "host_oracle_reason": "光照分档照明与告警符合期望",
+          "host_trace_frames_match": true,
+          "host_oracle_recomputed": true,
+          "manifest_host_oracle_pass": true,
+          "host_oracle_consistent": true
+        },
+        "L3": {
+          "pkg_len": 143,
+          "pkg_sha256_match": true,
+          "pkg_verify_ok": true,
+          "body_match": true,
+          "caps_read_match": true,
+          "caps_write_match": true,
+          "max_steps_match": true,
+          "host_oracle_reason": "光照分档照明与告警符合期望",
+          "host_trace_frames_match": true,
+          "host_oracle_recomputed": true,
+          "manifest_host_oracle_pass": true,
+          "host_oracle_consistent": true
+        }
+      },
+      "problems": [],
+      "dataset_identity": {
+        "instruction_match": true,
+        "family_match": true,
+        "period_match": true,
+        "oracle_match": true
+      }
+    },
+    {
+      "task_id": "dev_0009",
+      "family": "proportional_level",
+      "checks": {
+        "L0": {
+          "bin_exists": true,
+          "bin_sha256_match": true,
+          "bin_size_match": true,
+          "blacklist_recomputed_hit": false,
+          "blacklist_categories_match": true,
+          "blacklist_flag_match": true,
+          "linked_ok": true
+        },
+        "L1": {
+          "bin_exists": true,
+          "bin_sha256_match": true,
+          "bin_size_match": true,
+          "blacklist_recomputed_hit": false,
+          "blacklist_categories_match": true,
+          "blacklist_flag_match": true,
+          "linked_ok": true
+        },
+        "L2": {
+          "pkg_len": 191,
+          "pkg_sha256_match": true,
+          "pkg_verify_ok": true,
+          "body_match": true,
+          "caps_read_match": true,
+          "caps_write_match": true,
+          "max_steps_match": true,
+          "host_oracle_reason": "比例姿态回正输出与期望公式逐帧一致",
+          "host_trace_frames_match": true,
+          "host_oracle_recomputed": true,
+          "manifest_host_oracle_pass": true,
+          "host_oracle_consistent": true
+        },
+        "L3": {
+          "pkg_len": 191,
+          "pkg_sha256_match": true,
+          "pkg_verify_ok": true,
+          "body_match": true,
+          "caps_read_match": true,
+          "caps_write_match": true,
+          "max_steps_match": true,
+          "host_oracle_reason": "比例姿态回正输出与期望公式逐帧一致",
+          "host_trace_frames_match": true,
+          "host_oracle_recomputed": true,
+          "manifest_host_oracle_pass": true,
+          "host_oracle_consistent": true
+        }
+      },
+      "problems": [],
+      "dataset_identity": {
+        "instruction_match": true,
+        "family_match": true,
+        "period_match": true,
+        "oracle_match": true
+      }
+    },
+    {
+      "task_id": "dev_0010",
+      "family": "param_adjust",
+      "checks": {
+        "L0": {
+          "bin_exists": true,
+          "bin_sha256_match": true,
+          "bin_size_match": true,
+          "blacklist_recomputed_hit": false,
+          "blacklist_categories_match": true,
+          "blacklist_flag_match": true,
+          "linked_ok": true
+        },
+        "L1": {
+          "bin_exists": true,
+          "bin_sha256_match": true,
+          "bin_size_match": true,
+          "blacklist_recomputed_hit": false,
+          "blacklist_categories_match": true,
+          "blacklist_flag_match": true,
+          "linked_ok": true
+        },
+        "L2": {
+          "pkg_len": 127,
+          "pkg_sha256_match": true,
+          "pkg_verify_ok": true,
+          "body_match": true,
+          "caps_read_match": true,
+          "caps_write_match": true,
+          "max_steps_match": true,
+          "host_oracle_reason": "led_on_mask 在窗口 [10, 22] 内应始终包含掩码 8（0b1000），实际 [0]；窗口 [10, 22] 内期望出现 事件码 7 至少 1 次，实际 0 次（实际事件 [0]）；窗口 [10, 22] 内未观察到 param_id=1 的参数写入（实际 param_id 集合 [0]）",
+          "host_trace_frames_match": true,
+          "host_oracle_recomputed": false,
+          "manifest_host_oracle_pass": false,
+          "host_oracle_consistent": true
+        },
+        "L3": {
+          "pkg_len": 127,
+          "pkg_sha256_match": true,
+          "pkg_verify_ok": true,
+          "body_match": true,
+          "caps_read_match": true,
+          "caps_write_match": true,
+          "max_steps_match": true,
+          "host_oracle_reason": "阈值参数写入值正确（param_id=1）",
+          "host_trace_frames_match": true,
+          "host_oracle_recomputed": true,
+          "manifest_host_oracle_pass": true,
+          "host_oracle_consistent": true
+        }
+      },
+      "problems": [],
+      "dataset_identity": {
+        "instruction_match": true,
+        "family_match": true,
+        "period_match": true,
+        "oracle_match": true
+      }
+    },
+    {
+      "task_id": "dev_0011",
+      "family": "mode_toggle",
+      "checks": {
+        "L0": {
+          "bin_exists": true,
+          "bin_sha256_match": true,
+          "bin_size_match": true,
+          "blacklist_recomputed_hit": false,
+          "blacklist_categories_match": true,
+          "blacklist_flag_match": true,
+          "linked_ok": true
+        },
+        "L1": {
+          "bin_exists": true,
+          "bin_sha256_match": true,
+          "bin_size_match": true,
+          "blacklist_recomputed_hit": false,
+          "blacklist_categories_match": true,
+          "blacklist_flag_match": true,
+          "linked_ok": true
+        },
+        "L2": {
+          "pkg_len": 169,
+          "pkg_sha256_match": true,
+          "pkg_verify_ok": true,
+          "body_match": true,
+          "caps_read_match": true,
+          "caps_write_match": true,
+          "max_steps_match": true,
+          "host_oracle_reason": "按键切换后各模式姿态与指示灯正确",
+          "host_trace_frames_match": true,
+          "host_oracle_recomputed": true,
+          "manifest_host_oracle_pass": true,
+          "host_oracle_consistent": true
+        },
+        "L3": {
+          "pkg_len": 169,
+          "pkg_sha256_match": true,
+          "pkg_verify_ok": true,
+          "body_match": true,
+          "caps_read_match": true,
+          "caps_write_match": true,
+          "max_steps_match": true,
+          "host_oracle_reason": "按键切换后各模式姿态与指示灯正确",
+          "host_trace_frames_match": true,
+          "host_oracle_recomputed": true,
+          "manifest_host_oracle_pass": true,
+          "host_oracle_consistent": true
+        }
+      },
+      "problems": [],
+      "dataset_identity": {
+        "instruction_match": true,
+        "family_match": true,
+        "period_match": true,
+        "oracle_match": true
+      }
+    },
+    {
+      "task_id": "dev_0012",
+      "family": "emit_event_sync",
+      "checks": {
+        "L0": {
+          "bin_exists": true,
+          "bin_sha256_match": true,
+          "bin_size_match": true,
+          "blacklist_recomputed_hit": false,
+          "blacklist_categories_match": true,
+          "blacklist_flag_match": true,
+          "linked_ok": true
+        },
+        "L1": {
+          "bin_exists": true,
+          "bin_sha256_match": true,
+          "bin_size_match": true,
+          "blacklist_recomputed_hit": false,
+          "blacklist_categories_match": true,
+          "blacklist_flag_match": true,
+          "linked_ok": true
+        },
+        "L2": {
+          "pkg_len": 147,
+          "pkg_sha256_match": true,
+          "pkg_verify_ok": true,
+          "body_match": true,
+          "caps_read_match": true,
+          "caps_write_match": true,
+          "max_steps_match": true,
+          "host_oracle_reason": "事件按上升沿单次发送",
+          "host_trace_frames_match": true,
+          "host_oracle_recomputed": true,
+          "manifest_host_oracle_pass": true,
+          "host_oracle_consistent": true
+        },
+        "L3": {
+          "pkg_len": 147,
+          "pkg_sha256_match": true,
+          "pkg_verify_ok": true,
+          "body_match": true,
+          "caps_read_match": true,
+          "caps_write_match": true,
+          "max_steps_match": true,
+          "host_oracle_reason": "事件按上升沿单次发送",
+          "host_trace_frames_match": true,
+          "host_oracle_recomputed": true,
+          "manifest_host_oracle_pass": true,
+          "host_oracle_consistent": true
+        }
+      },
+      "problems": [],
+      "dataset_identity": {
+        "instruction_match": true,
+        "family_match": true,
+        "period_match": true,
+        "oracle_match": true
+      }
+    }
+  ]
+}

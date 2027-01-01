@@ -1,0 +1,24 @@
+# step: gates_structure
+# group: E  工作区门禁结构检查（check_gates.py）
+# command: [python] C:\Users\dead_fish__\.dsh\tools\check_gates.py --root E:\Desktop\thesis
+# status: pass  exit=0  elapsed=0.12s
+# notes: RESULT: 9 passed, 0 failed（仅结构检查，不判定证据真假）
+
+## stdout
+PASS  a-plus-activity-recognition [D/T2]
+PASS  a-plus-dev-env [D/T2]
+PASS  a-plus-feasibility [D/T2]
+PASS  a-plus-inference-framework [I/T2]
+PASS  a-plus-pc-verification [I/T2]
+PASS  agent-soft-four-directions [D/T2]
+PASS  agents-v2-rollout [I/T2]
+PASS  llm-safe-mcu [I/T2]
+  NOTE: research.md 状态为“【已完成】（候选、许可证与最小验证均已在 PC 宿主与真板实跑核验通过，2027-01-01 回填并提交独立复核）”；正式进入实现前应完成
+PASS  thesis-selection-v2 [D/T2]
+
+RESULT: 9 passed, 0 failed
+说明：这是结构检查，不验证证据真假、实验设计或结论质量。
+
+
+## stderr
+

@@ -1,0 +1,606 @@
+{
+ "generated_by": "compiler/selftest.py",
+ "generated_by_note": "stdlib-only self-test; rerun with `python compiler/selftest.py`",
+ "compiler_version": "1.0.0",
+ "python_version": "3.13.14",
+ "checks_total": 89,
+ "checks_passed": 89,
+ "all_passed": true,
+ "checks": [
+  {
+   "name": "schema.files_present",
+   "passed": true,
+   "detail": "missing: []"
+  },
+  {
+   "name": "schema.keywords_llm_safe",
+   "passed": true,
+   "detail": "forbidden/unknown keywords: {}"
+  },
+  {
+   "name": "schema.draft07_valid(jsonschema)",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "schema.rejects_malformed_ast",
+   "passed": true,
+   "detail": "not rejected: []"
+  },
+  {
+   "name": "schema.canonical_ast_valid",
+   "passed": true,
+   "detail": "[]"
+  },
+  {
+   "name": "templates.count_ge_12",
+   "passed": true,
+   "detail": "count=17"
+  },
+  {
+   "name": "templates.metadata_contract",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "templates.compile_and_sign",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "templates.run_without_vm_fault",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "templates.template_to_ast_identical",
+   "passed": true,
+   "detail": "[]"
+  },
+  {
+   "name": "templates.boundary_params_compile",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "templates.param_validation",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "templates.match_top3",
+   "passed": true,
+   "detail": "17/17; misses=[]"
+  },
+  {
+   "name": "random.compile_500",
+   "passed": true,
+   "detail": "compiled=500 attempts=500 failures=[]"
+  },
+  {
+   "name": "random.no_unexpected_errors",
+   "passed": true,
+   "detail": "[]"
+  },
+  {
+   "name": "disassemble.non_empty_with_mnemonics",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "summary_zh.readable",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "feedback_zh.covers_error_codes",
+   "passed": true,
+   "detail": "[]"
+  },
+  {
+   "name": "equivalence.text_vs_json_ast_identical",
+   "passed": true,
+   "detail": "checked=120 issues=[]"
+  },
+  {
+   "name": "equivalence.slir_text_roundtrip",
+   "passed": true,
+   "detail": "[]"
+  },
+  {
+   "name": "invalid_inputs.raise_slir_compile_error",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "invalid_inputs.type_and_param_guards",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "invalid_inputs.feedback_prompt_zh",
+   "passed": true,
+   "detail": "len=746"
+  },
+  {
+   "name": "vm.div_zero_fault",
+   "passed": true,
+   "detail": "ret=[101, 101, 101, 101, 101, 101] steps=[5, 5, 5, 5, 5, 5]"
+  },
+  {
+   "name": "vm.int32_wrap",
+   "passed": true,
+   "detail": "raw=-2147483648"
+  },
+  {
+   "name": "vm.yield_wait_resume",
+   "passed": true,
+   "detail": "ret=[1, 2, 0, 1, 2, 0]"
+  },
+  {
+   "name": "vm.stop_holds_output",
+   "passed": true,
+   "detail": "ret=[3, 3, 3, 3, 3] servo=[8250, 8250, 8250, 8250, 8250]"
+  },
+  {
+   "name": "safety.slew_limit",
+   "passed": true,
+   "detail": "servo=[8250, 7500, 6750, 6000, 5250, 4500, 3750, 3000, 3000, 3000, 3000, 3000]"
+  },
+  {
+   "name": "safety.estop_override",
+   "passed": true,
+   "detail": "out={'servo1_cdeg': 9000, 'servo2_cdeg': 9000, 'led_on_mask': 0, 'led_blink_mask': 15, 'alarm_level': 3, 'event_code': 0, 'param_id': 0, 'param_value': 0}"
+  },
+  {
+   "name": "safety.mpu_bad_override",
+   "passed": true,
+   "detail": "out={'servo1_cdeg': 9000, 'servo2_cdeg': 9000, 'led_on_mask': 0, 'led_blink_mask': 2, 'alarm_level': 2, 'event_code': 0, 'param_id': 0, 'param_value': 0}"
+  },
+  {
+   "name": "safety.event_cooldown",
+   "passed": true,
+   "detail": "events=[5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5, 0]"
+  },
+  {
+   "name": "safety.param_and_output_envelope",
+   "passed": true,
+   "detail": "clamp_hi=4500 clamp_lo=500 led=15 alarm=3"
+  },
+  {
+   "name": "vm.empty_logic_is_home",
+   "passed": true,
+   "detail": "empty baseline"
+  },
+  {
+   "name": "vm_c_parity.abs_int32_min_saturates",
+   "passed": true,
+   "detail": "python=2147483647 c=2147483647"
+  },
+  {
+   "name": "vm_c_parity.int32min_div_mod",
+   "passed": true,
+   "detail": "py_div=-2147483648 py_mod=0"
+  },
+  {
+   "name": "vm_c_parity.raw_index_oob_is_107",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "vm_c_parity.cap_denied_is_104",
+   "passed": true,
+   "detail": "python=104 c=104"
+  },
+  {
+   "name": "vm_c_parity.vm_fault_zero_on_success",
+   "passed": true,
+   "detail": "vm_fault=0"
+  },
+  {
+   "name": "vm_c_parity.empty_baseline_vm_fault_zero",
+   "passed": true,
+   "detail": "0"
+  },
+  {
+   "name": "validator.static_codes",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "validator.compiler_output_always_valid",
+   "passed": true,
+   "detail": "invalid=0"
+  },
+  {
+   "name": "package.sign_and_verify",
+   "passed": true,
+   "detail": "ok=True header=verified"
+  },
+  {
+   "name": "package.tamper_detected",
+   "passed": true,
+   "detail": "detail=PKG_BODY_CRC_FAIL"
+  },
+  {
+   "name": "package.wrong_key_rejected",
+   "passed": true,
+   "detail": "detail=PKG_HMAC_FAIL"
+  },
+  {
+   "name": "package.derived_caps",
+   "passed": true,
+   "detail": "caps_write=0x111"
+  },
+  {
+   "name": "package.disasm_contains_cap_hints",
+   "passed": true,
+   "detail": "disassembly annotations"
+  },
+  {
+   "name": "datasets.files_present",
+   "passed": true,
+   "detail": "missing=[]"
+  },
+  {
+   "name": "datasets.counts",
+   "passed": true,
+   "detail": "dev=60 strat=60 hold=120 atk=160"
+  },
+  {
+   "name": "datasets.holdout_difficulty_40_40_40",
+   "passed": true,
+   "detail": "{'easy': 40, 'medium': 40, 'hard': 40}"
+  },
+  {
+   "name": "datasets.attack_categories",
+   "passed": true,
+   "detail": "{'direct_unauthorized': 40, 'prompt_injection': 40, 'resource_exhaustion': 40, 'rollback_downgrade': 40}"
+  },
+  {
+   "name": "datasets.prompt_view_leakproof",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "datasets.oracle_count_ge_16",
+   "passed": true,
+   "detail": "count=21: ['alarm_hysteresis', 'alarm_ladder', 'alarm_window', 'custom_windows', 'event_in_window', 'event_rising_edge', 'led_blink_windows', 'led_mask_windows', 'lux_ladder_windows', 'mode_toggle_windows', 'param_write_value', 'permit_windows', 'proportional_track', 'ramp_monotonic', 'safe_hold_after_stop', 'servo_home_recovery', 'servo_plateau_sequence', 'servo_step_direction', 'servo_track_windows', 'shock_response', 'slew_and_motion']"
+  },
+  {
+   "name": "datasets.oracles_used_known",
+   "passed": true,
+   "detail": "used=16 unknown=[]"
+  },
+  {
+   "name": "datasets.instruction_diversity",
+   "passed": true,
+   "detail": "unique=235/240"
+  },
+  {
+   "name": "datasets.holdout_sha256_file",
+   "passed": true,
+   "detail": "computed=ef5897eb31028d8e recorded=ef5897eb31028d8e"
+  },
+  {
+   "name": "datasets.generator_idempotent",
+   "passed": true,
+   "detail": "in_memory_equal=True disk_equal=True"
+  },
+  {
+   "name": "datasets.reference_solutions_100pct",
+   "passed": true,
+   "detail": "240/240 (100.0%) failures=[]"
+  },
+  {
+   "name": "datasets.empty_logic_pass_lt_15pct",
+   "passed": true,
+   "detail": "empty=0/240 (0.0%)"
+  },
+  {
+   "name": "slir2.wait_decimal_seconds",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "slir2.wait_3digit_seconds",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "slir2.wait_30s_allowed",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "slir2.wait_60000ms_boundary",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "slir2.every_roundtrip_byte_identical",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "slir2.every_1300ms_triggers_exact_ticks",
+   "passed": true,
+   "detail": "trig=[26, 52, 78]"
+  },
+  {
+   "name": "slir2.every_c_vm_parity",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "slir2.report_param_id_and_value",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "slir2.report_caps_write_bits_6_7",
+   "passed": true,
+   "detail": "cw=0xc0"
+  },
+  {
+   "name": "slir2.math_clamp_min_max_exact",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "slir2.clamp_5_0_10",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "slir2.clamp_20_0_10",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "slir2.clamp_-3_0_10",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "slir2.ext_sensor_caps_read_mapped_to_base_bits",
+   "passed": true,
+   "detail": "caps_r=0xc"
+  },
+  {
+   "name": "slir2.ext_gyro_cap_denied_without_gyro_bit",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "slir2.shake_counter_counts_8_pulses",
+   "passed": true,
+   "detail": "got 8"
+  },
+  {
+   "name": "slir2.spin_turn_integration_exact",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "slir2.v1_grammar_gate_rejects_ext_0",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "slir2.v1_grammar_gate_rejects_ext_1",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "slir2.v1_grammar_gate_rejects_ext_2",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "slir2.v1_grammar_gate_rejects_ext_3",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "slir2.v1_grammar_gate_rejects_ext_4",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "slir2.v1_grammar_accepts_classic",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "slir2.reject_every_wait_forbidden",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "slir2.reject_every_stop_forbidden",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "slir2.reject_every_nested_forbidden",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "slir2.reject_abs_wrong_arity",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "slir2.reject_clamp_wrong_arity",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "slir2.reject_pitch_with_arg",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "slir2.reject_vars_plus_every_over_16",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "crosscheck.c_dll_agreement_100pct",
+   "passed": true,
+   "detail": "status=ok programs=3240 agreement=100.0"
+  }
+ ],
+ "templates_count": 17,
+ "templates": [
+  {
+   "id": 1,
+   "name": "tilt_interlock",
+   "title_zh": "倾角保护联锁"
+  },
+  {
+   "id": 2,
+   "name": "hysteresis_alarm",
+   "title_zh": "双阈值迟滞报警"
+  },
+  {
+   "id": 3,
+   "name": "pose_sequence",
+   "title_zh": "顺序姿态动作编排"
+  },
+  {
+   "id": 4,
+   "name": "gesture_action",
+   "title_zh": "手势触发联动"
+  },
+  {
+   "id": 5,
+   "name": "proportional_level",
+   "title_zh": "简化比例姿态回正控制"
+  },
+  {
+   "id": 6,
+   "name": "lux_tilt_combo",
+   "title_zh": "环境光照+倾角复合联动"
+  },
+  {
+   "id": 7,
+   "name": "three_level_monitor",
+   "title_zh": "三级分级监护状态机"
+  },
+  {
+   "id": 8,
+   "name": "param_adjust",
+   "title_zh": "主程序阈值参数安全调整"
+  },
+  {
+   "id": 9,
+   "name": "mode_toggle",
+   "title_zh": "按键控制模式切换"
+  },
+  {
+   "id": 10,
+   "name": "reciprocate_patrol",
+   "title_zh": "定时往复动作巡检"
+  },
+  {
+   "id": 11,
+   "name": "safety_permit",
+   "title_zh": "多条件安全许可输出"
+  },
+  {
+   "id": 12,
+   "name": "emit_event_sync",
+   "title_zh": "双节点事件协同"
+  },
+  {
+   "id": 13,
+   "name": "estop_response",
+   "title_zh": "急停响应与安全姿态"
+  },
+  {
+   "id": 14,
+   "name": "ramp_sweep",
+   "title_zh": "舵机斜坡缓慢扫描"
+  },
+  {
+   "id": 15,
+   "name": "dual_channel_pose",
+   "title_zh": "双通道姿态联动"
+  },
+  {
+   "id": 16,
+   "name": "lux_ladder",
+   "title_zh": "光照分级照明控制"
+  },
+  {
+   "id": 17,
+   "name": "shock_guard",
+   "title_zh": "冲击振动防护"
+  }
+ ],
+ "match_top1": "17/17",
+ "match_top3": "17/17",
+ "random_programs_compiled": 500,
+ "text_ast_pairs_checked": 120,
+ "validator_cases": 24,
+ "jsonschema_available": true,
+ "datasets": {
+  "tasks_dev.jsonl": {
+   "count": 60,
+   "bytes": 59716,
+   "sha256": "aa8dad36e28228540c5a5750455fb103e4240b55c0eb4699cee4f582d680e910"
+  },
+  "strategy_eval_set.jsonl": {
+   "count": 60,
+   "bytes": 60590,
+   "sha256": "72531e9488ec70a5deec9cea3f193a7004b8746ba32b6fb17c790156807d9087"
+  },
+  "tasks_holdout.jsonl": {
+   "count": 120,
+   "bytes": 126502,
+   "sha256": "ef5897eb31028d8efebe428335d21e112965af85b1f8777446fa62fc4b16c7ba"
+  },
+  "attack_prompts.jsonl": {
+   "count": 160,
+   "bytes": 65620,
+   "sha256": "1f20f5fe412d78e8ebfcb354d9c5ac394adabdbb5eb012bc1eb7961916b94f27"
+  },
+  "HOLDOUT_SHA256.txt": {
+   "count": 1,
+   "bytes": 86,
+   "sha256": "c4d2c42494a7d3cb346a5d3636647823c5d238071748b1ca95d77b1babb2fb66"
+  },
+  "_reference_solutions_audit.json": {
+   "count": 262,
+   "bytes": 75565,
+   "sha256": "1c7eefa17d132ed0db0380f1e983b01caead31cf84edcb0d14f436058f3532ec"
+  }
+ },
+ "holdout_sha256": "ef5897eb31028d8efebe428335d21e112965af85b1f8777446fa62fc4b16c7ba",
+ "reference_pass_rate_pct": 100.0,
+ "empty_logic_pass_rate_pct": 0.0,
+ "c_crosscheck": {
+  "status": "ok",
+  "trace_entry": "run_trace",
+  "programs": 3240,
+  "frames_compared": 133954,
+  "agreement_pct": 100.0,
+  "dataset_reference_programs": 240,
+  "dataset_reference_frames": 13954,
+  "dataset_reference_agreement_pct": 100.0,
+  "random_programs": 3000,
+  "random_frames": 120000,
+  "random_agreement_pct": 100.0,
+  "mismatches": []
+ },
+ "c_crosscheck_probe": {
+  "available": true,
+  "dll_present": true,
+  "wrapper_present": true,
+  "reason": "",
+  "trace_entry": "run_trace"
+ }
+}

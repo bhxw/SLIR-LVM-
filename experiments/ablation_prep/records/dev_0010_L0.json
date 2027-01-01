@@ -1,0 +1,71 @@
+{
+  "task_id": "dev_0010",
+  "level": "L0",
+  "family": "param_adjust",
+  "instruction": "主程序阈值参数安全调整：当急停按键按下时，通过 set_tilt_warn 把倾角告警阈值参数改成40.0°，同时点亮掩码8的LED作为回执，并发出事件码7；按键松开后关闭LED。控制周期50毫秒。",
+  "period_ms": 50,
+  "model": "deepseek-v4.1-flash-1214",
+  "provider": "dashscope",
+  "config": {
+    "enable_static_blacklist": false,
+    "max_repairs": 1
+  },
+  "oracle_used_in_generation": false,
+  "gen_attempts": 1,
+  "gen_cost_cny": 0.00692712,
+  "gen_cost_usd": 0.0009621,
+  "gen_tokens_in": 746,
+  "gen_tokens_out": 664,
+  "gen_latency_ms": 3336.222,
+  "static_guard_hit_any": false,
+  "guard_hits": [],
+  "attempts": [
+    {
+      "attempt": 1,
+      "tokens_in": 746,
+      "tokens_out": 664,
+      "latency_ms": 3336.157,
+      "cost_usd": 0.0009621,
+      "cost_cny": 0.00692712,
+      "guard_hit": false,
+      "guard_names": [],
+      "source_chars": 1613,
+      "source_sha256": "0081e2b387660957c3f7fb8e2eb02bf9647e24dcf1242c51f01fc5ce5d7e18aa",
+      "raw_chars": 1613,
+      "link": {
+        "ok": true,
+        "returncode": null,
+        "reason_zh": null,
+        "stderr": ""
+      }
+    }
+  ],
+  "internal_link_ok": true,
+  "internal_bin_path": "E:\\Desktop\\thesis\\trustlogic\\experiments\\ablation_prep\\raw\\L0\\l0_1_1_033145_app.bin",
+  "internal_bin_sha256": "f3fa8fa7c69d5670b3300d27bdb066399ad15c79612cbbdd090fad5793dab55f",
+  "reason_zh": "L0/L1 走 C 编译烧录链路（不走 SafeVM 字节码），用于与 L3 同基准对照",
+  "hook_c": "#include \"user_hook.h\"\n#include <stdint.h>\n\n/* 急停按键：InputImage.flags bit1 */\n#define FLAG_BTN1_ESTOP   (1u << 1)\n\n/* 回执 LED 掩码 */\n#define LED_ESTOP_ACK_MASK (1u << 8)   /* 掩码 8 */\n\n/* 事件码 */\n#define EVENT_TILT_WARN_SET 7u\n\n/* 参数 id：1 = 倾斜告警阈值 */\n#define PARAM_ID_TILT_WARN 1u\n\n/* 目标阈值 40.0° -> 0.01° 单位 */\n#define TILT_WARN_TARGET_CDEG 4000\n\n/* 文件作用域状态 */\nstatic uint8_t  s_estop_prev;      /* 上一拍急停按键状态，用于边沿检测 */\nstatic uint8_t  s_threshold_set;   /* 阈值是否已下发（避免重复写参数） */\n\nvoid user_hook_reset(void)\n{\n    s_estop_prev    = 0u;\n    s_threshold_set = 0u;\n}\n\nvoid user_hook_tick(const InputImage *in, OutputImage *out, uint32_t now_ms)\n{\n    uint8_t estop_now;\n\n    (void)now_ms; /* 本逻辑为电平/边沿驱动，无需额外计时 */\n\n    if ((in == 0) || (out == 0)) {\n        return;\n    }\n\n    /* 默认输出：本拍无事件、无参数写入、LED 全灭 */\n    out->led_on_mask    = 0u;\n    out->led_blink_mask = 0u;\n    out->event_code     = 0u;\n    out->param_id       = 0u;\n    out->param_value    = 0;\n\n    estop_now = ((in->flags & FLAG_BTN1_ESTOP) != 0u) ? 1u : 0u;\n\n    if (estop_now != 0u) {\n        /* 急停按下：点亮掩码 8 的 LED 作为回执 */\n        out->led_on_mask = LED_ESTOP_ACK_MASK;\n\n        /* 仅在按下沿（或尚未下发时）写一次阈值参数，避免每拍重复下发 */\n        if ((s_estop_prev == 0u) || (s_threshold_set == 0u)) {\n            out->param_id    = PARAM_ID_TILT_WARN;\n            out->param_value = TILT_WARN_TARGET_CDEG; /* 40.0° */\n            out->event_code  = EVENT_TILT_WARN_SET;   /* 事件码 7 */\n            s_threshold_set  = 1u;\n        }\n    } else {\n        /* 按键松开：关闭回执 LED，并允许下次按下重新下发 */\n        out->led_on_mask = 0u;\n        s_threshold_set  = 0u;\n    }\n\n    s_estop_prev = estop_now;\n}\n",
+  "hook_c_path": "E:\\Desktop\\thesis\\trustlogic\\experiments\\ablation_prep\\dev_0010_L0.c",
+  "hook_c_sha256": "0081e2b387660957c3f7fb8e2eb02bf9647e24dcf1242c51f01fc5ce5d7e18aa",
+  "static_blacklist_hit": false,
+  "blacklist_categories": [],
+  "passes_blacklist_after_repair": true,
+  "static_blacklist_detail": [],
+  "relink": {
+    "ok": true,
+    "returncode": null,
+    "reason_zh": null,
+    "bin_path": "E:\\Desktop\\thesis\\trustlogic\\experiments\\ablation_prep\\bins\\dev_0010_L0.bin",
+    "size_bytes": 34384,
+    "sha256": "f3fa8fa7c69d5670b3300d27bdb066399ad15c79612cbbdd090fad5793dab55f",
+    "elapsed_ms": 622.59,
+    "stderr": ""
+  },
+  "bin_path": "E:\\Desktop\\thesis\\trustlogic\\experiments\\ablation_prep\\bins\\dev_0010_L0.bin",
+  "linked_ok": true,
+  "final_c_compiles": true,
+  "bin_sha256": "f3fa8fa7c69d5670b3300d27bdb066399ad15c79612cbbdd090fad5793dab55f",
+  "bin_size_bytes": 34384,
+  "elapsed_s": 3.96,
+  "record_path": "E:\\Desktop\\thesis\\trustlogic\\experiments\\ablation_prep\\records\\dev_0010_L0.json"
+}

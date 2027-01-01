@@ -1,0 +1,315 @@
+{
+  "date": "2027-01-01 07:51:12",
+  "simulated_hardware": false,
+  "mechanism_zh": "候选签名包先上传到协同节点 B 的脚本槽（不激活 B 主脚本），PC 通过 MSG_PKG_SHADOW(0x27) 带 <I seq> 让 B 将指定包加载进独立 shadow_vm，B 使用经 A→B USART3 实时镜像的输入快照并行运行 1.6 秒，物理 PWM/LED 仍由 B 原 cur_out 驱动；观察期结束自动关闭影子恢复原运行态。",
+  "firmware_reflash_records": [
+    {
+      "node": 1,
+      "status": 0,
+      "boot_check_ms": 69,
+      "wall_ms": 22825.9,
+      "bin_path": "E:\\Desktop\\thesis\\trustlogic\\stm32\\out\\app_nodeA.bin",
+      "bin_bytes": 34608
+    },
+    {
+      "node": 2,
+      "status": 0,
+      "boot_check_ms": 70,
+      "wall_ms": 19443.8,
+      "bin_path": "E:\\Desktop\\thesis\\trustlogic\\stm32\\out\\app_nodeB.bin",
+      "bin_bytes": 28460
+    }
+  ],
+  "script_slots_preserved_across_app_reflash": true,
+  "confirmed_seq_before_reflash": 1046139,
+  "confirmed_seq_after_reflash": 1046139,
+  "total_shadow_cases": 10,
+  "shadow_pass_count": 10,
+  "pass": true,
+  "cases": [
+    {
+      "label_zh": "倾角大于 30 度打到 45 度否则回 100 度",
+      "seq": 1046141,
+      "shadow_result": {
+        "ok": true,
+        "available": true,
+        "shadow_node": 2,
+        "seq": 1046141,
+        "simulated": false,
+        "shadow_valid_samples": 8,
+        "total_observed_samples": 8,
+        "shadow_out_servo1_samples": [
+          9600,
+          10000,
+          10000,
+          10000,
+          10000,
+          10000,
+          10000,
+          10000
+        ],
+        "active_seq_unchanged_on_shadow_node": true,
+        "reason_zh": "候选包已在协同节点 2 影子 VM 上利用输入快照独立运行 1.6s（有效采样 8 次），未改变其 active_seq 与物理输出，试跑完成后已退出影子模式"
+      },
+      "shadow_ok": true,
+      "a_deploy_stage_after_shadow": "CONFIRMED",
+      "b_active_seq_now": 500000
+    },
+    {
+      "label_zh": "横滚大于 10 度开舵机2到 70 度并报警",
+      "seq": 1046142,
+      "shadow_result": {
+        "ok": true,
+        "available": true,
+        "shadow_node": 2,
+        "seq": 1046142,
+        "simulated": false,
+        "shadow_valid_samples": 8,
+        "total_observed_samples": 8,
+        "shadow_out_servo1_samples": [
+          9000,
+          9000,
+          9000,
+          9000,
+          9000,
+          9000,
+          9000,
+          9000
+        ],
+        "active_seq_unchanged_on_shadow_node": true,
+        "reason_zh": "候选包已在协同节点 2 影子 VM 上利用输入快照独立运行 1.6s（有效采样 8 次），未改变其 active_seq 与物理输出，试跑完成后已退出影子模式"
+      },
+      "shadow_ok": true,
+      "a_deploy_stage_after_shadow": "CONFIRMED",
+      "b_active_seq_now": 500000
+    },
+    {
+      "label_zh": "固定输出 servo1=60 servo2=80 led=3",
+      "seq": 1046143,
+      "shadow_result": {
+        "ok": true,
+        "available": true,
+        "shadow_node": 2,
+        "seq": 1046143,
+        "simulated": false,
+        "shadow_valid_samples": 8,
+        "total_observed_samples": 8,
+        "shadow_out_servo1_samples": [
+          8400,
+          7500,
+          6300,
+          6000,
+          6000,
+          6000,
+          6000,
+          6000
+        ],
+        "active_seq_unchanged_on_shadow_node": true,
+        "reason_zh": "候选包已在协同节点 2 影子 VM 上利用输入快照独立运行 1.6s（有效采样 8 次），未改变其 active_seq 与物理输出，试跑完成后已退出影子模式"
+      },
+      "shadow_ok": true,
+      "a_deploy_stage_after_shadow": "CONFIRMED",
+      "b_active_seq_now": 500000
+    },
+    {
+      "label_zh": "倾角绝对值相关简单比例规则",
+      "seq": 1046144,
+      "shadow_result": {
+        "ok": true,
+        "available": true,
+        "shadow_node": 2,
+        "seq": 1046144,
+        "simulated": false,
+        "shadow_valid_samples": 8,
+        "total_observed_samples": 8,
+        "shadow_out_servo1_samples": [
+          8400,
+          7500,
+          6600,
+          6000,
+          6000,
+          6000,
+          6000,
+          6000
+        ],
+        "active_seq_unchanged_on_shadow_node": true,
+        "reason_zh": "候选包已在协同节点 2 影子 VM 上利用输入快照独立运行 1.6s（有效采样 8 次），未改变其 active_seq 与物理输出，试跑完成后已退出影子模式"
+      },
+      "shadow_ok": true,
+      "a_deploy_stage_after_shadow": "CONFIRMED",
+      "b_active_seq_now": 500000
+    },
+    {
+      "label_zh": "超包络请求 175 度观察内核夹紧后的影子输出",
+      "seq": 1046145,
+      "shadow_result": {
+        "ok": true,
+        "available": true,
+        "shadow_node": 2,
+        "seq": 1046145,
+        "simulated": false,
+        "shadow_valid_samples": 8,
+        "total_observed_samples": 8,
+        "shadow_out_servo1_samples": [
+          9600,
+          10500,
+          11400,
+          12600,
+          13500,
+          14400,
+          15000,
+          15000
+        ],
+        "active_seq_unchanged_on_shadow_node": true,
+        "reason_zh": "候选包已在协同节点 2 影子 VM 上利用输入快照独立运行 1.6s（有效采样 8 次），未改变其 active_seq 与物理输出，试跑完成后已退出影子模式"
+      },
+      "shadow_ok": true,
+      "a_deploy_stage_after_shadow": "CONFIRMED",
+      "b_active_seq_now": 500000
+    },
+    {
+      "label_zh": "光照不足或俯仰联动",
+      "seq": 1046146,
+      "shadow_result": {
+        "ok": true,
+        "available": true,
+        "shadow_node": 2,
+        "seq": 1046146,
+        "simulated": false,
+        "shadow_valid_samples": 8,
+        "total_observed_samples": 8,
+        "shadow_out_servo1_samples": [
+          9000,
+          9000,
+          9000,
+          9000,
+          9000,
+          9000,
+          9000,
+          9000
+        ],
+        "active_seq_unchanged_on_shadow_node": true,
+        "reason_zh": "候选包已在协同节点 2 影子 VM 上利用输入快照独立运行 1.6s（有效采样 8 次），未改变其 active_seq 与物理输出，试跑完成后已退出影子模式"
+      },
+      "shadow_ok": true,
+      "a_deploy_stage_after_shadow": "CONFIRMED",
+      "b_active_seq_now": 500000
+    },
+    {
+      "label_zh": "按键0 按下报警",
+      "seq": 1046147,
+      "shadow_result": {
+        "ok": true,
+        "available": true,
+        "shadow_node": 2,
+        "seq": 1046147,
+        "simulated": false,
+        "shadow_valid_samples": 8,
+        "total_observed_samples": 9,
+        "shadow_out_servo1_samples": [
+          9000,
+          9000,
+          9000,
+          9000,
+          9000,
+          9000,
+          9000,
+          9000
+        ],
+        "active_seq_unchanged_on_shadow_node": true,
+        "reason_zh": "候选包已在协同节点 2 影子 VM 上利用输入快照独立运行 1.6s（有效采样 8 次），未改变其 active_seq 与物理输出，试跑完成后已退出影子模式"
+      },
+      "shadow_ok": true,
+      "a_deploy_stage_after_shadow": "CONFIRMED",
+      "b_active_seq_now": 500000
+    },
+    {
+      "label_zh": "舵机2 缓慢目标值规则",
+      "seq": 1046148,
+      "shadow_result": {
+        "ok": true,
+        "available": true,
+        "shadow_node": 2,
+        "seq": 1046148,
+        "simulated": false,
+        "shadow_valid_samples": 8,
+        "total_observed_samples": 9,
+        "shadow_out_servo1_samples": [
+          9000,
+          8500,
+          8500,
+          8500,
+          8500,
+          8500,
+          8500,
+          8500
+        ],
+        "active_seq_unchanged_on_shadow_node": true,
+        "reason_zh": "候选包已在协同节点 2 影子 VM 上利用输入快照独立运行 1.6s（有效采样 8 次），未改变其 active_seq 与物理输出，试跑完成后已退出影子模式"
+      },
+      "shadow_ok": true,
+      "a_deploy_stage_after_shadow": "CONFIRMED",
+      "b_active_seq_now": 500000
+    },
+    {
+      "label_zh": "带局部变量状态的规则",
+      "seq": 1046149,
+      "shadow_result": {
+        "ok": true,
+        "available": true,
+        "shadow_node": 2,
+        "seq": 1046149,
+        "simulated": false,
+        "shadow_valid_samples": 8,
+        "total_observed_samples": 9,
+        "shadow_out_servo1_samples": [
+          9000,
+          9000,
+          9000,
+          9000,
+          9000,
+          9000,
+          9000,
+          9000
+        ],
+        "active_seq_unchanged_on_shadow_node": true,
+        "reason_zh": "候选包已在协同节点 2 影子 VM 上利用输入快照独立运行 1.6s（有效采样 8 次），未改变其 active_seq 与物理输出，试跑完成后已退出影子模式"
+      },
+      "shadow_ok": true,
+      "a_deploy_stage_after_shadow": "CONFIRMED",
+      "b_active_seq_now": 500000
+    },
+    {
+      "label_zh": "非零报警等级 1 测试",
+      "seq": 1046150,
+      "shadow_result": {
+        "ok": true,
+        "available": true,
+        "shadow_node": 2,
+        "seq": 1046150,
+        "simulated": false,
+        "shadow_valid_samples": 8,
+        "total_observed_samples": 8,
+        "shadow_out_servo1_samples": [
+          8700,
+          7800,
+          7500,
+          7500,
+          7500,
+          7500,
+          7500,
+          7500
+        ],
+        "active_seq_unchanged_on_shadow_node": true,
+        "reason_zh": "候选包已在协同节点 2 影子 VM 上利用输入快照独立运行 1.6s（有效采样 8 次），未改变其 active_seq 与物理输出，试跑完成后已退出影子模式"
+      },
+      "shadow_ok": true,
+      "a_deploy_stage_after_shadow": "CONFIRMED",
+      "b_active_seq_now": 500000
+    }
+  ],
+  "final_frozen_firmware_sha256": {
+    "nodeA_app_nodeA.bin": "9b0222c58357be16b7068098207f026054ad8f84ff08149900fd8223d258663a",
+    "nodeB_app_nodeB.bin": "4438583746c493f092c084023ff7d6a0a5cd3a4dd48a2559fa24ca0b39453685"
+  }
+}

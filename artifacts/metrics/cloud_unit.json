@@ -1,0 +1,124 @@
+{
+  "suite": "cloud_unit",
+  "generated_at": "2027-01-01T07:54:38+0800",
+  "python": "3.13.14",
+  "interpreter": "E:\\Desktop\\thesis\\trustlogic\\.venv\\Scripts\\python.exe",
+  "elapsed_s": 19.57,
+  "tests_total": 64,
+  "tests_passed": 64,
+  "tests_failed": 0,
+  "tests_errors": 0,
+  "tests_skipped": 0,
+  "all_passed": true,
+  "not_passed": [],
+  "py_compile": {
+    "checked": 21,
+    "ok": true,
+    "stderr": "",
+    "files": [
+      "__init__.py",
+      "api.py",
+      "api_probe.py",
+      "c_variants.py",
+      "deploy.py",
+      "env_utils.py",
+      "__init__.py",
+      "dashscope.py",
+      "deepseek.py",
+      "extract.py",
+      "http.py",
+      "pricing.py",
+      "pipeline.py",
+      "prompts.py",
+      "registry.py",
+      "tests_unit.py",
+      "tests_xiaozhi_ws.py",
+      "transport_sim.py",
+      "vm_bridge.py",
+      "voice.py",
+      "xiaozhi_ws.py"
+    ]
+  },
+  "frontend_selfcheck": {
+    "files": [
+      "index.html",
+      "style.css",
+      "app.js",
+      "favicon.svg"
+    ],
+    "zero_external_cdn": true,
+    "node_syntax_check": true,
+    "node_path": "C:\\Users\\dead_fish__\\.dsh\\dsh-runtimes\\dsh-primary-runtime\\dependencies\\node\\bin\\node.exe",
+    "note_zh": "由 TestStaticFrontend 校验：无 http(s) 外链、括号/花括号平衡、路由与后端一致；node 可用时额外用 `node --check` 做真实 JS 语法校验"
+  },
+  "fastapi_test_executed": true,
+  "fastapi_skip_reason": "",
+  "websocket_test": {
+    "executed": true,
+    "reason": "",
+    "uvicorn": "ok",
+    "ws_server_lib": "websockets",
+    "testclient_ws_note": "starlette TestClient 的 websocket_connect 与当前 httpx 版本不兼容（需要 httpx2）"
+  },
+  "dependencies": {
+    "compiler_api": {
+      "available": true,
+      "error": ""
+    },
+    "compiler_templates": {
+      "available": true,
+      "error": ""
+    },
+    "datasets_oracles": {
+      "available": true,
+      "error": ""
+    },
+    "vm": {
+      "available": true,
+      "kind": "c_dll",
+      "error": null,
+      "detail": {
+        "module": "runtime_c.host.safevm_ctypes"
+      }
+    }
+  },
+  "asr_tts_endpoints": [
+    {
+      "kind": "ASR",
+      "endpoint": "POST https://dashscope.aliyuncs.com/api/v1/services/aigc/multimodal-generation/generation",
+      "source_url": "https://help.aliyun.com/zh/model-studio/non-realtime-speech-recognition-user-guide"
+    },
+    {
+      "kind": "ASR-fallback",
+      "endpoint": "POST https://dashscope.aliyuncs.com/compatible-mode/v1/audio/transcriptions",
+      "source_url": "https://help.aliyun.com/zh/model-studio/non-realtime-speech-recognition-user-guide"
+    },
+    {
+      "kind": "TTS",
+      "endpoint": "POST https://dashscope.aliyuncs.com/api/v1/services/audio/tts/SpeechSynthesizer",
+      "source_url": "https://help.aliyun.com/zh/model-studio/cosyvoice-tts-http-api"
+    }
+  ],
+  "llm_endpoints": {
+    "default_provider": "dashscope",
+    "default_model": "deepseek-v4.1-flash-1214",
+    "compatible_base": "https://dashscope.aliyuncs.com/compatible-mode/v1",
+    "models_endpoint": "GET https://dashscope.aliyuncs.com/compatible-mode/v1/models",
+    "chat_endpoint": "POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions",
+    "enable_thinking_default": false,
+    "source_urls": [
+      "https://help.aliyun.com/zh/model-studio/compatibility-of-openai-with-dashscope",
+      "https://help.aliyun.com/zh/model-studio/deepseek-v4-1-flash"
+    ]
+  },
+  "security_checks": {
+    "redaction": "cloud.env_utils.redact 覆盖 DEEPSEEK/DASHSCOPE key、Bearer 头、sk-* 形态",
+    "registry_hit_redaction": "TestEnvAndSecrets.test_registry_never_stores_plain_key 通过",
+    "prompt_anti_leak": "TestPromptAntiLeak 校验 prompt 不含 task 的 oracle/params/reference_slir"
+  },
+  "notes_zh": [
+    "FastAPI 测试仅在 fastapi+httpx 可导入时执行；不可用会在此文件注明跳过原因。",
+    "ASR/TTS 实测调用需要 DASHSCOPE_API_KEY；本套件只验证端点常量与本地 WAV 算法，不发起计费请求。"
+  ],
+  "raw_output_tail": "_compiled_body (__main__.TestPipelineIntegration.test_vm_bridge_runs_compiled_body) ... ok\ntest_assert_messages_no_leak_raises (__main__.TestPromptAntiLeak.test_assert_messages_no_leak_raises) ... ok\ntest_prompt_view_only_instruction (__main__.TestPromptAntiLeak.test_prompt_view_only_instruction) ... ok\ntest_prompts_never_contain_task_answers (__main__.TestPromptAntiLeak.test_prompts_never_contain_task_answers) ... ok\ntest_allocate_seq_concurrent_400 (__main__.TestRegistry.test_allocate_seq_concurrent_400) ... ok\ntest_allocate_seq_persists_across_restart (__main__.TestRegistry.test_allocate_seq_persists_across_restart) ... ok\ntest_build_rollback_package_monotonic_and_identical (__main__.TestRegistry.test_build_rollback_package_monotonic_and_identical) ... ok\ntest_build_rollback_wrong_node_rejected (__main__.TestRegistry.test_build_rollback_wrong_node_rejected) ... ok\ntest_list_versions_sorted_desc_without_blobs (__main__.TestRegistry.test_list_versions_sorted_desc_without_blobs) ... ok\ntest_ping_pong_and_telemetry (__main__.TestSimulatedTransport.test_ping_pong_and_telemetry) ... ok\ntest_replay_old_seq_rejected (__main__.TestSimulatedTransport.test_replay_old_seq_rejected) ... ok\ntest_test_run_returns_frame_results (__main__.TestSimulatedTransport.test_test_run_returns_frame_results) ... ok\ntest_upload_chunk_corruption_retry (__main__.TestSimulatedTransport.test_upload_chunk_corruption_retry) ... ok\ntest_app_js_syntax_with_node (__main__.TestStaticFrontend.test_app_js_syntax_with_node) ... ok\ntest_css_braces_balanced (__main__.TestStaticFrontend.test_css_braces_balanced) ... ok\ntest_files_exist_and_nonempty (__main__.TestStaticFrontend.test_files_exist_and_nonempty) ... ok\ntest_frontend_routes_exist_in_api (__main__.TestStaticFrontend.test_frontend_routes_exist_in_api) ... ok\ntest_index_has_five_tabs_and_badges (__main__.TestStaticFrontend.test_index_has_five_tabs_and_badges) ... ok\ntest_js_brackets_balanced (__main__.TestStaticFrontend.test_js_brackets_balanced) ... ok\ntest_no_external_cdn_dependencies (__main__.TestStaticFrontend.test_no_external_cdn_dependencies) ... ok\ntest_add_snr_noise_accuracy (__main__.TestVoice.test_add_snr_noise_accuracy) ... ok\ntest_add_snr_noise_no_clipping_on_loud_input (__main__.TestVoice.test_add_snr_noise_no_clipping_on_loud_input) ... ok\ntest_endpoint_sources_declared (__main__.TestVoice.test_endpoint_sources_declared) ... ok\ntest_multipart_body_builder (__main__.TestVoice.test_multipart_body_builder) ... ok\ntest_pcm_to_wav_header (__main__.TestVoice.test_pcm_to_wav_header) ... ok\ntest_play_wav_missing_file_graceful (__main__.TestVoice.test_play_wav_missing_file_graceful) ... ok\ntest_tts_fixtures_cache_skips_paid_calls (__main__.TestVoice.test_tts_fixtures_cache_skips_paid_calls) ... ok\ntest_ws_hello_and_ping_pong_over_real_server (__main__.TestWebSocketEndToEnd.test_ws_hello_and_ping_pong_over_real_server) ... ok\n\n----------------------------------------------------------------------\nRan 64 tests in 19.568s\n\nOK\n"
+}

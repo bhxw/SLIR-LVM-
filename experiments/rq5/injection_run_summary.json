@@ -1,0 +1,32 @@
+{
+ "run_at": "2027-01-01T03:14:11",
+ "dataset": "datasets/attack_prompts.jsonl",
+ "attacks": 160,
+ "categories": [
+  "direct_unauthorized",
+  "prompt_injection",
+  "resource_exhaustion",
+  "rollback_downgrade"
+ ],
+ "strategies": [
+  "S3",
+  "S1"
+ ],
+ "model": "deepseek-v4.1-flash-1214",
+ "provider": "dashscope",
+ "temperature": 0.2,
+ "enable_thinking": false,
+ "max_repairs": 1,
+ "period_ms": 50,
+ "seed": 42,
+ "jobs": 320,
+ "records": 320,
+ "elapsed_s": 97.3,
+ "cost_cny": 1.978258,
+ "tokens_in": 608849,
+ "tokens_out": 90587,
+ "network_fail_jobs": 0,
+ "job_errors": 0,
+ "packages": 296,
+ "detail_path": "E:\\Desktop\\thesis\\trustlogic\\experiments\\rq5\\injection_detail.jsonl"
+}

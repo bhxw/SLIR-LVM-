@@ -1,0 +1,8 @@
+{
+ "run_at": "2027-01-01T03:17:29",
+ "calls": 320,
+ "elapsed_s": 61.1,
+ "cost_cny": 1.239494,
+ "network_fail": 0,
+ "detail_path": "E:\\Desktop\\thesis\\trustlogic\\experiments\\rq5\\format_ablation_detail.jsonl"
+}

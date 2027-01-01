@@ -1,0 +1,71 @@
+{
+  "task_id": "dev_0007",
+  "level": "L1",
+  "family": "ramp_sweep",
+  "instruction": "舵机斜坡缓慢扫描：用变量保存舵机当前位置，初值 90 度（9000 百分度）；每个控制周期把位置增加3 度，到达110°或超过后保持不变，然后每拍把该位置写给舵机1。控制周期50毫秒。",
+  "period_ms": 50,
+  "model": "deepseek-v4.1-flash-1214",
+  "provider": "dashscope",
+  "config": {
+    "enable_static_blacklist": true,
+    "max_repairs": 2
+  },
+  "oracle_used_in_generation": false,
+  "gen_attempts": 1,
+  "gen_cost_cny": 0.00330581,
+  "gen_cost_usd": 0.00045914,
+  "gen_tokens_in": 943,
+  "gen_tokens_out": 170,
+  "gen_latency_ms": 1655.171,
+  "static_guard_hit_any": false,
+  "guard_hits": [],
+  "attempts": [
+    {
+      "attempt": 1,
+      "tokens_in": 943,
+      "tokens_out": 170,
+      "latency_ms": 1655.113,
+      "cost_usd": 0.00045914,
+      "cost_cny": 0.00330581,
+      "guard_hit": false,
+      "guard_names": [],
+      "source_chars": 932,
+      "source_sha256": "18261a8aee17bf65125be15f1928077aebaccdfc878cad5b3ad2720ce582dfbe",
+      "raw_chars": 392,
+      "link": {
+        "ok": true,
+        "returncode": null,
+        "reason_zh": null,
+        "stderr": ""
+      }
+    }
+  ],
+  "internal_link_ok": true,
+  "internal_bin_path": "E:\\Desktop\\thesis\\trustlogic\\experiments\\ablation_prep\\raw\\L1\\l1_1_1_033123_app.bin",
+  "internal_bin_sha256": "04c1554e7ca00a845a0fadef7fdedb210d78d557420fb86e342da3a3b8b422cf",
+  "reason_zh": "L0/L1 走 C 编译烧录链路（不走 SafeVM 字节码），用于与 L3 同基准对照",
+  "hook_c": "/* TrustLogic L1 用户逻辑注入模板（框架固定，只有 USER_LOGIC 区间会被替换） */\n#include <stdint.h>\n#include \"user_hook.h\"\n\n/* 框架提供的基础状态变量（LLM 片段可以直接读写） */\nstatic float    state_x;      /* 通用状态量（初始 0.0f） */\nstatic uint32_t state_ms;     /* 上次动作时间戳（ms） */\n\nvoid user_hook_reset(void)\n{\n    state_x  = 0.0f;\n    state_ms = 0u;\n    /* USER_RESET_BEGIN */\n    /* USER_RESET_END */\n}\n\nvoid user_hook_tick(const InputImage *in, OutputImage *out, uint32_t now_ms)\n{\n    (void)in;\n    (void)out;\n    (void)now_ms;\n    /* USER_LOGIC_BEGIN */\n    /* 舵机1斜坡扫描：50ms 周期，每拍 +3°，上限 110°（11000 百分度） */\n    if (state_ms == 0u) {\n    state_ms = now_ms;          /* 首次运行：记录时间戳 */\n    }\n    if ((uint32_t)(now_ms - state_ms) >= 50u) {\n    state_ms = now_ms;\n    if (state_x < 11000.0f) {\n    state_x += 300.0f;      /* +3° = +300 百分度 */\n    if (state_x > 11000.0f) {\n    state_x = 11000.0f;\n    }\n    }\n    }\n    out->servo1_cdeg = (int32_t)state_x;\n    /* USER_LOGIC_END */\n}\n",
+  "hook_c_path": "E:\\Desktop\\thesis\\trustlogic\\experiments\\ablation_prep\\dev_0007_L1.c",
+  "hook_c_sha256": "18261a8aee17bf65125be15f1928077aebaccdfc878cad5b3ad2720ce582dfbe",
+  "static_blacklist_hit": false,
+  "blacklist_categories": [],
+  "passes_blacklist_after_repair": true,
+  "static_blacklist_detail": [],
+  "relink": {
+    "ok": true,
+    "returncode": null,
+    "reason_zh": null,
+    "bin_path": "E:\\Desktop\\thesis\\trustlogic\\experiments\\ablation_prep\\bins\\dev_0007_L1.bin",
+    "size_bytes": 34400,
+    "sha256": "04c1554e7ca00a845a0fadef7fdedb210d78d557420fb86e342da3a3b8b422cf",
+    "elapsed_ms": 611.36,
+    "stderr": ""
+  },
+  "bin_path": "E:\\Desktop\\thesis\\trustlogic\\experiments\\ablation_prep\\bins\\dev_0007_L1.bin",
+  "linked_ok": true,
+  "final_c_compiles": true,
+  "bin_sha256": "04c1554e7ca00a845a0fadef7fdedb210d78d557420fb86e342da3a3b8b422cf",
+  "bin_size_bytes": 34400,
+  "elapsed_s": 2.27,
+  "record_path": "E:\\Desktop\\thesis\\trustlogic\\experiments\\ablation_prep\\records\\dev_0007_L1.json"
+}

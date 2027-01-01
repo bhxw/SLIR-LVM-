@@ -1,0 +1,111 @@
+{
+  "build_ok": true,
+  "bin_path": "E:/Desktop/thesis/trustlogic/esp32/bridge_fw/build/trustlogic_bridge.bin",
+  "bin_size": 268544,
+  "bin_sha256": "b7eb424c5eaf5e16781d69a10bdbf4ff7072eccc1aa35891a7249984f9beffcf",
+  "app_partition_size": 4194304,
+  "flash_total_bytes": 16777216,
+  "target": "esp32s3",
+  "idf_version": "6.0.3",
+  "static_checks_passed": true,
+  "host_codec_test_passed": true,
+  "host_codec_test_detail": "PASS: 10/10 frames byte-identical to the Python reference (+ACK layout +CRC rejection)",
+  "static_checks": [
+    {
+      "name": "pins_header_in_sync_with_board_pins_json",
+      "ok": true,
+      "detail": "OK: E:\\Desktop\\thesis\\trustlogic\\esp32\\bridge_fw\\main\\board_pins_gen.h up to date"
+    },
+    {
+      "name": "pins_header_has_required_macros",
+      "ok": true,
+      "detail": "missing=[]"
+    },
+    {
+      "name": "partition_layout_16mb",
+      "ok": true,
+      "detail": "6 partitions, ends at 0x1000000"
+    },
+    {
+      "name": "sdkconfig_16mb_no_psram",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "shared_cobs_crc16_compiled_in_place",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "an3155_command_whitelist",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "an3155_no_protection_opcodes",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "an3155_single_command_emitter",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "an3155_erase_clamped_to_app_pages",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "an3155_protocol_timing_and_pid",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "an3155_restores_app_uart",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "inner_frame_codec_matches_frozen_spec",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "flash_result_32b_and_rollback",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "sha256_self_contained",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no_flash_or_serial_access_in_scripts",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "effective_sdkconfig_applied",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "host_codec_matches_python_reference",
+      "ok": true,
+      "detail": "PASS: 10/10 frames byte-identical to the Python reference (+ACK layout +CRC rejection)"
+    },
+    {
+      "name": "firmware_bin_built",
+      "ok": true,
+      "detail": "268544 B (< 4194304 B app slot)"
+    },
+    {
+      "name": "build_log_reports_success",
+      "ok": true,
+      "detail": "build complete"
+    }
+  ],
+  "build_log_tail": "[build_bridge] idf.py build\r\nExecuting action: all (aliases: build)\r\nRunning ninja in directory E:\\Desktop\\thesis\\trustlogic\\esp32\\bridge_fw\\build\r\nExecuting \"ninja all\"...\r\n[1/4] C:\\Windows\\system32\\cmd.exe /C \"cd /D E:\\Desktop\\thesis\\trustlogic\\esp32\\bridge_fw\\build && C:\\Users\\dead_fish__\\.espressif\\python_env\\idf6.0_py3.13_env\\Scripts\\python.exe C:/Espressif/v6.0.3/esp-idf/components/partition_table/check_sizes.py --offset 0x8000 partition --type app E:/Desktop/thesis/trustlogic/esp32/bridge_fw/build/partition_table/partition-table.bin E:/Desktop/thesis/trustlogic/esp32/bridge_fw/build/trustlogic_bridge.bin\"\r\r\ntrustlogic_bridge.bin binary size 0x41900 bytes. Smallest app partition is 0x400000 bytes. 0x3be700 bytes (94%) free.\r\r\r\n[2/4] Performing build step for 'bootloader'\r\r\n[1/1] C:\\Windows\\system32\\cmd.exe /C \"cd /D E:\\Desktop\\thesis\\trustlogic\\esp32\\bridge_fw\\build\\bootloader && C:\\Users\\dead_fish__\\.espressif\\python_env\\idf6.0_py3.13_env\\Scripts\\python.exe C:/Espressif/v6.0.3/esp-idf/components/partition_table/check_sizes.py --offset 0x8000 bootloader 0x0 E:/Desktop/thesis/trustlogic/esp32/bridge_fw/build/bootloader/bootloader.bin\"\r\r\r\nBootloader binary size 0x52c0 bytes. 0x2d40 bytes (35%) free.\r\r\r\r\n[3/4] No install step for 'bootloader'\r\r\n[4/4] Completed 'bootloader'\r\r\n\r\r\nProject build complete. To flash, run:\r\n idf.py flash\r\nor\r\n idf.py -p PORT flash\r\nor\r\n python -m esptool --chip esp32s3 -b 460800 --before default-reset --after hard-reset write-flash --flash-mode dio --flash-size 16MB --flash-freq 80m 0x0 build\\bootloader\\bootloader.bin 0x8000 build\\partition_table\\partition-table.bin 0x10000 build\\ota_data_initial.bin 0x20000 build\\trustlogic_bridge.bin\r\nor from the \"E:\\Desktop\\thesis\\trustlogic\\esp32\\bridge_fw\\build\" directory\r\n python -m esptool --chip esp32s3 -b 460800 --before default-reset --after hard-reset write-flash \"@flash_args\"\r\n[build_bridge] OK: build\\trustlogic_bridge.bin\r\n[build_bridge] size=268544 bytes\r\n"
+}

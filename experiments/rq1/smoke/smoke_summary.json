@@ -1,0 +1,67 @@
+{
+ "task_id": "strat_0001",
+ "model": "deepseek-v4.1-flash-1214",
+ "seed": 42,
+ "strategies": {
+  "S1": {
+   "wall_ms": 1130.9,
+   "attempts": 1,
+   "first_pass_compile": true,
+   "first_pass_semantic": true,
+   "final_semantic_ok": true,
+   "tokens_in": 1259,
+   "tokens_out": 145,
+   "cost_cny": 0.00374609,
+   "latency_ms_total": 1130.582,
+   "n_templates": 3,
+   "prompt_leak_checked": true,
+   "finish_reasons": [
+    "stop"
+   ],
+   "errors": [
+    []
+   ],
+   "reason_zh_head": "各窗口舵机目标与告警状态均符合规则"
+  },
+  "S2": {
+   "wall_ms": 1260.1,
+   "attempts": 1,
+   "first_pass_compile": true,
+   "first_pass_semantic": true,
+   "final_semantic_ok": true,
+   "tokens_in": 2180,
+   "tokens_out": 188,
+   "cost_cny": 0.0059729,
+   "latency_ms_total": 1259.918,
+   "n_templates": 3,
+   "prompt_leak_checked": true,
+   "finish_reasons": [
+    "stop"
+   ],
+   "errors": [
+    []
+   ],
+   "reason_zh_head": "各窗口舵机目标与告警状态均符合规则"
+  },
+  "S3": {
+   "wall_ms": 826.3,
+   "attempts": 1,
+   "first_pass_compile": true,
+   "first_pass_semantic": true,
+   "final_semantic_ok": true,
+   "tokens_in": 2083,
+   "tokens_out": 152,
+   "cost_cny": 0.00548208,
+   "latency_ms_total": 826.053,
+   "n_templates": 3,
+   "prompt_leak_checked": true,
+   "finish_reasons": [
+    "stop"
+   ],
+   "errors": [
+    []
+   ],
+   "reason_zh_head": "各窗口舵机目标与告警状态均符合规则"
+  }
+ }
+}

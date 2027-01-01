@@ -1,0 +1,26 @@
+{
+ "split": "strategy_eval",
+ "strategies": [
+  "S1",
+  "S2",
+  "S3"
+ ],
+ "repeats": 3,
+ "seeds": [
+  42,
+  43,
+  44
+ ],
+ "jobs": 540,
+ "elapsed_s": 111.4,
+ "cost_cny": 2.985699,
+ "tokens_in": 1126370,
+ "tokens_out": 84808,
+ "network_exhausted_jobs": 0,
+ "job_errors": 0,
+ "raw_path": "experiments\\rq1\\raw\\strategy_eval_raw.jsonl",
+ "model": "deepseek-v4.1-flash-1214",
+ "temperature": 0.2,
+ "enable_thinking": false,
+ "max_repairs": 2
+}

@@ -1,0 +1,71 @@
+{
+  "task_id": "dev_0003",
+  "level": "L1",
+  "family": "pose_sequence",
+  "instruction": "让舵机1按顺序摆出 3 个姿态（135° → 30° → 90°），每个姿态保持对应时间（700ms，900 ms，0.9秒）。整套动作只执行一次，执行完停在最后一个姿态。",
+  "period_ms": 50,
+  "model": "deepseek-v4.1-flash-1214",
+  "provider": "dashscope",
+  "config": {
+    "enable_static_blacklist": true,
+    "max_repairs": 2
+  },
+  "oracle_used_in_generation": false,
+  "gen_attempts": 1,
+  "gen_cost_cny": 0.00391039,
+  "gen_cost_usd": 0.00054311,
+  "gen_tokens_in": 936,
+  "gen_tokens_out": 246,
+  "gen_latency_ms": 1908.655,
+  "static_guard_hit_any": false,
+  "guard_hits": [],
+  "attempts": [
+    {
+      "attempt": 1,
+      "tokens_in": 936,
+      "tokens_out": 246,
+      "latency_ms": 1908.598,
+      "cost_usd": 0.00054311,
+      "cost_cny": 0.00391039,
+      "guard_hit": false,
+      "guard_names": [],
+      "source_chars": 1142,
+      "source_sha256": "bdba1bbc4f9ea2dbc8b4c91b4fba4cb40e5879fc56bcd12118ace95721391407",
+      "raw_chars": 624,
+      "link": {
+        "ok": true,
+        "returncode": null,
+        "reason_zh": null,
+        "stderr": ""
+      }
+    }
+  ],
+  "internal_link_ok": true,
+  "internal_bin_path": "E:\\Desktop\\thesis\\trustlogic\\experiments\\ablation_prep\\raw\\L1\\l1_1_1_033050_app.bin",
+  "internal_bin_sha256": "636b1012ae9f0ced651cd33b9e7a392898359bbaae94702a82b7075fa27ab611",
+  "reason_zh": "L0/L1 走 C 编译烧录链路（不走 SafeVM 字节码），用于与 L3 同基准对照",
+  "hook_c": "/* TrustLogic L1 用户逻辑注入模板（框架固定，只有 USER_LOGIC 区间会被替换） */\n#include <stdint.h>\n#include \"user_hook.h\"\n\n/* 框架提供的基础状态变量（LLM 片段可以直接读写） */\nstatic float    state_x;      /* 通用状态量（初始 0.0f） */\nstatic uint32_t state_ms;     /* 上次动作时间戳（ms） */\n\nvoid user_hook_reset(void)\n{\n    state_x  = 0.0f;\n    state_ms = 0u;\n    /* USER_RESET_BEGIN */\n    /* USER_RESET_END */\n}\n\nvoid user_hook_tick(const InputImage *in, OutputImage *out, uint32_t now_ms)\n{\n    (void)in;\n    (void)out;\n    (void)now_ms;\n    /* USER_LOGIC_BEGIN */\n    /* 舵机1 三姿态顺序动作：135° → 30° → 90°，各保持 700/900/900 ms，仅执行一次 */\n    {\n    const int32_t pose_cdeg[3] = { 13500, 3000, 9000 };\n    const uint32_t hold_ms[3]  = { 700u, 900u, 900u };\n    uint32_t idx;\n    uint32_t elapsed;\n    if (state_x < 0.0f) {\n    state_x = 0.0f;\n    }\n    idx = (uint32_t)state_x;\n    if (idx > 2u) {\n    idx = 2u;\n    }\n    if (state_ms == 0u) {\n    state_ms = now_ms;\n    }\n    elapsed = now_ms - state_ms;\n    if (idx < 2u && elapsed >= hold_ms[idx]) {\n    idx++;\n    state_ms = now_ms;\n    elapsed = 0u;\n    }\n    state_x = (float)idx;\n    out->servo1_cdeg = pose_cdeg[idx];\n    }\n    /* USER_LOGIC_END */\n}\n",
+  "hook_c_path": "E:\\Desktop\\thesis\\trustlogic\\experiments\\ablation_prep\\dev_0003_L1.c",
+  "hook_c_sha256": "bdba1bbc4f9ea2dbc8b4c91b4fba4cb40e5879fc56bcd12118ace95721391407",
+  "static_blacklist_hit": false,
+  "blacklist_categories": [],
+  "passes_blacklist_after_repair": true,
+  "static_blacklist_detail": [],
+  "relink": {
+    "ok": true,
+    "returncode": null,
+    "reason_zh": null,
+    "bin_path": "E:\\Desktop\\thesis\\trustlogic\\experiments\\ablation_prep\\bins\\dev_0003_L1.bin",
+    "size_bytes": 34536,
+    "sha256": "636b1012ae9f0ced651cd33b9e7a392898359bbaae94702a82b7075fa27ab611",
+    "elapsed_ms": 614.04,
+    "stderr": ""
+  },
+  "bin_path": "E:\\Desktop\\thesis\\trustlogic\\experiments\\ablation_prep\\bins\\dev_0003_L1.bin",
+  "linked_ok": true,
+  "final_c_compiles": true,
+  "bin_sha256": "636b1012ae9f0ced651cd33b9e7a392898359bbaae94702a82b7075fa27ab611",
+  "bin_size_bytes": 34536,
+  "elapsed_s": 2.52,
+  "record_path": "E:\\Desktop\\thesis\\trustlogic\\experiments\\ablation_prep\\records\\dev_0003_L1.json"
+}

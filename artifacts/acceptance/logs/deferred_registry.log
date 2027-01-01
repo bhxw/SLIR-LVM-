@@ -1,0 +1,16 @@
+# step: deferred_registry
+# group: E  缺硬件备案核验（3 项 deferred_verified）
+# command: [python] tools/resume_deferred.py --list
+# status: pass  exit=0  elapsed=0.12s
+# notes: resume_deferred --list exit=0 | 三项缺硬件备案状态: voice_i2s_front=deferred_verified, imx6ull_hmi=deferred_verified, sg90_actuator=deferred_verified | 备案核验报告: artifacts/acceptance/deferred_verification.json 存在且 all_ok=True
+
+## stdout
+Deferred hardware items:
+  - voice_i2s_front: ESP32-S3 本地 I2S 语音拾音与功放播报（INMP441 + MAX98357A） [deferred_verified]
+  - imx6ull_hmi: i.MX6ULL 开发板 + 7 寸 RGB 触摸大屏现场审批与版本回滚终端 [deferred_verified]
+  - sg90_actuator: SG90 舵机 ×2 物理动作执行与 MPU6050 姿态闭环展示 [deferred_verified]
+  - swd_and_wakeword_p2: P2 加分：ESP32 模拟 SWD 烧录对比 / ESP-SR 离线唤醒词 [optional_p2_deferred]
+
+
+## stderr
+

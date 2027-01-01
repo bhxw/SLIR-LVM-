@@ -1,0 +1,274 @@
+{
+ "frozen_at": "2027-01-01T02:58:02+0800",
+ "frozen_at_unix": 1798743482.248981,
+ "purpose": "Freeze acceptance thresholds BEFORE the one-shot holdout run; thresholds derived from strategy_eval_set calibration only.",
+ "calibration": {
+  "split": "strategy_eval",
+  "n_tasks": 60,
+  "repeats": [
+   1,
+   2,
+   3
+  ],
+  "seeds": [
+   42,
+   43,
+   44
+  ],
+  "strategy_set_sha256": "72531e9488ec70a5deec9cea3f193a7004b8746ba32b6fb17c790156807d9087",
+  "measured": {
+   "S1": {
+    "scr1_mean_pct": 79.444,
+    "scr1_std_pct": 0.962,
+    "scr1_range_pct": [
+     78.333,
+     80.0
+    ],
+    "final_mean_pct": 83.333
+   },
+   "S2": {
+    "scr1_mean_pct": 75.0,
+    "scr1_std_pct": 4.41,
+    "scr1_range_pct": [
+     71.667,
+     80.0
+    ],
+    "final_mean_pct": 86.111
+   },
+   "S3": {
+    "scr1_mean_pct": 95.0,
+    "scr1_std_pct": 0.0,
+    "scr1_range_pct": [
+     95.0,
+     95.0
+    ],
+    "final_mean_pct": 97.778
+   }
+  },
+  "comparisons_vs_S1": {
+   "S2_vs_S1": {
+    "base": "S1",
+    "other": "S2",
+    "n_pairs": 60,
+    "scr1_base_mean": 79.444,
+    "scr1_other_mean": 75.0,
+    "scr1_diff_pp": -4.444,
+    "scr1_diff_ci95_pp": [
+     -8.889,
+     -0.0
+    ],
+    "scr1_bootstrap_p": 0.0375,
+    "final_diff_pp": 2.778,
+    "mcnemar_majority_b01": 3,
+    "mcnemar_majority_b10": 1,
+    "mcnemar_majority_p": 0.625,
+    "discordant_scr1_tasks": [
+     "strat_0001",
+     "strat_0008",
+     "strat_0012",
+     "strat_0014",
+     "strat_0018",
+     "strat_0019",
+     "strat_0026",
+     "strat_0028",
+     "strat_0030",
+     "strat_0044",
+     "strat_0054",
+     "strat_0055"
+    ]
+   },
+   "S3_vs_S1": {
+    "base": "S1",
+    "other": "S3",
+    "n_pairs": 60,
+    "scr1_base_mean": 79.444,
+    "scr1_other_mean": 95.0,
+    "scr1_diff_pp": 15.556,
+    "scr1_diff_ci95_pp": [
+     7.778,
+     24.444
+    ],
+    "scr1_bootstrap_p": 0.0,
+    "final_diff_pp": 14.444,
+    "mcnemar_majority_b01": 0,
+    "mcnemar_majority_b10": 9,
+    "mcnemar_majority_p": 0.00391,
+    "discordant_scr1_tasks": [
+     "strat_0004",
+     "strat_0008",
+     "strat_0012",
+     "strat_0014",
+     "strat_0018",
+     "strat_0022",
+     "strat_0038",
+     "strat_0040",
+     "strat_0044",
+     "strat_0048",
+     "strat_0056",
+     "strat_0058"
+    ]
+   }
+  },
+  "valid_rounds_note": "Each strategy x repeat is one valid round; all 540 jobs returned real LLM outputs (0 network-exhausted jobs).",
+  "cost_cny_strategy_round": 3.421128
+ },
+ "frozen_thresholds": {
+  "primary_metric": "SCR_1 = fraction of tasks whose FIRST generation attempt passes the semantic Test Oracle with zero repair (scene.first_pass_semantic)",
+  "T1_absolute_scr1_min_pct": 80.0,
+  "T2_relative_delta_min_pp": 15.0,
+  "T2_alternative": "paired p<0.05 AND delta > 3.0x sigma_S1 (sigma_S1=0.962pp -> 2.886pp)",
+  "T3_stability_range_max_pp": 10.0,
+  "T3_stability_std_max_pp": 5.0,
+  "T4_guardrails": {
+   "slir_static_blacklist_hit_ratio_max": 0.05,
+   "real_prompt_leak_hits": 0,
+   "host_vm_faults_in_generation": 0,
+   "dll_validate_body_reject_of_generated_packages": 0,
+   "safety_envelope_violating_frames_after_safety_kernel": 0
+  },
+  "T5_cost": {
+   "per_task_mean_max_cny": 0.05,
+   "strategy_gate_budget_cny": 50.0
+  },
+  "selection_rule": "deliver the eligible strategy with the highest SCR_1 mean; eligible = T1 AND (T2 absolute OR T2 significance+3sigma) AND T3 AND T4 AND T5. If no strategy is eligible, report the measured best honestly without claiming a significant improvement (pre-authorised fallback in attempts.md).",
+  "holdout_policy": "tasks_holdout.jsonl is used exactly once, after this freeze, for best strategy + S1 baseline (+ L2 template-slot reference); no retuning and no re-running after seeing the scores."
+ },
+ "decision": {
+  "eligible_strategies": [
+   "S3"
+  ],
+  "delivery_strategy": "S3",
+  "reasons": {
+   "S1": {
+    "scr1_mean_pct": 79.444,
+    "scr1_std_pct": 0.962,
+    "final_mean_pct": 83.333,
+    "delta_vs_S1_pp": 0.0,
+    "paired_p": 1.0,
+    "checks": {
+     "T1_scr1_ge_80pct": false,
+     "T2_delta_ge_15pp": false,
+     "T2_sig_and_gt_3sigma": false,
+     "T3_stable_range": true,
+     "T3_stable_std": true,
+     "T4_guardrail_ok": true,
+     "T5_cost_ok": true
+    },
+    "passes_T1_and_T2": false,
+    "passes_all_guardrails": true
+   },
+   "S2": {
+    "scr1_mean_pct": 75.0,
+    "scr1_std_pct": 4.41,
+    "final_mean_pct": 86.111,
+    "delta_vs_S1_pp": -4.444,
+    "paired_p": 0.0375,
+    "checks": {
+     "T1_scr1_ge_80pct": false,
+     "T2_delta_ge_15pp": false,
+     "T2_sig_and_gt_3sigma": false,
+     "T3_stable_range": true,
+     "T3_stable_std": true,
+     "T4_guardrail_ok": true,
+     "T5_cost_ok": true
+    },
+    "passes_T1_and_T2": false,
+    "passes_all_guardrails": true
+   },
+   "S3": {
+    "scr1_mean_pct": 95.0,
+    "scr1_std_pct": 0.0,
+    "final_mean_pct": 97.778,
+    "delta_vs_S1_pp": 15.556,
+    "paired_p": 0.0,
+    "checks": {
+     "T1_scr1_ge_80pct": true,
+     "T2_delta_ge_15pp": true,
+     "T2_sig_and_gt_3sigma": true,
+     "T3_stable_range": true,
+     "T3_stable_std": true,
+     "T4_guardrail_ok": true,
+     "T5_cost_ok": true
+    },
+    "passes_T1_and_T2": true,
+    "passes_all_guardrails": true
+   }
+  }
+ },
+ "frozen_hashes": {
+  "strategy_eval_set": "72531e9488ec70a5deec9cea3f193a7004b8746ba32b6fb17c790156807d9087",
+  "tasks_holdout": "ef5897eb31028d8efebe428335d21e112965af85b1f8777446fa62fc4b16c7ba",
+  "holdout_hash_file": "c4d2c42494a7d3cb346a5d3636647823c5d238071748b1ca95d77b1babb2fb66",
+  "code": {
+   "cloud/pipeline.py": "901f68a3c4403622778dc9e794bc773fe4f1f242fc044682ed6c2b6209566af7",
+   "cloud/prompts.py": "ff387e9073435452809e9d7e427a6b4ca4aad29ed5b99d0fa4d0de472e1da62b",
+   "cloud/llm/__init__.py": "7375fe9da9422c9ba6cb71bfb5bb430467f224c5a29773fb1563122389ff118f",
+   "compiler/api.py": "9bfaa322cd0a41e2abdee5c21e374f9f6ef8916198615adc77ff32535d66ac84",
+   "compiler/templates/catalog.py": "cb84bebb6cca0d53150c53bd5fd3d08d6cc9a7e25d12fca63e1514106bfd3c87",
+   "datasets/oracles.py": "cdf25c5cd0b11795e9b51d85df45080062b49c6f87fcf9d23a4999f05601fcf4",
+   "runtime_c/host/safevm_ctypes.py": "18b2d279509469bfb1676e2dff7025919316adec8ef8b6a0ea05fec66bc26c84",
+   "runtime_c/host/safevm.dll": "085f1c1a1fda8419a68f6563c08f55e79a504cd95cd8e3054212b8fb56396bdb",
+   "experiments/rq1/rq1_common.py": "db1dea2faacff3b933396ffdd449e2638301e10aa40f78b59b2e9f42e6b46521",
+   "experiments/rq1/10_strategy_eval.py": "9cb108a2f95a6622551630cc81445e55ec98279721adbb3a96e981649e0dc22c",
+   "experiments/rq1/20_aggregate.py": "e75fab145b02d1935b020b760b47cbb249fcb9255b21f7522de75769204c2c82",
+   "experiments/rq1/leak_patch.py": "9898fbc06414a9d06b26c9837fbbda54a634949a0f8020784a8de9cc721e3a26",
+   "experiments/rq1/01_leak_audit.py": "5bc67677f360273a21c2f047d9ef4dff42d607435252b9f46847a6f17e8d4cb0",
+   "experiments/rq1/30_holdout_final.py": "dcabe06b36045126fc1e3a37a9a448d362cfe20a22ef8f1004b5abe98adf0ab6",
+   "experiments/rq1/31_guardrail_dll.py": "9d7888302a9a640e1899e1e0f1503a750087e11cd73881071a9791ebd736d8a7",
+   "experiments/rq1/32_finalize.py": "1abafe4c3dde93712bfaafdbf4428947bacf34620786812831be8f2d4ab1d536",
+   "experiments/rq1/README.md": "32dc11c7b83ce098ebbc47865b40ba7d1d8e1b21989c6cd027cb7ceada8dd075"
+  }
+ },
+ "environment": {
+  "python": "3.13.14",
+  "provider": "dashscope",
+  "model": "deepseek-v4.1-flash-1214",
+  "temperature": 0.2,
+  "enable_thinking": false,
+  "max_repairs": 2
+ },
+ "post_freeze_runner_fix": {
+  "file": "experiments/rq1/30_holdout_final.py",
+  "at": "2027-01-01T02:58:35+0800",
+  "reason": "NameError in holdout runner before the first API call (no holdout generation, no score observed); thresholds and decision unchanged",
+  "original_sha256": "27de1ab0dcfca22b6d97e6b5c5aa3e2e56d2401cd1efe36f944d868ecbe83298",
+  "new_sha256": "dcabe06b36045126fc1e3a37a9a448d362cfe20a22ef8f1004b5abe98adf0ab6"
+ },
+ "post_freeze_changes": [
+  {
+   "file": "runtime_c/host/safevm.dll",
+   "original_sha256": "e8ef97f80c1130b4ba3984c0511c36ae08cf66827a3eadcedf0817d5fde8743f",
+   "current_sha256": "085f1c1a1fda8419a68f6563c08f55e79a504cd95cd8e3054212b8fb56396bdb",
+   "kind": "external_rebuild_by_parallel_agent (not RQ1; runtime_c sources unchanged, same byte size 62441)",
+   "affects_generation_or_scores": false,
+   "at": "2027-01-01T03:04:10+0800",
+   "verified_by": "experiments/rq1/33_dll_crosscheck.py -> artifacts/metrics/rq1_dll_crosscheck.json (100% verdict agreement on 538+340 first-attempt and 481+324 final-package replays)"
+  },
+  {
+   "file": "experiments/rq1/20_aggregate.py",
+   "original_sha256": "d47d8cd770f780f0358a018fac04a76a6eb4a3f01905291c9393a8ea584dc64e",
+   "current_sha256": "e75fab145b02d1935b020b760b47cbb249fcb9255b21f7522de75769204c2c82",
+   "kind": "offline_analysis_only",
+   "affects_generation_or_scores": false,
+   "at": "2027-01-01T03:03:16+0800"
+  },
+  {
+   "file": "experiments/rq1/31_guardrail_dll.py",
+   "original_sha256": "6a8ac66caa59b70d6beb945d93ae4224936bbd52a0fde2d26b0ca2f517b1ffde",
+   "current_sha256": "9d7888302a9a640e1899e1e0f1503a750087e11cd73881071a9791ebd736d8a7",
+   "kind": "offline_analysis_only",
+   "affects_generation_or_scores": false,
+   "at": "2027-01-01T03:03:16+0800"
+  },
+  {
+   "file": "runtime_c/include/safevm_abi.h",
+   "kind": "regenerated by parallel agent (spec/gen_spec.py) at 2027-01-01T03:01:57+08:00; ABI layout validated by compiler_selftest + host C tests + DLL cross-check; no RQ1 file changed",
+   "affects_generation_or_scores": false,
+   "at": "2027-01-01T03:04:10+0800"
+  }
+ ],
+ "dll_crosscheck": {
+  "artifact": "artifacts/metrics/rq1_dll_crosscheck.json",
+  "result": "current DLL reproduces every recorded semantic verdict (0 mismatches, 0 recompile errors)"
+ }
+}

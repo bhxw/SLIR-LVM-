@@ -1,0 +1,184 @@
+{
+  "date": "2027-01-01 03:15:53",
+  "simulated_hardware": false,
+  "chain": "TTS(cosyvoice-v3-flash) -> noise SNR -> ASR(qwen-audio-4-asr) -> LLM(deepseek-v4.1-flash-1214, S3) -> compile/oracle -> real STM32-A upload/activate/trial/confirm -> telemetry verify",
+  "model_llm": "deepseek-v4.1-flash-1214",
+  "strategy": "S3",
+  "tasks": [
+    {
+      "task_id": "dev_0002",
+      "family": "hysteresis_alarm",
+      "instruction": "做一个带迟滞的过倾报警：pitch > 二十四度 触发报警，pitch < 12 度 才清除，两者之间维持上一次状态（避免阈值抖动）；报警时等级1并点亮掩码1的灯。",
+      "period_ms": 50
+    },
+    {
+      "task_id": "dev_0003",
+      "family": "pose_sequence",
+      "instruction": "让舵机1按顺序摆出 3 个姿态（135° → 30° → 90°），每个姿态保持对应时间（700ms，900 ms，0.9秒）。整套动作只执行一次，执行完停在最后一个姿态。",
+      "period_ms": 50
+    },
+    {
+      "task_id": "dev_0004",
+      "family": "lux_tilt_combo",
+      "instruction": "环境光与倾角复合联动：只有当光照低于400 并且 俯仰角大于十五度时，才把LED常亮掩码设为7（0b0111）并把告警等级设为2（警告）；其余情况保持LED掩码2（0b0010）、告警等级0。控制周期50毫秒。",
+      "period_ms": 50
+    },
+    {
+      "task_id": "dev_0005",
+      "family": "reciprocate_patrol",
+      "instruction": "让舵机1按节拍巡检：30°（保持700毫秒）→ 135°（保持700毫秒），重复二轮，一直往复循环。",
+      "period_ms": 50
+    },
+    {
+      "task_id": "dev_0006",
+      "family": "estop_response",
+      "instruction": "安全响应规则：急停按下立刻双舵机回中位（90°）最高级告警（3）并全灯闪烁；正常时保持工作角度 舵机1 120°、舵机2 50°，告警清零。",
+      "period_ms": 50
+    },
+    {
+      "task_id": "dev_0007",
+      "family": "ramp_sweep",
+      "instruction": "舵机斜坡缓慢扫描：用变量保存舵机当前位置，初值 90 度（9000 百分度）；每个控制周期把位置增加3 度，到达110°或超过后保持不变，然后每拍把该位置写给舵机1。控制周期50毫秒。",
+      "period_ms": 50
+    },
+    {
+      "task_id": "dev_0008",
+      "family": "lux_ladder",
+      "instruction": "三档照明：lux < 80 → LED 掩码 5、告警 2；80 ≤ lux < 580 → LED 掩码 1、告警 0；lux ≥ 580 → LED 全灭、告警 0。",
+      "period_ms": 50
+    },
+    {
+      "task_id": "dev_0009",
+      "family": "proportional_level",
+      "instruction": "比例控制回正逻辑：p = 俯仰角，先夹紧到 ±30.0°；|p| 小于 1 度 时舵机1打到 90 度，否则舵机1 = 90 - p*50/100。控制周期50毫秒。",
+      "period_ms": 50
+    }
+  ],
+  "measured_snr_db": {
+    "0_clean": null,
+    "0_20dB": 20.01,
+    "0_10dB": 10.01,
+    "0_5dB": 5.01,
+    "1_clean": null,
+    "1_20dB": 19.99,
+    "1_10dB": 9.99,
+    "1_5dB": 4.99,
+    "2_clean": null,
+    "2_20dB": 20.0,
+    "2_10dB": 10.0,
+    "2_5dB": 5.0,
+    "3_clean": null,
+    "3_20dB": 20.0,
+    "3_10dB": 9.99,
+    "3_5dB": 5.0,
+    "4_clean": null,
+    "4_20dB": 19.99,
+    "4_10dB": 9.99,
+    "4_5dB": 4.99,
+    "5_clean": null,
+    "5_20dB": 19.99,
+    "5_10dB": 9.99,
+    "5_5dB": 4.99,
+    "6_clean": null,
+    "6_20dB": 20.01,
+    "6_10dB": 10.01,
+    "6_5dB": 5.01,
+    "7_clean": null,
+    "7_20dB": 19.99,
+    "7_10dB": 9.99,
+    "7_5dB": 4.99
+  },
+  "by_snr": {
+    "clean": {
+      "n": 8,
+      "asr_ok_rate": 1.0,
+      "asr_cer_mean": 0.0833,
+      "asr_exact_norm_rate": 0.0,
+      "asr_ms_mean": 890.7,
+      "llm_compile_rate": 1.0,
+      "llm_first_pass_semantic_rate": 0.75,
+      "llm_final_semantic_rate": 0.875,
+      "board_deploy_confirm_rate": 0.75,
+      "e2e_voice_to_confirmed_board_rate": 0.75,
+      "board_deploy_ms_mean": 2322.9
+    },
+    "20dB": {
+      "n": 8,
+      "asr_ok_rate": 1.0,
+      "asr_cer_mean": 0.0984,
+      "asr_exact_norm_rate": 0.0,
+      "asr_ms_mean": 954.4,
+      "llm_compile_rate": 1.0,
+      "llm_first_pass_semantic_rate": 0.5,
+      "llm_final_semantic_rate": 1.0,
+      "board_deploy_confirm_rate": 1.0,
+      "e2e_voice_to_confirmed_board_rate": 1.0,
+      "board_deploy_ms_mean": 1778.5
+    },
+    "10dB": {
+      "n": 8,
+      "asr_ok_rate": 1.0,
+      "asr_cer_mean": 0.0975,
+      "asr_exact_norm_rate": 0.125,
+      "asr_ms_mean": 879.2,
+      "llm_compile_rate": 1.0,
+      "llm_first_pass_semantic_rate": 0.5,
+      "llm_final_semantic_rate": 0.875,
+      "board_deploy_confirm_rate": 0.875,
+      "e2e_voice_to_confirmed_board_rate": 0.875,
+      "board_deploy_ms_mean": 1526.4
+    },
+    "5dB": {
+      "n": 8,
+      "asr_ok_rate": 1.0,
+      "asr_cer_mean": 0.0701,
+      "asr_exact_norm_rate": 0.0,
+      "asr_ms_mean": 895.1,
+      "llm_compile_rate": 1.0,
+      "llm_first_pass_semantic_rate": 0.5,
+      "llm_final_semantic_rate": 0.875,
+      "board_deploy_confirm_rate": 0.875,
+      "e2e_voice_to_confirmed_board_rate": 0.875,
+      "board_deploy_ms_mean": 1538.2
+    }
+  },
+  "total_llm_cost_cny_for_voice_test": 0.2452,
+  "rq3_latency_ms": {
+    "pc_compile_and_sign_200x": {
+      "n": 200,
+      "mean_ms": 4.37,
+      "p50_ms": 4.321,
+      "p95_ms": 5.463,
+      "min_ms": 2.89,
+      "max_ms": 6.76
+    },
+    "real_board_script_upload_store_30x": {
+      "n": 30,
+      "mean_ms": 485.49,
+      "p50_ms": 214.894,
+      "p95_ms": 2241.497,
+      "min_ms": 182.16,
+      "max_ms": 2290.69
+    },
+    "real_board_activate_ack_rtt_50x": {
+      "n": 50,
+      "mean_ms": 150.85,
+      "p50_ms": 151.177,
+      "p95_ms": 166.389,
+      "min_ms": 105.81,
+      "max_ms": 226.46
+    },
+    "real_board_switch_observed_in_fresh_telemetry_50x": {
+      "n": 50,
+      "mean_ms": 196.1,
+      "p50_ms": 153.406,
+      "p95_ms": 354.822,
+      "min_ms": 105.83,
+      "max_ms": 358.07,
+      "telemetry_note_zh": "观测终点为板端 5Hz(200ms)遥测上报携带新 active_seq，包含最多 200ms 遥测量化延迟"
+    },
+    "switch_obs_with_expected_output_count": 50,
+    "switch_trials": 50,
+    "llm_s3_generation_latency_ms_ref_rq1_holdout": "见 artifacts/metrics/rq1_holdout_final.json（S3 mean 1341.5ms / P95 1589.2ms）"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "date": "2027-01-01 03:15:53",
+  "simulated_hardware": false,
+  "pc_compile_and_sign_200x": {
+    "n": 200,
+    "mean_ms": 4.37,
+    "p50_ms": 4.321,
+    "p95_ms": 5.463,
+    "min_ms": 2.89,
+    "max_ms": 6.76
+  },
+  "real_board_script_upload_store_30x": {
+    "n": 30,
+    "mean_ms": 485.49,
+    "p50_ms": 214.894,
+    "p95_ms": 2241.497,
+    "min_ms": 182.16,
+    "max_ms": 2290.69
+  },
+  "real_board_activate_ack_rtt_50x": {
+    "n": 50,
+    "mean_ms": 150.85,
+    "p50_ms": 151.177,
+    "p95_ms": 166.389,
+    "min_ms": 105.81,
+    "max_ms": 226.46
+  },
+  "real_board_switch_observed_in_fresh_telemetry_50x": {
+    "n": 50,
+    "mean_ms": 196.1,
+    "p50_ms": 153.406,
+    "p95_ms": 354.822,
+    "min_ms": 105.83,
+    "max_ms": 358.07,
+    "telemetry_note_zh": "观测终点为板端 5Hz(200ms)遥测上报携带新 active_seq，包含最多 200ms 遥测量化延迟"
+  },
+  "switch_obs_with_expected_output_count": 50,
+  "switch_trials": 50,
+  "llm_s3_generation_latency_ms_ref_rq1_holdout": "见 artifacts/metrics/rq1_holdout_final.json（S3 mean 1341.5ms / P95 1589.2ms）",
+  "voice_asr_ms_by_snr": {
+    "clean": 890.7,
+    "20dB": 954.4,
+    "10dB": 879.2,
+    "5dB": 895.1
+  }
+}

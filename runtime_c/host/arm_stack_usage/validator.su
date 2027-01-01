@@ -1,0 +1,6 @@
+E:\Desktop\thesis\trustlogic\runtime_c\src\validator.c:135:13:val_stack_effect	8	static
+E:\Desktop\thesis\trustlogic\runtime_c\src\validator.c:66:12:val_decode	32	static
+E:\Desktop\thesis\trustlogic\runtime_c\src\validator.c:47:12:bit_get	0	static
+E:\Desktop\thesis\trustlogic\runtime_c\src\validator.c:362:12:val_merge	24	static
+E:\Desktop\thesis\trustlogic\runtime_c\src\validator.c:503:5:safevm_validate_body	72	static
+E:\Desktop\thesis\trustlogic\runtime_c\src\validator.c:556:5:safevm_validate_pkg_fields	32	static

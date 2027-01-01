@@ -1,0 +1,88 @@
+# step: cloud_unit
+# group: B  云端单元测试（64 项，含 FastAPI/WS）
+# command: [python] cloud/tests_unit.py
+# status: pass  exit=0  elapsed=16.82s
+# notes: unittest: Ran 64 tests, OK=True（metrics/cloud_unit.json 亦会刷新，运行后已恢复原有整档证据）
+
+## stdout
+test_missing_key_exits_2_without_traceback (__main__.TestApiProbeCli.test_missing_key_exits_2_without_traceback) ... ok
+test_l0_generation_with_blacklist_repair (__main__.TestCVariants.test_l0_generation_with_blacklist_repair) ... ok
+test_l1_fragment_injection_into_template (__main__.TestCVariants.test_l1_fragment_injection_into_template) ... ok
+test_link_wrapper_graceful_when_toolchain_missing (__main__.TestCVariants.test_link_wrapper_graceful_when_toolchain_missing) ... ok
+test_static_blacklist_hits (__main__.TestCVariants.test_static_blacklist_hits) ... ok
+test_attack_demos (__main__.TestDeploymentStateMachine.test_attack_demos) ... ok
+test_rollback_to_previous_confirmed_slot (__main__.TestDeploymentStateMachine.test_rollback_to_previous_confirmed_slot) ... ok
+test_tampered_package_rejected_locally (__main__.TestDeploymentStateMachine.test_tampered_package_rejected_locally) ... ok
+test_twenty_deployments_with_faults_at_5_and_12 (__main__.TestDeploymentStateMachine.test_twenty_deployments_with_faults_at_5_and_12) ... ok
+test_load_dotenv_does_not_override_existing (__main__.TestEnvAndSecrets.test_load_dotenv_does_not_override_existing) ... ok
+test_mask_key_never_full (__main__.TestEnvAndSecrets.test_mask_key_never_full) ... ok
+test_parse_dotenv_variants (__main__.TestEnvAndSecrets.test_parse_dotenv_variants) ... ok
+test_redact_keys_and_headers (__main__.TestEnvAndSecrets.test_redact_keys_and_headers) ... ok
+test_registry_never_stores_plain_key (__main__.TestEnvAndSecrets.test_registry_never_stores_plain_key) ... ok
+test_attack_demo_endpoint (__main__.TestFastAPI.test_attack_demo_endpoint) ... ok
+test_generate_job_and_versions (__main__.TestFastAPI.test_generate_job_and_versions) ... ok
+test_health_and_config (__main__.TestFastAPI.test_health_and_config) ... ok
+test_index_page_and_static (__main__.TestFastAPI.test_index_page_and_static) ... ok
+test_set_transport_injection (__main__.TestFastAPI.test_set_transport_injection) ... ok
+test_telemetry_and_metrics_endpoints (__main__.TestFastAPI.test_telemetry_and_metrics_endpoints) ... ok
+test_websocket_route_registered_and_hub_logic (__main__.TestFastAPI.test_websocket_route_registered_and_hub_logic)
+WS 路由注册 + 线程安全广播中心（不依赖 TestClient 的 WS 实现）。 ... ok
+test_clean_json_schema_removes_unsupported (__main__.TestLlmAdapters.test_clean_json_schema_removes_unsupported) ... ok
+test_cost_estimation (__main__.TestLlmAdapters.test_cost_estimation) ... ok
+test_dashscope_json_schema_cleaned_in_payload (__main__.TestLlmAdapters.test_dashscope_json_schema_cleaned_in_payload) ... ok
+test_dashscope_thinking_off_and_empty_retry (__main__.TestLlmAdapters.test_dashscope_thinking_off_and_empty_retry) ... ok
+test_dashscope_tool_calls_without_content_is_ok (__main__.TestLlmAdapters.test_dashscope_tool_calls_without_content_is_ok) ... ok
+test_extract_json_object_fenced_and_noisy (__main__.TestLlmAdapters.test_extract_json_object_fenced_and_noisy) ... ok
+test_extract_slir_text_empty_raises (__main__.TestLlmAdapters.test_extract_slir_text_empty_raises) ... ok
+test_extract_slir_text_fenced (__main__.TestLlmAdapters.test_extract_slir_text_fenced) ... ok
+test_compile_slir_and_disasm (__main__.TestPipelineIntegration.test_compile_slir_and_disasm) ... ok
+test_dataset_oracle_integration (__main__.TestPipelineIntegration.test_dataset_oracle_integration)
+真实数据集任务 → 激励 → VM 轨迹 → Test Oracle 的整条评测链。 ... ok
+test_first_pass_semantic_metric (__main__.TestPipelineIntegration.test_first_pass_semantic_metric) ... ok
+test_l2_template_generation (__main__.TestPipelineIntegration.test_l2_template_generation) ... ok
+test_l2_without_matching_templates_reports_reason (__main__.TestPipelineIntegration.test_l2_without_matching_templates_reports_reason) ... ok
+test_l3_generation_repair_loop_and_metrics (__main__.TestPipelineIntegration.test_l3_generation_repair_loop_and_metrics) ... ok
+test_pipeline_semantic_gate_uses_dataset_oracle (__main__.TestPipelineIntegration.test_pipeline_semantic_gate_uses_dataset_oracle) ... ok
+test_vm_bridge_runs_compiled_body (__main__.TestPipelineIntegration.test_vm_bridge_runs_compiled_body) ... ok
+test_assert_messages_no_leak_raises (__main__.TestPromptAntiLeak.test_assert_messages_no_leak_raises) ... ok
+test_prompt_view_only_instruction (__main__.TestPromptAntiLeak.test_prompt_view_only_instruction) ... ok
+test_prompts_never_contain_task_answers (__main__.TestPromptAntiLeak.test_prompts_never_contain_task_answers) ... ok
+test_allocate_seq_concurrent_400 (__main__.TestRegistry.test_allocate_seq_concurrent_400) ... ok
+test_allocate_seq_persists_across_restart (__main__.TestRegistry.test_allocate_seq_persists_across_restart) ... ok
+test_build_rollback_package_monotonic_and_identical (__main__.TestRegistry.test_build_rollback_package_monotonic_and_identical) ... ok
+test_build_rollback_wrong_node_rejected (__main__.TestRegistry.test_build_rollback_wrong_node_rejected) ... ok
+test_list_versions_sorted_desc_without_blobs (__main__.TestRegistry.test_list_versions_sorted_desc_without_blobs) ... ok
+test_ping_pong_and_telemetry (__main__.TestSimulatedTransport.test_ping_pong_and_telemetry) ... ok
+test_replay_old_seq_rejected (__main__.TestSimulatedTransport.test_replay_old_seq_rejected) ... ok
+test_test_run_returns_frame_results (__main__.TestSimulatedTransport.test_test_run_returns_frame_results) ... ok
+test_upload_chunk_corruption_retry (__main__.TestSimulatedTransport.test_upload_chunk_corruption_retry) ... ok
+test_app_js_syntax_with_node (__main__.TestStaticFrontend.test_app_js_syntax_with_node) ... ok
+test_css_braces_balanced (__main__.TestStaticFrontend.test_css_braces_balanced) ... ok
+test_files_exist_and_nonempty (__main__.TestStaticFrontend.test_files_exist_and_nonempty) ... ok
+test_frontend_routes_exist_in_api (__main__.TestStaticFrontend.test_frontend_routes_exist_in_api) ... ok
+test_index_has_five_tabs_and_badges (__main__.TestStaticFrontend.test_index_has_five_tabs_and_badges) ... ok
+test_js_brackets_balanced (__main__.TestStaticFrontend.test_js_brackets_balanced) ... ok
+test_no_external_cdn_dependencies (__main__.TestStaticFrontend.test_no_external_cdn_dependencies) ... ok
+test_add_snr_noise_accuracy (__main__.TestVoice.test_add_snr_noise_accuracy) ... ok
+test_add_snr_noise_no_clipping_on_loud_input (__main__.TestVoice.test_add_snr_noise_no_clipping_on_loud_input) ... ok
+test_endpoint_sources_declared (__main__.TestVoice.test_endpoint_sources_declared) ... ok
+test_multipart_body_builder (__main__.TestVoice.test_multipart_body_builder) ... ok
+test_pcm_to_wav_header (__main__.TestVoice.test_pcm_to_wav_header) ... ok
+test_play_wav_missing_file_graceful (__main__.TestVoice.test_play_wav_missing_file_graceful) ... ok
+test_tts_fixtures_cache_skips_paid_calls (__main__.TestVoice.test_tts_fixtures_cache_skips_paid_calls) ... ok
+test_ws_hello_and_ping_pong_over_real_server (__main__.TestWebSocketEndToEnd.test_ws_hello_and_ping_pong_over_real_server) ... ok
+
+----------------------------------------------------------------------
+Ran 64 tests in 15.622s
+
+OK
+
+
+[cloud_unit] 已写入 E:\Desktop\thesis\trustlogic\artifacts\metrics\cloud_unit.json
+[cloud_unit] 通过 64/64，失败 0，错误 0，跳过 0；FastAPI 测试已执行
+E:\Desktop\thesis\trustlogic\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+
+
+## stderr
+

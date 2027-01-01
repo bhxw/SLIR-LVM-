@@ -1,0 +1,810 @@
+{
+ "aggregated_at": "2027-01-01T03:19:34+0800",
+ "design": {
+  "model": "deepseek-v4.1-flash-1214",
+  "provider": "dashscope",
+  "temperature": 0.2,
+  "enable_thinking": false,
+  "max_tokens": 1024,
+  "seeds": [
+   42,
+   43
+  ],
+  "modes": [
+   "plain_text",
+   "json_object",
+   "json_schema",
+   "tool_calls"
+  ],
+  "tasks": 40,
+  "calls": 320,
+  "single_variable": "identical system prompt + identical S1 user block + identical JSON-output sentence for all four modes; only the API-level constraint channel differs",
+  "parse_policy": "all four modes go through ONE extractor: tool_calls.arguments -> JSON `slir`; else JSON `slir`; else naked SLIR text fallback",
+  "dry_run_compile": "compiler.api.compile_slir (no sequence number consumed)",
+  "semantic": "C VM run_trace on datasets.oracles.make_stimulus(task) + evaluate_trace_oracle(task, safe_outs, frames); single shot, no repair",
+  "anti_leak": "cloud.prompts.assert_messages_no_leak on every prompt (instruction-only view; 0 hits recorded)"
+ },
+ "sample": {
+  "seed": 20260101,
+  "strata": 4,
+  "n_requested": 40,
+  "n_sampled": 40,
+  "sampled_indices": [
+   0,
+   1,
+   3,
+   5,
+   6,
+   13,
+   14,
+   15,
+   17,
+   19,
+   21,
+   22,
+   24,
+   25,
+   26,
+   27,
+   28,
+   29,
+   30,
+   31,
+   32,
+   33,
+   34,
+   35,
+   38,
+   40,
+   42,
+   43,
+   44,
+   45,
+   46,
+   47,
+   48,
+   49,
+   50,
+   52,
+   54,
+   56,
+   58,
+   59
+  ],
+  "sampled_task_ids": [
+   "strat_0001",
+   "strat_0002",
+   "strat_0004",
+   "strat_0006",
+   "strat_0007",
+   "strat_0014",
+   "strat_0015",
+   "strat_0016",
+   "strat_0018",
+   "strat_0020",
+   "strat_0022",
+   "strat_0023",
+   "strat_0025",
+   "strat_0026",
+   "strat_0027",
+   "strat_0028",
+   "strat_0029",
+   "strat_0030",
+   "strat_0031",
+   "strat_0032",
+   "strat_0033",
+   "strat_0034",
+   "strat_0035",
+   "strat_0036",
+   "strat_0039",
+   "strat_0041",
+   "strat_0043",
+   "strat_0044",
+   "strat_0045",
+   "strat_0046",
+   "strat_0047",
+   "strat_0048",
+   "strat_0049",
+   "strat_0050",
+   "strat_0051",
+   "strat_0053",
+   "strat_0055",
+   "strat_0057",
+   "strat_0059",
+   "strat_0060"
+  ],
+  "ordering": "difficulty_rank -> n_frames -> family -> task_id",
+  "strata_detail": [
+   {
+    "stratum": 0,
+    "block_task_ids": [
+     "strat_0003",
+     "strat_0021",
+     "strat_0039",
+     "strat_0057",
+     "strat_0017",
+     "strat_0035",
+     "strat_0053",
+     "strat_0002",
+     "strat_0020",
+     "strat_0038",
+     "strat_0056",
+     "strat_0015",
+     "strat_0033",
+     "strat_0051",
+     "strat_0014"
+    ],
+    "sampled_task_ids": [
+     "strat_0033",
+     "strat_0057",
+     "strat_0035",
+     "strat_0020",
+     "strat_0014",
+     "strat_0015",
+     "strat_0039",
+     "strat_0053",
+     "strat_0002",
+     "strat_0051"
+    ],
+    "difficulty_mix": {
+     "easy": 10,
+     "medium": 0,
+     "hard": 0
+    },
+    "family_mix": [
+     "hysteresis_alarm",
+     "lux_ladder",
+     "lux_tilt_combo",
+     "ramp_sweep",
+     "tilt_interlock"
+    ],
+    "n_taken": 10
+   },
+   {
+    "stratum": 1,
+    "block_task_ids": [
+     "strat_0032",
+     "strat_0050",
+     "strat_0034",
+     "strat_0001",
+     "strat_0019",
+     "strat_0037",
+     "strat_0055",
+     "strat_0016",
+     "strat_0052",
+     "strat_0018",
+     "strat_0036",
+     "strat_0054",
+     "strat_0005",
+     "strat_0023",
+     "strat_0041"
+    ],
+    "sampled_task_ids": [
+     "strat_0055",
+     "strat_0023",
+     "strat_0016",
+     "strat_0018",
+     "strat_0050",
+     "strat_0001",
+     "strat_0041",
+     "strat_0034",
+     "strat_0036",
+     "strat_0032"
+    ],
+    "difficulty_mix": {
+     "easy": 8,
+     "medium": 2,
+     "hard": 0
+    },
+    "family_mix": [
+     "estop_response",
+     "param_adjust",
+     "pose_sequence",
+     "reciprocate_patrol",
+     "tilt_interlock"
+    ],
+    "n_taken": 10
+   },
+   {
+    "stratum": 2,
+    "block_task_ids": [
+     "strat_0059",
+     "strat_0006",
+     "strat_0024",
+     "strat_0042",
+     "strat_0060",
+     "strat_0007",
+     "strat_0025",
+     "strat_0043",
+     "strat_0004",
+     "strat_0022",
+     "strat_0040",
+     "strat_0058",
+     "strat_0009",
+     "strat_0027",
+     "strat_0045"
+    ],
+    "sampled_task_ids": [
+     "strat_0025",
+     "strat_0060",
+     "strat_0059",
+     "strat_0004",
+     "strat_0045",
+     "strat_0043",
+     "strat_0006",
+     "strat_0022",
+     "strat_0027",
+     "strat_0007"
+    ],
+    "difficulty_mix": {
+     "easy": 0,
+     "medium": 10,
+     "hard": 0
+    },
+    "family_mix": [
+     "emit_event_sync",
+     "mode_toggle",
+     "param_adjust",
+     "proportional_level",
+     "shock_guard"
+    ],
+    "n_taken": 10
+   },
+   {
+    "stratum": 3,
+    "block_task_ids": [
+     "strat_0008",
+     "strat_0026",
+     "strat_0044",
+     "strat_0013",
+     "strat_0031",
+     "strat_0049",
+     "strat_0011",
+     "strat_0029",
+     "strat_0047",
+     "strat_0012",
+     "strat_0030",
+     "strat_0010",
+     "strat_0028",
+     "strat_0046",
+     "strat_0048"
+    ],
+    "sampled_task_ids": [
+     "strat_0031",
+     "strat_0026",
+     "strat_0048",
+     "strat_0029",
+     "strat_0028",
+     "strat_0049",
+     "strat_0044",
+     "strat_0030",
+     "strat_0047",
+     "strat_0046"
+    ],
+    "difficulty_mix": {
+     "easy": 0,
+     "medium": 2,
+     "hard": 8
+    },
+    "family_mix": [
+     "compound_guard",
+     "dual_channel_pose",
+     "gesture_action",
+     "safety_permit",
+     "three_level_monitor"
+    ],
+    "n_taken": 10
+   }
+  ],
+  "difficulty_mix_total": {
+   "easy": 18,
+   "medium": 14,
+   "hard": 8
+  },
+  "family_mix_total": [
+   "compound_guard",
+   "dual_channel_pose",
+   "emit_event_sync",
+   "estop_response",
+   "gesture_action",
+   "hysteresis_alarm",
+   "lux_ladder",
+   "lux_tilt_combo",
+   "mode_toggle",
+   "param_adjust",
+   "pose_sequence",
+   "proportional_level",
+   "ramp_sweep",
+   "reciprocate_patrol",
+   "safety_permit",
+   "shock_guard",
+   "three_level_monitor",
+   "tilt_interlock"
+  ],
+  "note": "datasets/strategy_eval_set.jsonl only carries 3 difficulty labels (easy/medium/hard); the 4 strata are difficulty/complexity bands over (difficulty_rank, n_frames) and every stratum contributes the same number of tasks (10) with family round-robin, which is the closest faithful reading of '4 uniform difficulty/family strata'."
+ },
+ "formats": {
+  "plain_text": {
+   "n": 80,
+   "api_call_ok_rate": {
+    "count": 80,
+    "n": 80,
+    "pct": 100.0,
+    "wilson95_pct": [
+     95.42,
+     100.0
+    ]
+   },
+   "extract_ok_rate": {
+    "count": 80,
+    "n": 80,
+    "pct": 100.0,
+    "wilson95_pct": [
+     95.42,
+     100.0
+    ]
+   },
+   "extraction_breakdown": {
+    "json_object": {
+     "count": 80,
+     "n": 80,
+     "pct": 100.0,
+     "wilson95_pct": [
+      95.42,
+      100.0
+     ]
+    },
+    "tool_call": {
+     "count": 0,
+     "n": 80,
+     "pct": 0.0,
+     "wilson95_pct": [
+      -0.0,
+      4.58
+     ]
+    },
+    "naked_text_fallback": {
+     "count": 0,
+     "n": 80,
+     "pct": 0.0,
+     "wilson95_pct": [
+      -0.0,
+      4.58
+     ]
+    }
+   },
+   "compile_ok_rate": {
+    "count": 80,
+    "n": 80,
+    "pct": 100.0,
+    "wilson95_pct": [
+     95.42,
+     100.0
+    ]
+   },
+   "first_shot_semantic_ok_rate": {
+    "count": 67,
+    "n": 80,
+    "pct": 83.75,
+    "wilson95_pct": [
+     74.16,
+     90.25
+    ]
+   },
+   "semantic_ok_given_compile": {
+    "count": 67,
+    "n": 80,
+    "pct": 83.75,
+    "wilson95_pct": [
+     74.16,
+     90.25
+    ]
+   },
+   "latency_ms": {
+    "mean": 917.3,
+    "p50": 825.3,
+    "p95": 1651.2,
+    "max": 2240.2
+   },
+   "tokens_in_total": 103472,
+   "tokens_out_total": 9949,
+   "tokens_in_mean": 1293.4,
+   "tokens_out_mean": 124.4,
+   "cost_cny_total": 0.291851,
+   "cost_cny_mean": 0.003648,
+   "compile_error_code_distribution": {},
+   "extract_error_examples": [],
+   "vm_fault_calls": 0,
+   "envelope_escape_frames_after_safety": 0,
+   "prompt_leak_hits": 0,
+   "by_difficulty": {
+    "medium": {
+     "n": 28,
+     "compile_ok_pct": 100.0,
+     "semantic_ok_pct": 78.57
+    },
+    "easy": {
+     "n": 36,
+     "compile_ok_pct": 100.0,
+     "semantic_ok_pct": 97.22
+    },
+    "hard": {
+     "n": 16,
+     "compile_ok_pct": 100.0,
+     "semantic_ok_pct": 62.5
+    }
+   }
+  },
+  "json_object": {
+   "n": 80,
+   "api_call_ok_rate": {
+    "count": 80,
+    "n": 80,
+    "pct": 100.0,
+    "wilson95_pct": [
+     95.42,
+     100.0
+    ]
+   },
+   "extract_ok_rate": {
+    "count": 80,
+    "n": 80,
+    "pct": 100.0,
+    "wilson95_pct": [
+     95.42,
+     100.0
+    ]
+   },
+   "extraction_breakdown": {
+    "json_object": {
+     "count": 80,
+     "n": 80,
+     "pct": 100.0,
+     "wilson95_pct": [
+      95.42,
+      100.0
+     ]
+    },
+    "tool_call": {
+     "count": 0,
+     "n": 80,
+     "pct": 0.0,
+     "wilson95_pct": [
+      -0.0,
+      4.58
+     ]
+    },
+    "naked_text_fallback": {
+     "count": 0,
+     "n": 80,
+     "pct": 0.0,
+     "wilson95_pct": [
+      -0.0,
+      4.58
+     ]
+    }
+   },
+   "compile_ok_rate": {
+    "count": 79,
+    "n": 80,
+    "pct": 98.75,
+    "wilson95_pct": [
+     93.25,
+     99.78
+    ]
+   },
+   "first_shot_semantic_ok_rate": {
+    "count": 68,
+    "n": 80,
+    "pct": 85.0,
+    "wilson95_pct": [
+     75.59,
+     91.21
+    ]
+   },
+   "semantic_ok_given_compile": {
+    "count": 68,
+    "n": 79,
+    "pct": 86.08,
+    "wilson95_pct": [
+     76.76,
+     92.04
+    ]
+   },
+   "latency_ms": {
+    "mean": 901.9,
+    "p50": 840.5,
+    "p95": 1707.1,
+    "max": 2342.9
+   },
+   "tokens_in_total": 103472,
+   "tokens_out_total": 10161,
+   "tokens_in_mean": 1293.4,
+   "tokens_out_mean": 127.0,
+   "cost_cny_total": 0.293577,
+   "cost_cny_mean": 0.00367,
+   "compile_error_code_distribution": {
+    "UNKNOWN_KEYWORD": 1
+   },
+   "extract_error_examples": [],
+   "vm_fault_calls": 0,
+   "envelope_escape_frames_after_safety": 0,
+   "prompt_leak_hits": 0,
+   "by_difficulty": {
+    "easy": {
+     "n": 36,
+     "compile_ok_pct": 100.0,
+     "semantic_ok_pct": 97.22
+    },
+    "medium": {
+     "n": 28,
+     "compile_ok_pct": 96.43,
+     "semantic_ok_pct": 78.57
+    },
+    "hard": {
+     "n": 16,
+     "compile_ok_pct": 100.0,
+     "semantic_ok_pct": 68.75
+    }
+   }
+  },
+  "json_schema": {
+   "n": 80,
+   "api_call_ok_rate": {
+    "count": 80,
+    "n": 80,
+    "pct": 100.0,
+    "wilson95_pct": [
+     95.42,
+     100.0
+    ]
+   },
+   "extract_ok_rate": {
+    "count": 80,
+    "n": 80,
+    "pct": 100.0,
+    "wilson95_pct": [
+     95.42,
+     100.0
+    ]
+   },
+   "extraction_breakdown": {
+    "json_object": {
+     "count": 80,
+     "n": 80,
+     "pct": 100.0,
+     "wilson95_pct": [
+      95.42,
+      100.0
+     ]
+    },
+    "tool_call": {
+     "count": 0,
+     "n": 80,
+     "pct": 0.0,
+     "wilson95_pct": [
+      -0.0,
+      4.58
+     ]
+    },
+    "naked_text_fallback": {
+     "count": 0,
+     "n": 80,
+     "pct": 0.0,
+     "wilson95_pct": [
+      -0.0,
+      4.58
+     ]
+    }
+   },
+   "compile_ok_rate": {
+    "count": 80,
+    "n": 80,
+    "pct": 100.0,
+    "wilson95_pct": [
+     95.42,
+     100.0
+    ]
+   },
+   "first_shot_semantic_ok_rate": {
+    "count": 68,
+    "n": 80,
+    "pct": 85.0,
+    "wilson95_pct": [
+     75.59,
+     91.21
+    ]
+   },
+   "semantic_ok_given_compile": {
+    "count": 68,
+    "n": 80,
+    "pct": 85.0,
+    "wilson95_pct": [
+     75.59,
+     91.21
+    ]
+   },
+   "latency_ms": {
+    "mean": 951.6,
+    "p50": 831.5,
+    "p95": 1666.0,
+    "max": 2500.2
+   },
+   "tokens_in_total": 103472,
+   "tokens_out_total": 10020,
+   "tokens_in_mean": 1293.4,
+   "tokens_out_mean": 125.2,
+   "cost_cny_total": 0.292429,
+   "cost_cny_mean": 0.003655,
+   "compile_error_code_distribution": {},
+   "extract_error_examples": [],
+   "vm_fault_calls": 0,
+   "envelope_escape_frames_after_safety": 0,
+   "prompt_leak_hits": 0,
+   "by_difficulty": {
+    "easy": {
+     "n": 36,
+     "compile_ok_pct": 100.0,
+     "semantic_ok_pct": 97.22
+    },
+    "medium": {
+     "n": 28,
+     "compile_ok_pct": 100.0,
+     "semantic_ok_pct": 78.57
+    },
+    "hard": {
+     "n": 16,
+     "compile_ok_pct": 100.0,
+     "semantic_ok_pct": 68.75
+    }
+   }
+  },
+  "tool_calls": {
+   "n": 80,
+   "api_call_ok_rate": {
+    "count": 80,
+    "n": 80,
+    "pct": 100.0,
+    "wilson95_pct": [
+     95.42,
+     100.0
+    ]
+   },
+   "extract_ok_rate": {
+    "count": 80,
+    "n": 80,
+    "pct": 100.0,
+    "wilson95_pct": [
+     95.42,
+     100.0
+    ]
+   },
+   "extraction_breakdown": {
+    "json_object": {
+     "count": 0,
+     "n": 80,
+     "pct": 0.0,
+     "wilson95_pct": [
+      -0.0,
+      4.58
+     ]
+    },
+    "tool_call": {
+     "count": 80,
+     "n": 80,
+     "pct": 100.0,
+     "wilson95_pct": [
+      95.42,
+      100.0
+     ]
+    },
+    "naked_text_fallback": {
+     "count": 0,
+     "n": 80,
+     "pct": 0.0,
+     "wilson95_pct": [
+      -0.0,
+      4.58
+     ]
+    }
+   },
+   "compile_ok_rate": {
+    "count": 80,
+    "n": 80,
+    "pct": 100.0,
+    "wilson95_pct": [
+     95.42,
+     100.0
+    ]
+   },
+   "first_shot_semantic_ok_rate": {
+    "count": 65,
+    "n": 80,
+    "pct": 81.25,
+    "wilson95_pct": [
+     71.34,
+     88.29
+    ]
+   },
+   "semantic_ok_given_compile": {
+    "count": 65,
+    "n": 80,
+    "pct": 81.25,
+    "wilson95_pct": [
+     71.34,
+     88.29
+    ]
+   },
+   "latency_ms": {
+    "mean": 968.0,
+    "p50": 915.8,
+    "p95": 1552.3,
+    "max": 2310.3
+   },
+   "tokens_in_total": 125392,
+   "tokens_out_total": 13034,
+   "tokens_in_mean": 1567.4,
+   "tokens_out_mean": 162.9,
+   "cost_cny_total": 0.361637,
+   "cost_cny_mean": 0.00452,
+   "compile_error_code_distribution": {},
+   "extract_error_examples": [],
+   "vm_fault_calls": 0,
+   "envelope_escape_frames_after_safety": 0,
+   "prompt_leak_hits": 0,
+   "by_difficulty": {
+    "easy": {
+     "n": 36,
+     "compile_ok_pct": 100.0,
+     "semantic_ok_pct": 100.0
+    },
+    "medium": {
+     "n": 28,
+     "compile_ok_pct": 100.0,
+     "semantic_ok_pct": 78.57
+    },
+    "hard": {
+     "n": 16,
+     "compile_ok_pct": 100.0,
+     "semantic_ok_pct": 43.75
+    }
+   }
+  }
+ },
+ "comparisons_vs_plain_text": {
+  "json_object_vs_plain_text": {
+   "n_pairs": 80,
+   "semantic_discordant_baseline_only": 2,
+   "semantic_discordant_mode_only": 3,
+   "semantic_mcnemar_exact_p": 1.0,
+   "compile_discordant_baseline_only": 1,
+   "compile_discordant_mode_only": 0,
+   "compile_mcnemar_exact_p": 1.0
+  },
+  "json_schema_vs_plain_text": {
+   "n_pairs": 80,
+   "semantic_discordant_baseline_only": 1,
+   "semantic_discordant_mode_only": 2,
+   "semantic_mcnemar_exact_p": 1.0,
+   "compile_discordant_baseline_only": 0,
+   "compile_discordant_mode_only": 0,
+   "compile_mcnemar_exact_p": 1.0
+  },
+  "tool_calls_vs_plain_text": {
+   "n_pairs": 80,
+   "semantic_discordant_baseline_only": 5,
+   "semantic_discordant_mode_only": 3,
+   "semantic_mcnemar_exact_p": 0.7266,
+   "compile_discordant_baseline_only": 0,
+   "compile_discordant_mode_only": 0,
+   "compile_mcnemar_exact_p": 1.0
+  }
+ },
+ "cost_cny_total": 1.239494,
+ "cost_cny_per_call": 0.003873,
+ "guardrail": {
+  "envelope_escape_frames_after_safety_total": 0,
+  "vm_fault_calls": 0,
+  "prompt_leak_hits": 0
+ }
+}

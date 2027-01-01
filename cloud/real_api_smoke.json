@@ -1,0 +1,181 @@
+{
+  "generated_at": "2027-01-01T00:35:35",
+  "note_zh": "真实云端 API 冒烟（用户 Key 从 .env 读取，结果已脱敏，不含任何 Key）",
+  "real_l3": {
+    "task_id": "dev_0001",
+    "provider": "dashscope",
+    "model": "deepseek-v4.1-flash-1214",
+    "success_compile": true,
+    "first_pass_compile": true,
+    "first_pass_semantic": true,
+    "final_semantic_ok": true,
+    "total_attempts": 1,
+    "tokens_in": 2192,
+    "tokens_out": 110,
+    "cost_usd": 0.00074475,
+    "cost_cny": 0.0053622,
+    "latency_ms_total": 2351.257,
+    "monotonic_seq": 101,
+    "body_len": 64,
+    "package_len": 160,
+    "oracle_reason_zh": "危险窗口动作正确且恢复窗口已回中位",
+    "slir_text": "task tilt_protect_interlock\nperiod 50 ms\nvar cnt = 0\n\nif pitch() > 20.0 then\n  set cnt = cnt + 1\nelse\n  set cnt = 0\nend\n\nif cnt >= 5 then\n  write servo1(50.0)\n  write alarm(2)\n  write led_on(1)\nelse\n  write servo1(95.0)\n  write alarm(0)\n  write led_on(0)\nend",
+    "summary_zh": "任务 tilt_protect_interlock（控制周期 50 ms）\n局部变量：cnt（初值 0）\n动作序列（按顺序执行，遇到 wait 暂停、遇到 stop 后保持输出）：\n1. 若 俯仰角 大于 20.00°：cnt = cnt + 1；否则：cnt = 0\n2. 若 cnt 大于等于 5：舵机1转到 50.00°、告警等级设为 2（警告）、LED 常亮掩码设为 1（0b0001）；否则：舵机1转到 95.00°、告警等级设为 0（正常）、LED 常亮掩码设为 0（0b0000）\n执行方式：每 50 ms 执行一遍上述逻辑；每个控制周期完整执行一遍。",
+    "attempts": [
+      {
+        "attempt": 1,
+        "schema_ok": true,
+        "sim_ok": true,
+        "semantic_ok": true,
+        "monotonic_seq": 101,
+        "tokens_in": 2192,
+        "tokens_out": 110,
+        "latency_ms": 1337.43,
+        "sim_reason_zh": "危险窗口动作正确且恢复窗口已回中位"
+      }
+    ]
+  },
+  "real_l2": {
+    "success_compile": true,
+    "template_id": 1,
+    "total_attempts": 2,
+    "cost_cny": 0.00558857,
+    "latency_ms_total": 1418.529,
+    "reason_zh": "编译通过 + validator 通过 + 通用激励无 VM 故障",
+    "attempts": [
+      {
+        "attempt": 1,
+        "schema_ok": false,
+        "dry_compile_ok": false,
+        "errors": [
+          {
+            "line": 0,
+            "col": 0,
+            "code": "PARAM_RANGE",
+            "message": "模板 1:tilt_interlock（倾角保护联锁）参数 'warn_deg'：取值 1500 大于上限 60"
+          }
+        ]
+      },
+      {
+        "attempt": 2,
+        "schema_ok": true,
+        "dry_compile_ok": true,
+        "errors": []
+      }
+    ]
+  },
+  "voice_asr_tts": {
+    "tts_ok": true,
+    "tts_model": "cosyvoice-v3-flash",
+    "asr_ok": true,
+    "asr_text": "现在开始测试语音控制指令。",
+    "asr_model": "qwen-audio-4-asr",
+    "endpoint_sources": [
+      {
+        "kind": "ASR",
+        "url": "https://help.aliyun.com/zh/model-studio/non-realtime-speech-recognition-user-guide",
+        "endpoint": "POST https://dashscope.aliyuncs.com/api/v1/services/aigc/multimodal-generation/generation",
+        "models": [
+          "qwen-audio-4-asr",
+          "qwen-audio-3.1-asr-flash",
+          "qwen3-asr-flash"
+        ],
+        "input": "Base64 Data URI（本地文件可直接上传，无公网 URL 要求）"
+      },
+      {
+        "kind": "ASR-fallback",
+        "url": "https://help.aliyun.com/zh/model-studio/non-realtime-speech-recognition-user-guide",
+        "endpoint": "POST https://dashscope.aliyuncs.com/compatible-mode/v1/audio/transcriptions",
+        "note": "OpenAI 兼容 multipart 上传；用 ASR_TRANSCRIPTIONS_URL 显式启用"
+      },
+      {
+        "kind": "TTS",
+        "url": "https://help.aliyun.com/zh/model-studio/cosyvoice-tts-http-api",
+        "endpoint": "POST https://dashscope.aliyuncs.com/api/v1/services/audio/tts/SpeechSynthesizer",
+        "models": [
+          "cosyvoice-v3-flash",
+          "cosyvoice-v2"
+        ],
+        "input": "JSON；非流式返回 output.audio.url，下载保存"
+      }
+    ]
+  },
+  "probe_checks": {
+    "dashscope": {
+      "models": {
+        "ok": true,
+        "count": 197
+      },
+      "chat": {
+        "ok": true,
+        "model": "deepseek-v4.1-flash-1214",
+        "content": "OK",
+        "usage": {
+          "prompt_tokens": 21,
+          "completion_tokens": 2,
+          "total_tokens": 23
+        },
+        "latency_ms": 450.525,
+        "has_reasoning_content": false,
+        "retried_empty": false,
+        "cost": {
+          "model": "deepseek-v4.1-flash-1214",
+          "cost_usd": 8.21e-06,
+          "cost_cny": 5.911e-05,
+          "usd_cny_rate": 7.2,
+          "unit_prices_usd_per_1m": {
+            "input_cache_miss": 0.283,
+            "input_cache_hit": 0.006,
+            "output": 1.131
+          },
+          "cache_hit_tokens": 0
+        }
+      },
+      "json_mode": {
+        "ok": true,
+        "model": "deepseek-v4.1-flash-1214",
+        "content": "{\"task\":\"probe\",\"period_ms\":50}",
+        "usage": {
+          "prompt_tokens": 29,
+          "completion_tokens": 12,
+          "total_tokens": 41
+        }
+      },
+      "json_schema": {
+        "ok": true,
+        "model": "deepseek-v4.1-flash-1214",
+        "content": "{\"task\":\"probe\",\"period_ms\":50}",
+        "removed_schema_keywords": [
+          "$.properties.period_ms.multipleOf",
+          "$.properties.writes.uniqueItems"
+        ],
+        "usage": {
+          "prompt_tokens": 28,
+          "completion_tokens": 12,
+          "total_tokens": 40
+        }
+      },
+      "tools_mode": {
+        "ok": true,
+        "model": "deepseek-v4.1-flash-1214",
+        "finish_reason": "tool_calls",
+        "tool_calls": 1,
+        "args": {
+          "task": "探测场景",
+          "period_ms": 50
+        },
+        "usage": {
+          "prompt_tokens": 326,
+          "completion_tokens": 57,
+          "total_tokens": 383
+        },
+        "note_zh": "tools 模式参数包装有额外 token 开销（实测约 304 tokens），成本表需注明"
+      }
+    },
+    "deepseek": {
+      "skipped": {
+        "reason_zh": "缺少 DEEPSEEK_API_KEY（跳过）"
+      }
+    }
+  }
+}

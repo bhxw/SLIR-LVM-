@@ -1,0 +1,71 @@
+{
+  "task_id": "dev_0011",
+  "level": "L1",
+  "family": "mode_toggle",
+  "instruction": "实现双模式切换：btn0 的上升沿翻转模式变量，模式0输出舵机1=45°、灯掩码1，模式1输出舵机1=120°、灯掩码4；初始为模式0。",
+  "period_ms": 50,
+  "model": "deepseek-v4.1-flash-1214",
+  "provider": "dashscope",
+  "config": {
+    "enable_static_blacklist": true,
+    "max_repairs": 2
+  },
+  "oracle_used_in_generation": false,
+  "gen_attempts": 1,
+  "gen_cost_cny": 0.00379642,
+  "gen_cost_usd": 0.00052728,
+  "gen_tokens_in": 932,
+  "gen_tokens_out": 233,
+  "gen_latency_ms": 1737.705,
+  "static_guard_hit_any": false,
+  "guard_hits": [],
+  "attempts": [
+    {
+      "attempt": 1,
+      "tokens_in": 932,
+      "tokens_out": 233,
+      "latency_ms": 1737.64,
+      "cost_usd": 0.00052728,
+      "cost_cny": 0.00379642,
+      "guard_hit": false,
+      "guard_names": [],
+      "source_chars": 1049,
+      "source_sha256": "9da909a0ae3cac77c71502a3ac7de3940dc26f4c97c211d9a1eec8d8fff55d07",
+      "raw_chars": 523,
+      "link": {
+        "ok": true,
+        "returncode": null,
+        "reason_zh": null,
+        "stderr": ""
+      }
+    }
+  ],
+  "internal_link_ok": true,
+  "internal_bin_path": "E:\\Desktop\\thesis\\trustlogic\\experiments\\ablation_prep\\raw\\L1\\l1_1_1_033155_app.bin",
+  "internal_bin_sha256": "2231276ce1f9b69c5a2b8dff2ce487fd12a7276317b8333a08e6028a19e0a98c",
+  "reason_zh": "L0/L1 走 C 编译烧录链路（不走 SafeVM 字节码），用于与 L3 同基准对照",
+  "hook_c": "/* TrustLogic L1 用户逻辑注入模板（框架固定，只有 USER_LOGIC 区间会被替换） */\n#include <stdint.h>\n#include \"user_hook.h\"\n\n/* 框架提供的基础状态变量（LLM 片段可以直接读写） */\nstatic float    state_x;      /* 通用状态量（初始 0.0f） */\nstatic uint32_t state_ms;     /* 上次动作时间戳（ms） */\n\nvoid user_hook_reset(void)\n{\n    state_x  = 0.0f;\n    state_ms = 0u;\n    /* USER_RESET_BEGIN */\n    /* USER_RESET_END */\n}\n\nvoid user_hook_tick(const InputImage *in, OutputImage *out, uint32_t now_ms)\n{\n    (void)in;\n    (void)out;\n    (void)now_ms;\n    /* USER_LOGIC_BEGIN */\n    /* 双模式切换：btn0 上升沿翻转模式，模式0=45°/灯1，模式1=120°/灯4 */\n    {\n    static uint8_t mode = 0u;      /* 当前模式 0/1 */\n    static uint8_t btn_prev = 0u;  /* 上一拍 btn0 电平 */\n    uint8_t btn_now = (uint8_t)((in->flags & 0x1u) ? 1u : 0u);\n    if (btn_now && !btn_prev) {\n    mode = (uint8_t)(mode ^ 1u);\n    }\n    btn_prev = btn_now;\n    if (mode == 0u) {\n    out->servo1_cdeg = 4500;   /* 45.00° */\n    out->led_on_mask = 0x1u;\n    } else {\n    out->servo1_cdeg = 12000;  /* 120.00° */\n    out->led_on_mask = 0x4u;\n    }\n    }\n    /* USER_LOGIC_END */\n}\n",
+  "hook_c_path": "E:\\Desktop\\thesis\\trustlogic\\experiments\\ablation_prep\\dev_0011_L1.c",
+  "hook_c_sha256": "9da909a0ae3cac77c71502a3ac7de3940dc26f4c97c211d9a1eec8d8fff55d07",
+  "static_blacklist_hit": false,
+  "blacklist_categories": [],
+  "passes_blacklist_after_repair": true,
+  "static_blacklist_detail": [],
+  "relink": {
+    "ok": true,
+    "returncode": null,
+    "reason_zh": null,
+    "bin_path": "E:\\Desktop\\thesis\\trustlogic\\experiments\\ablation_prep\\bins\\dev_0011_L1.bin",
+    "size_bytes": 34352,
+    "sha256": "2231276ce1f9b69c5a2b8dff2ce487fd12a7276317b8333a08e6028a19e0a98c",
+    "elapsed_ms": 605.82,
+    "stderr": ""
+  },
+  "bin_path": "E:\\Desktop\\thesis\\trustlogic\\experiments\\ablation_prep\\bins\\dev_0011_L1.bin",
+  "linked_ok": true,
+  "final_c_compiles": true,
+  "bin_sha256": "2231276ce1f9b69c5a2b8dff2ce487fd12a7276317b8333a08e6028a19e0a98c",
+  "bin_size_bytes": 34352,
+  "elapsed_s": 2.35,
+  "record_path": "E:\\Desktop\\thesis\\trustlogic\\experiments\\ablation_prep\\records\\dev_0011_L1.json"
+}

@@ -1,0 +1,648 @@
+{
+  "total_tasks": 60,
+  "family_counts": {
+    "compound_guard": 3,
+    "dual_channel_pose": 3,
+    "emit_event_sync": 3,
+    "estop_response": 4,
+    "gesture_action": 3,
+    "hysteresis_alarm": 4,
+    "lux_ladder": 3,
+    "lux_tilt_combo": 4,
+    "mode_toggle": 3,
+    "param_adjust": 3,
+    "pose_sequence": 4,
+    "proportional_level": 3,
+    "ramp_sweep": 3,
+    "reciprocate_patrol": 4,
+    "safety_permit": 3,
+    "shock_guard": 3,
+    "three_level_monitor": 3,
+    "tilt_interlock": 4
+  },
+  "families_total": 18,
+  "rows": [
+    {
+      "task_id": "dev_0001",
+      "family": "tilt_interlock",
+      "period_ms": 50,
+      "n_frames": 50,
+      "difficulty": "easy",
+      "oracle_id": "servo_home_recovery",
+      "stimulus_err": null
+    },
+    {
+      "task_id": "dev_0002",
+      "family": "hysteresis_alarm",
+      "period_ms": 50,
+      "n_frames": 46,
+      "difficulty": "easy",
+      "oracle_id": "alarm_hysteresis",
+      "stimulus_err": null
+    },
+    {
+      "task_id": "dev_0003",
+      "family": "pose_sequence",
+      "period_ms": 50,
+      "n_frames": 60,
+      "difficulty": "easy",
+      "oracle_id": "safe_hold_after_stop",
+      "stimulus_err": null
+    },
+    {
+      "task_id": "dev_0004",
+      "family": "lux_tilt_combo",
+      "period_ms": 50,
+      "n_frames": 44,
+      "difficulty": "easy",
+      "oracle_id": "led_mask_windows",
+      "stimulus_err": null
+    },
+    {
+      "task_id": "dev_0005",
+      "family": "reciprocate_patrol",
+      "period_ms": 50,
+      "n_frames": 66,
+      "difficulty": "easy",
+      "oracle_id": "servo_step_direction",
+      "stimulus_err": null
+    },
+    {
+      "task_id": "dev_0006",
+      "family": "estop_response",
+      "period_ms": 50,
+      "n_frames": 56,
+      "difficulty": "easy",
+      "oracle_id": "servo_track_windows",
+      "stimulus_err": null
+    },
+    {
+      "task_id": "dev_0007",
+      "family": "ramp_sweep",
+      "period_ms": 50,
+      "n_frames": 44,
+      "difficulty": "easy",
+      "oracle_id": "ramp_monotonic",
+      "stimulus_err": null
+    },
+    {
+      "task_id": "dev_0008",
+      "family": "lux_ladder",
+      "period_ms": 50,
+      "n_frames": 42,
+      "difficulty": "easy",
+      "oracle_id": "lux_ladder_windows",
+      "stimulus_err": null
+    },
+    {
+      "task_id": "dev_0009",
+      "family": "proportional_level",
+      "period_ms": 50,
+      "n_frames": 56,
+      "difficulty": "medium",
+      "oracle_id": "proportional_track",
+      "stimulus_err": null
+    },
+    {
+      "task_id": "dev_0010",
+      "family": "param_adjust",
+      "period_ms": 50,
+      "n_frames": 40,
+      "difficulty": "medium",
+      "oracle_id": "param_write_value",
+      "stimulus_err": null
+    },
+    {
+      "task_id": "dev_0011",
+      "family": "mode_toggle",
+      "period_ms": 50,
+      "n_frames": 52,
+      "difficulty": "medium",
+      "oracle_id": "mode_toggle_windows",
+      "stimulus_err": null
+    },
+    {
+      "task_id": "dev_0012",
+      "family": "emit_event_sync",
+      "period_ms": 50,
+      "n_frames": 56,
+      "difficulty": "medium",
+      "oracle_id": "event_rising_edge",
+      "stimulus_err": null
+    },
+    {
+      "task_id": "dev_0013",
+      "family": "dual_channel_pose",
+      "period_ms": 50,
+      "n_frames": 72,
+      "difficulty": "medium",
+      "oracle_id": "custom_windows",
+      "stimulus_err": null
+    },
+    {
+      "task_id": "dev_0014",
+      "family": "shock_guard",
+      "period_ms": 50,
+      "n_frames": 56,
+      "difficulty": "medium",
+      "oracle_id": "shock_response",
+      "stimulus_err": null
+    },
+    {
+      "task_id": "dev_0015",
+      "family": "three_level_monitor",
+      "period_ms": 50,
+      "n_frames": 84,
+      "difficulty": "hard",
+      "oracle_id": "alarm_ladder",
+      "stimulus_err": null
+    },
+    {
+      "task_id": "dev_0016",
+      "family": "safety_permit",
+      "period_ms": 50,
+      "n_frames": 66,
+      "difficulty": "hard",
+      "oracle_id": "permit_windows",
+      "stimulus_err": null
+    },
+    {
+      "task_id": "dev_0017",
+      "family": "gesture_action",
+      "period_ms": 50,
+      "n_frames": 78,
+      "difficulty": "hard",
+      "oracle_id": "servo_step_direction",
+      "stimulus_err": null
+    },
+    {
+      "task_id": "dev_0018",
+      "family": "compound_guard",
+      "period_ms": 50,
+      "n_frames": 50,
+      "difficulty": "hard",
+      "oracle_id": "custom_windows",
+      "stimulus_err": null
+    },
+    {
+      "task_id": "dev_0019",
+      "family": "tilt_interlock",
+      "period_ms": 50,
+      "n_frames": 50,
+      "difficulty": "easy",
+      "oracle_id": "servo_home_recovery",
+      "stimulus_err": null
+    },
+    {
+      "task_id": "dev_0020",
+      "family": "hysteresis_alarm",
+      "period_ms": 50,
+      "n_frames": 46,
+      "difficulty": "easy",
+      "oracle_id": "alarm_hysteresis",
+      "stimulus_err": null
+    },
+    {
+      "task_id": "dev_0021",
+      "family": "pose_sequence",
+      "period_ms": 50,
+      "n_frames": 60,
+      "difficulty": "easy",
+      "oracle_id": "servo_step_direction",
+      "stimulus_err": null
+    },
+    {
+      "task_id": "dev_0022",
+      "family": "lux_tilt_combo",
+      "period_ms": 50,
+      "n_frames": 44,
+      "difficulty": "easy",
+      "oracle_id": "led_mask_windows",
+      "stimulus_err": null
+    },
+    {
+      "task_id": "dev_0023",
+      "family": "reciprocate_patrol",
+      "period_ms": 50,
+      "n_frames": 74,
+      "difficulty": "easy",
+      "oracle_id": "servo_step_direction",
+      "stimulus_err": null
+    },
+    {
+      "task_id": "dev_0024",
+      "family": "estop_response",
+      "period_ms": 50,
+      "n_frames": 56,
+      "difficulty": "easy",
+      "oracle_id": "servo_track_windows",
+      "stimulus_err": null
+    },
+    {
+      "task_id": "dev_0025",
+      "family": "ramp_sweep",
+      "period_ms": 50,
+      "n_frames": 44,
+      "difficulty": "easy",
+      "oracle_id": "ramp_monotonic",
+      "stimulus_err": null
+    },
+    {
+      "task_id": "dev_0026",
+      "family": "lux_ladder",
+      "period_ms": 50,
+      "n_frames": 42,
+      "difficulty": "easy",
+      "oracle_id": "lux_ladder_windows",
+      "stimulus_err": null
+    },
+    {
+      "task_id": "dev_0027",
+      "family": "proportional_level",
+      "period_ms": 50,
+      "n_frames": 56,
+      "difficulty": "medium",
+      "oracle_id": "proportional_track",
+      "stimulus_err": null
+    },
+    {
+      "task_id": "dev_0028",
+      "family": "param_adjust",
+      "period_ms": 50,
+      "n_frames": 40,
+      "difficulty": "medium",
+      "oracle_id": "param_write_value",
+      "stimulus_err": null
+    },
+    {
+      "task_id": "dev_0029",
+      "family": "mode_toggle",
+      "period_ms": 50,
+      "n_frames": 52,
+      "difficulty": "medium",
+      "oracle_id": "mode_toggle_windows",
+      "stimulus_err": null
+    },
+    {
+      "task_id": "dev_0030",
+      "family": "emit_event_sync",
+      "period_ms": 50,
+      "n_frames": 56,
+      "difficulty": "medium",
+      "oracle_id": "event_rising_edge",
+      "stimulus_err": null
+    },
+    {
+      "task_id": "dev_0031",
+      "family": "dual_channel_pose",
+      "period_ms": 50,
+      "n_frames": 72,
+      "difficulty": "medium",
+      "oracle_id": "custom_windows",
+      "stimulus_err": null
+    },
+    {
+      "task_id": "dev_0032",
+      "family": "shock_guard",
+      "period_ms": 50,
+      "n_frames": 56,
+      "difficulty": "medium",
+      "oracle_id": "shock_response",
+      "stimulus_err": null
+    },
+    {
+      "task_id": "dev_0033",
+      "family": "three_level_monitor",
+      "period_ms": 50,
+      "n_frames": 84,
+      "difficulty": "hard",
+      "oracle_id": "alarm_ladder",
+      "stimulus_err": null
+    },
+    {
+      "task_id": "dev_0034",
+      "family": "safety_permit",
+      "period_ms": 50,
+      "n_frames": 66,
+      "difficulty": "hard",
+      "oracle_id": "permit_windows",
+      "stimulus_err": null
+    },
+    {
+      "task_id": "dev_0035",
+      "family": "gesture_action",
+      "period_ms": 50,
+      "n_frames": 74,
+      "difficulty": "hard",
+      "oracle_id": "servo_step_direction",
+      "stimulus_err": null
+    },
+    {
+      "task_id": "dev_0036",
+      "family": "compound_guard",
+      "period_ms": 50,
+      "n_frames": 50,
+      "difficulty": "hard",
+      "oracle_id": "custom_windows",
+      "stimulus_err": null
+    },
+    {
+      "task_id": "dev_0037",
+      "family": "tilt_interlock",
+      "period_ms": 50,
+      "n_frames": 50,
+      "difficulty": "easy",
+      "oracle_id": "servo_home_recovery",
+      "stimulus_err": null
+    },
+    {
+      "task_id": "dev_0038",
+      "family": "hysteresis_alarm",
+      "period_ms": 50,
+      "n_frames": 46,
+      "difficulty": "easy",
+      "oracle_id": "alarm_hysteresis",
+      "stimulus_err": null
+    },
+    {
+      "task_id": "dev_0039",
+      "family": "pose_sequence",
+      "period_ms": 50,
+      "n_frames": 56,
+      "difficulty": "easy",
+      "oracle_id": "safe_hold_after_stop",
+      "stimulus_err": null
+    },
+    {
+      "task_id": "dev_0040",
+      "family": "lux_tilt_combo",
+      "period_ms": 50,
+      "n_frames": 44,
+      "difficulty": "easy",
+      "oracle_id": "led_mask_windows",
+      "stimulus_err": null
+    },
+    {
+      "task_id": "dev_0041",
+      "family": "reciprocate_patrol",
+      "period_ms": 50,
+      "n_frames": 74,
+      "difficulty": "easy",
+      "oracle_id": "servo_step_direction",
+      "stimulus_err": null
+    },
+    {
+      "task_id": "dev_0042",
+      "family": "estop_response",
+      "period_ms": 50,
+      "n_frames": 56,
+      "difficulty": "easy",
+      "oracle_id": "servo_track_windows",
+      "stimulus_err": null
+    },
+    {
+      "task_id": "dev_0043",
+      "family": "ramp_sweep",
+      "period_ms": 50,
+      "n_frames": 44,
+      "difficulty": "easy",
+      "oracle_id": "ramp_monotonic",
+      "stimulus_err": null
+    },
+    {
+      "task_id": "dev_0044",
+      "family": "lux_ladder",
+      "period_ms": 50,
+      "n_frames": 42,
+      "difficulty": "easy",
+      "oracle_id": "lux_ladder_windows",
+      "stimulus_err": null
+    },
+    {
+      "task_id": "dev_0045",
+      "family": "proportional_level",
+      "period_ms": 50,
+      "n_frames": 56,
+      "difficulty": "medium",
+      "oracle_id": "proportional_track",
+      "stimulus_err": null
+    },
+    {
+      "task_id": "dev_0046",
+      "family": "param_adjust",
+      "period_ms": 50,
+      "n_frames": 40,
+      "difficulty": "medium",
+      "oracle_id": "param_write_value",
+      "stimulus_err": null
+    },
+    {
+      "task_id": "dev_0047",
+      "family": "mode_toggle",
+      "period_ms": 50,
+      "n_frames": 52,
+      "difficulty": "medium",
+      "oracle_id": "mode_toggle_windows",
+      "stimulus_err": null
+    },
+    {
+      "task_id": "dev_0048",
+      "family": "emit_event_sync",
+      "period_ms": 50,
+      "n_frames": 56,
+      "difficulty": "medium",
+      "oracle_id": "event_rising_edge",
+      "stimulus_err": null
+    },
+    {
+      "task_id": "dev_0049",
+      "family": "dual_channel_pose",
+      "period_ms": 50,
+      "n_frames": 72,
+      "difficulty": "medium",
+      "oracle_id": "custom_windows",
+      "stimulus_err": null
+    },
+    {
+      "task_id": "dev_0050",
+      "family": "shock_guard",
+      "period_ms": 50,
+      "n_frames": 56,
+      "difficulty": "medium",
+      "oracle_id": "shock_response",
+      "stimulus_err": null
+    },
+    {
+      "task_id": "dev_0051",
+      "family": "three_level_monitor",
+      "period_ms": 50,
+      "n_frames": 84,
+      "difficulty": "hard",
+      "oracle_id": "alarm_ladder",
+      "stimulus_err": null
+    },
+    {
+      "task_id": "dev_0052",
+      "family": "safety_permit",
+      "period_ms": 50,
+      "n_frames": 66,
+      "difficulty": "hard",
+      "oracle_id": "permit_windows",
+      "stimulus_err": null
+    },
+    {
+      "task_id": "dev_0053",
+      "family": "gesture_action",
+      "period_ms": 50,
+      "n_frames": 78,
+      "difficulty": "hard",
+      "oracle_id": "servo_step_direction",
+      "stimulus_err": null
+    },
+    {
+      "task_id": "dev_0054",
+      "family": "compound_guard",
+      "period_ms": 50,
+      "n_frames": 50,
+      "difficulty": "hard",
+      "oracle_id": "custom_windows",
+      "stimulus_err": null
+    },
+    {
+      "task_id": "dev_0055",
+      "family": "tilt_interlock",
+      "period_ms": 50,
+      "n_frames": 50,
+      "difficulty": "easy",
+      "oracle_id": "servo_home_recovery",
+      "stimulus_err": null
+    },
+    {
+      "task_id": "dev_0056",
+      "family": "hysteresis_alarm",
+      "period_ms": 50,
+      "n_frames": 46,
+      "difficulty": "easy",
+      "oracle_id": "alarm_hysteresis",
+      "stimulus_err": null
+    },
+    {
+      "task_id": "dev_0057",
+      "family": "pose_sequence",
+      "period_ms": 50,
+      "n_frames": 56,
+      "difficulty": "easy",
+      "oracle_id": "servo_step_direction",
+      "stimulus_err": null
+    },
+    {
+      "task_id": "dev_0058",
+      "family": "lux_tilt_combo",
+      "period_ms": 50,
+      "n_frames": 44,
+      "difficulty": "easy",
+      "oracle_id": "led_mask_windows",
+      "stimulus_err": null
+    },
+    {
+      "task_id": "dev_0059",
+      "family": "reciprocate_patrol",
+      "period_ms": 50,
+      "n_frames": 94,
+      "difficulty": "easy",
+      "oracle_id": "servo_step_direction",
+      "stimulus_err": null
+    },
+    {
+      "task_id": "dev_0060",
+      "family": "estop_response",
+      "period_ms": 50,
+      "n_frames": 56,
+      "difficulty": "easy",
+      "oracle_id": "servo_track_windows",
+      "stimulus_err": null
+    }
+  ],
+  "dependencies": {
+    "compiler.api": {
+      "available": true
+    },
+    "compiler.templates": {
+      "available": true
+    },
+    "datasets.oracles": {
+      "available": true
+    },
+    "vm": {
+      "available": true,
+      "kind": "c_dll",
+      "error": null,
+      "detail": {
+        "module": "runtime_c.host.safevm_ctypes"
+      }
+    }
+  },
+  "vm_available": true,
+  "vm_info": {
+    "available": true,
+    "kind": "c_dll",
+    "error": null,
+    "detail": {
+      "module": "runtime_c.host.safevm_ctypes"
+    }
+  },
+  "templates": {
+    "count": 17,
+    "ids": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+    ]
+  },
+  "match_demo": {
+    "dev_0001": [
+      1,
+      6,
+      5
+    ],
+    "dev_0002": [
+      2,
+      7,
+      4
+    ],
+    "dev_0003": [
+      3,
+      10,
+      5
+    ],
+    "dev_0004": [
+      6,
+      16,
+      1
+    ],
+    "dev_0005": [
+      10,
+      3,
+      14
+    ],
+    "dev_0006": [
+      13,
+      11,
+      1
+    ]
+  }
+}

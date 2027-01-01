@@ -1,0 +1,55 @@
+{
+  "note": "Default pin map per approved plan. Confirm with user in Phase 0 before hardware flashing; edit ONLY this file and run tools/gen_pins.py.",
+  "esp32": {
+    "bridge_uart_num": 0,
+    "bridge_tx_gpio": 43,
+    "bridge_rx_gpio": 44,
+    "uart_a_num": 1,
+    "uart_a_tx_gpio": 17,
+    "uart_a_rx_gpio": 18,
+    "boot0_a_gpio": 8,
+    "nrst_a_gpio": 9,
+    "uart_b_num": 2,
+    "uart_b_tx_gpio": 12,
+    "uart_b_rx_gpio": 13,
+    "boot0_b_gpio": 10,
+    "nrst_b_gpio": 11,
+    "i2s_mic_ws": 4,
+    "i2s_mic_sck": 5,
+    "i2s_mic_din": 6,
+    "i2s_spk_dout": 7,
+    "i2s_spk_bclk": 15,
+    "i2s_spk_lrck": 16,
+    "ptt_button_gpio": 0
+  },
+  "stm32_a": {
+    "usart_esp_tx_pin": "PA9",
+    "usart_esp_rx_pin": "PA10",
+    "usart_peer_tx_pin": "PB10",
+    "usart_peer_rx_pin": "PB11",
+    "i2c_scl_pin": "PB6",
+    "i2c_sda_pin": "PB7",
+    "led_onboard_pin": "PC13",
+    "led_ext_pin": "PB0",
+    "btn0_pin": "PA0",
+    "btn_estop_pin": "PA1",
+    "pwm_servo1_pin": "PA8"
+  },
+  "stm32_b": {
+    "usart_esp_tx_pin": "PA9",
+    "usart_esp_rx_pin": "PA10",
+    "usart_peer_tx_pin": "PB10",
+    "usart_peer_rx_pin": "PB11",
+    "led_onboard_pin": "PC13",
+    "led_ext_pin": "PB0",
+    "btn0_pin": "PB1",
+    "pwm_servo2_pin": "PA8",
+    "peer_pwm_capture_pin": "PA0"
+  },
+  "baud": {
+    "bridge_boot_baud": 115200,
+    "bridge_fast_baud": 921600,
+    "app_uart_baud": 460800,
+    "an3155_baud": 115200
+  }
+}

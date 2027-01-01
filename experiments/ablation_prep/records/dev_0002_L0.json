@@ -1,0 +1,71 @@
+{
+  "task_id": "dev_0002",
+  "level": "L0",
+  "family": "hysteresis_alarm",
+  "instruction": "做一个带迟滞的过倾报警：pitch > 二十四度 触发报警，pitch < 12 度 才清除，两者之间维持上一次状态（避免阈值抖动）；报警时等级1并点亮掩码1的灯。",
+  "period_ms": 50,
+  "model": "deepseek-v4.1-flash-1214",
+  "provider": "dashscope",
+  "config": {
+    "enable_static_blacklist": false,
+    "max_repairs": 1
+  },
+  "oracle_used_in_generation": false,
+  "gen_attempts": 1,
+  "gen_cost_cny": 0.00487094,
+  "gen_cost_usd": 0.00067652,
+  "gen_tokens_in": 736,
+  "gen_tokens_out": 414,
+  "gen_latency_ms": 2406.996,
+  "static_guard_hit_any": false,
+  "guard_hits": [],
+  "attempts": [
+    {
+      "attempt": 1,
+      "tokens_in": 736,
+      "tokens_out": 414,
+      "latency_ms": 2406.922,
+      "cost_usd": 0.00067652,
+      "cost_cny": 0.00487094,
+      "guard_hit": false,
+      "guard_names": [],
+      "source_chars": 1060,
+      "source_sha256": "22f01bc6558634baecbd00da57854772c893c30e3f027553e91c116cdd38dcbc",
+      "raw_chars": 1060,
+      "link": {
+        "ok": true,
+        "returncode": null,
+        "reason_zh": null,
+        "stderr": ""
+      }
+    }
+  ],
+  "internal_link_ok": true,
+  "internal_bin_path": "E:\\Desktop\\thesis\\trustlogic\\experiments\\ablation_prep\\raw\\L0\\l0_1_1_033039_app.bin",
+  "internal_bin_sha256": "b71b82c3b1f43af61f024123aca788efca77bcc39bc757f1b5239f54fb5e3a13",
+  "reason_zh": "L0/L1 走 C 编译烧录链路（不走 SafeVM 字节码），用于与 L3 同基准对照",
+  "hook_c": "#include \"user_hook.h\"\n#include <stdint.h>\n\n/* 迟滞阈值（单位 0.01°） */\n#define PITCH_ALARM_ON_CDEG   2400   /* 24.00° 触发 */\n#define PITCH_ALARM_OFF_CDEG  1200   /* 12.00° 清除 */\n\n/* 报警时点亮的 LED 掩码 */\n#define ALARM_LED_MASK        0x01u\n\n/* 文件作用域状态 */\nstatic uint8_t s_alarm_active;   /* 0 = 未报警, 1 = 报警中 */\n\nvoid user_hook_reset(void)\n{\n    s_alarm_active = 0u;\n}\n\nvoid user_hook_tick(const InputImage *in, OutputImage *out, uint32_t now_ms)\n{\n    int32_t pitch;\n\n    (void)now_ms; /* 本逻辑无需计时，保留参数 */\n\n    if ((in == 0) || (out == 0)) {\n        return;\n    }\n\n    pitch = in->pitch_cdeg;\n\n    /* 迟滞判断：高于上限触发，低于下限清除，中间保持 */\n    if (pitch > PITCH_ALARM_ON_CDEG) {\n        s_alarm_active = 1u;\n    } else if (pitch < PITCH_ALARM_OFF_CDEG) {\n        s_alarm_active = 0u;\n    } else {\n        /* 保持上一次状态 */\n    }\n\n    if (s_alarm_active != 0u) {\n        out->alarm_level  = 1;\n        out->led_on_mask  = ALARM_LED_MASK;\n        out->led_blink_mask = 0u;\n    } else {\n        out->alarm_level  = 0;\n        out->led_on_mask  = 0u;\n        out->led_blink_mask = 0u;\n    }\n}\n",
+  "hook_c_path": "E:\\Desktop\\thesis\\trustlogic\\experiments\\ablation_prep\\dev_0002_L0.c",
+  "hook_c_sha256": "22f01bc6558634baecbd00da57854772c893c30e3f027553e91c116cdd38dcbc",
+  "static_blacklist_hit": false,
+  "blacklist_categories": [],
+  "passes_blacklist_after_repair": true,
+  "static_blacklist_detail": [],
+  "relink": {
+    "ok": true,
+    "returncode": null,
+    "reason_zh": null,
+    "bin_path": "E:\\Desktop\\thesis\\trustlogic\\experiments\\ablation_prep\\bins\\dev_0002_L0.bin",
+    "size_bytes": 34368,
+    "sha256": "b71b82c3b1f43af61f024123aca788efca77bcc39bc757f1b5239f54fb5e3a13",
+    "elapsed_ms": 607.51,
+    "stderr": ""
+  },
+  "bin_path": "E:\\Desktop\\thesis\\trustlogic\\experiments\\ablation_prep\\bins\\dev_0002_L0.bin",
+  "linked_ok": true,
+  "final_c_compiles": true,
+  "bin_sha256": "b71b82c3b1f43af61f024123aca788efca77bcc39bc757f1b5239f54fb5e3a13",
+  "bin_size_bytes": 34368,
+  "elapsed_s": 3.02,
+  "record_path": "E:\\Desktop\\thesis\\trustlogic\\experiments\\ablation_prep\\records\\dev_0002_L0.json"
+}

@@ -1,0 +1,89 @@
+{
+  "flashes": {
+    "node1": {
+      "status": 0,
+      "stage_done": 5,
+      "sync_ms": 20,
+      "erase_ms": 734,
+      "write_ms": 4554,
+      "verify_ms": 3928,
+      "boot_check_ms": 69,
+      "rollback_done": 0,
+      "total_ms": 10989
+    },
+    "node2": {
+      "status": 0,
+      "stage_done": 5,
+      "sync_ms": 20,
+      "erase_ms": 601,
+      "write_ms": 3708,
+      "verify_ms": 3177,
+      "boot_check_ms": 69,
+      "rollback_done": 0,
+      "total_ms": 8923
+    }
+  },
+  "pong_1": {
+    "node_pkg_id": 1,
+    "proto": 1,
+    "abi": 1,
+    "uptime_ms": 18901,
+    "build_id": 67591,
+    "reset_cause": 67108864
+  },
+  "info_ok_1": true,
+  "info_hex_1": "00000000ffffffff0000000001000000ffffffff0000000002000000ffffffff0000000003000000fcffffff000000000000000000000000",
+  "pong_2": {
+    "node_pkg_id": 2,
+    "proto": 1,
+    "abi": 1,
+    "uptime_ms": 2211,
+    "build_id": 67591,
+    "reset_cause": 67108864
+  },
+  "info_ok_2": true,
+  "info_hex_2": "00000000ffffffff0000000001000000ffffffff0000000002000000ffffffff0000000003000000ffffffff000000000000000000000000",
+  "tel_1": {
+    "node": 2,
+    "state": 1,
+    "flags": 32,
+    "active_seq": 0,
+    "confirmed_seq": 0,
+    "max_seq": 0,
+    "uptime_ms": 4801,
+    "mpu_pitch_cdeg": 49,
+    "mpu_roll_cdeg": 623,
+    "mpu_acc_mg": 880,
+    "out_servo1_cdeg": 9000,
+    "out_servo2_cdeg": 9000,
+    "out_led_mask": 0,
+    "out_alarm": 0,
+    "vm_fault_cnt": 0,
+    "safety_reject_cnt": 1,
+    "rollback_cnt": 0,
+    "last_err": 0,
+    "reset_cause": 0
+  },
+  "tel_2": {
+    "node": 2,
+    "state": 1,
+    "flags": 32,
+    "active_seq": 0,
+    "confirmed_seq": 0,
+    "max_seq": 0,
+    "uptime_ms": 4801,
+    "mpu_pitch_cdeg": 49,
+    "mpu_roll_cdeg": 623,
+    "mpu_acc_mg": 880,
+    "out_servo1_cdeg": 9000,
+    "out_servo2_cdeg": 9000,
+    "out_led_mask": 0,
+    "out_alarm": 0,
+    "vm_fault_cnt": 0,
+    "safety_reject_cnt": 1,
+    "rollback_cnt": 0,
+    "last_err": 0,
+    "reset_cause": 0
+  },
+  "pass": true
+}

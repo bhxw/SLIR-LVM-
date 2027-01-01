@@ -1,0 +1,132 @@
+{
+ "instruction": "做急停与失联保护：btn1 按下 → 双舵机回 90°、告警3、灯掩码15；否则若 mpu_ok 正常则输出工作姿态（130°/60°）、不告警不点灯，MPU 异常则回中位并告警2。",
+ "node": 1,
+ "level": "L3",
+ "strategy": "S2",
+ "provider": "dashscope",
+ "model": "deepseek-v4.1-flash-1214",
+ "period_ms": 50,
+ "output_format": "text",
+ "templates": [
+  {
+   "id": 13,
+   "title_zh": "急停响应与安全姿态",
+   "tags": [
+    "急停",
+    "estop",
+    "安全",
+    "回中",
+    "告警",
+    "MPU",
+    "工作姿态",
+    "应急"
+   ]
+  },
+  {
+   "id": 11,
+   "title_zh": "多条件安全许可输出",
+   "tags": [
+    "许可",
+    "多条件",
+    "安全",
+    "互锁",
+    "急停",
+    "MPU",
+    "横滚角",
+    "安全窗口",
+    "舵机",
+    "回中"
+   ]
+  },
+  {
+   "id": 1,
+   "title_zh": "倾角保护联锁",
+   "tags": [
+    "倾角",
+    "俯仰角",
+    "联锁",
+    "保护",
+    "舵机",
+    "告警",
+    "阈值",
+    "持续确认",
+    "安全动作",
+    "回中"
+   ]
+  }
+ ],
+ "attempts": [
+  {
+   "attempt": 1,
+   "provider": "dashscope",
+   "model": "deepseek-v4.1-flash-1214",
+   "schema_ok": true,
+   "sim_ok": true,
+   "semantic_ok": true,
+   "tokens_in": 2180,
+   "tokens_out": 188,
+   "latency_ms": 1225.508,
+   "cost_usd": 0.00082957,
+   "cost_cny": 0.0059729,
+   "feedback_zh": "",
+   "errors": [],
+   "prompt_chars": 4350,
+   "raw_output": "```slir\ntask estop_and_mpu_protect\nperiod 50 ms\n\n# 急停优先：双舵机回中、最高告警、全灯\nif btn1() != 0 then\n  write servo1(90.0)\n  write servo2(90.0)\n  write alarm(3)\n  write led_on(15)\nelse\n  # 非急停：MPU 正常则工作姿态，异常则回中告警\n  if mpu_ok() != 0 then\n    write servo1(130.0)\n    write servo2(60.0)\n    write alarm(0)\n    write led_on(0)\n  else\n    write servo1(90.0)\n    write servo2(90.0)\n    write alarm(2)\n    write led_blink(2)\n  end\nend\n```",
+   "finish_reason": "stop",
+   "parse_ok": true,
+   "dry_compile_ok": true,
+   "monotonic_seq": 101,
+   "body_len": 80,
+   "caps_read": 393216,
+   "caps_write": 31,
+   "package_len": 176,
+   "slir_text": "task estop_and_mpu_protect\nperiod 50 ms\n\n# 急停优先：双舵机回中、最高告警、全灯\nif btn1() != 0 then\n  write servo1(90.0)\n  write servo2(90.0)\n  write alarm(3)\n  write led_on(15)\nelse\n  # 非急停：MPU 正常则工作姿态，异常则回中告警\n  if mpu_ok() != 0 then\n    write servo1(130.0)\n    write servo2(60.0)\n    write alarm(0)\n    write led_on(0)\n  else\n    write servo1(90.0)\n    write servo2(90.0)\n    write alarm(2)\n    write led_blink(2)\n  end\nend",
+   "disasm": "; TrustLogic SafeVM bytecode  body=80B  init_len=0B  main_len=78B\nmain 0000: LD_FLAG 1           ; btn1\nmain 0002: PUSH 0\nmain 0004: NE\nmain 0005: JZ 22               ; -> 001D\nmain 0007: PUSH 9000\nmain 000B: WR 0                ; out.servo1\nmain 000D: PUSH 9000\nmain 0011: WR 1                ; out.servo2\nmain 0013: PUSH 3\nmain 0015: WR 4                ; out.alarm\nmain 0017: PUSH 15\nmain 0019: WR 2                ; out.led_on\nmain 001B: JMP 48              ; -> 004D\nmain 001D: LD_FLAG 2           ; mpu_ok\nmain 001F: PUSH 0\nmain 0021: NE\nmain 0022: JZ 21               ; -> 0039\nmain 0024: PUSH 13000\nmain 0028: WR 0                ; out.servo1\nmain 002A: PUSH 6000\nmain 002D: WR 1                ; out.servo2\nmain 002F: PUSH 0\nmain 0031: WR 4                ; out.alarm\nmain 0033: PUSH 0\nmain 0035: WR 2                ; out.led_on\nmain 0037: JMP 20              ; -> 004D\nmain 0039: PUSH 9000\nmain 003D: WR 0                ; out.servo1\nmain 003F: PUSH 9000\nmain 0043: WR 1                ; out.servo2\nmain 0045: PUSH 2\nmain 0047: WR 4                ; out.alarm\nmain 0049: PUSH 2\nmain 004B: WR 3                ; out.led_blink\nmain 004D: HALT",
+   "summary_zh": "任务 estop_and_mpu_protect（控制周期 50 ms）\n局部变量：无（纯组合逻辑）\n动作序列（按顺序执行，遇到 wait 暂停、遇到 stop 后保持输出）：\n1. 若 急停按键按下：舵机1转到 90.00°、舵机2转到 90.00°、告警等级设为 3（严重）、LED 常亮掩码设为 15（0b1111）；否则：若 MPU数据正常：舵机1转到 130.00°、舵机2转到 60.00°、告警等级设为 0（正常）、LED 常亮掩码设为 0（0b0000）；否则：舵机1转到 90.00°、舵机2转到 90.00°、告警等级设为 2（警告）、LED 闪烁掩码设为 2（0b0010）\n执行方式：每 50 ms 执行一遍上述逻辑；每个控制周期完整执行一遍。",
+   "parent_seq": 0,
+   "sim_meta": {
+    "vm": {
+     "available": true,
+     "kind": "c_dll",
+     "error": null,
+     "detail": {
+      "module": "runtime_c.host.safevm_ctypes"
+     }
+    },
+    "frames": 56,
+    "fault": null
+   },
+   "sim_reason_zh": "各窗口舵机目标与告警状态均符合规则",
+   "sim_skipped": false,
+   "version_id": null
+  }
+ ],
+ "success_compile": true,
+ "first_pass_compile": true,
+ "first_pass_semantic": true,
+ "final_semantic_ok": true,
+ "total_attempts": 1,
+ "total_tokens_in": 2180,
+ "total_tokens_out": 188,
+ "latency_ms_total": 1259.918,
+ "cost_usd": 0.00082957,
+ "cost_cny": 0.0059729,
+ "reason_zh": "各窗口舵机目标与告警状态均符合规则",
+ "prompt_leak_checked": true,
+ "any_sim_skipped": false,
+ "semantic_checked_attempts": 1,
+ "package_hex": "534c0100650000000000000001000101000006001f0000005000c8000e55666600000000000000000000000000000000000000000000000000000000000000000000050101001e302c01d08c01400001d08c01400101064004011e40023260050201001e302a0190cb01400001e05d40010100400401004002322801d08c01400001d08c01400101044004010440033fce9e1fa50f12455885ee5f778f012f436b662e220b9722bb204013d9b8839dd0",
+ "package_b64": "U0wBAGUAAAAAAAAAAQABAQAABgAfAAAAUADIAA5VZmYAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABQEBAB4wLAHQjAFAAAHQjAFAAQEGQAQBHkACMmAFAgEAHjAqAZDLAUAAAeBdQAEBAEAEAQBAAjIoAdCMAUAAAdCMAUABAQRABAEEQAM/zp4fpQ8SRViF7l93jwEvQ2tmLiILlyK7IEAT2biDndA=",
+ "package_len": 176,
+ "package_sha256": "9fca10ed2a7024b16dc7c51bf2e3325492cf23a02eb310e7e31e2c3525180dd6",
+ "slir_text": "task estop_and_mpu_protect\nperiod 50 ms\n\n# 急停优先：双舵机回中、最高告警、全灯\nif btn1() != 0 then\n  write servo1(90.0)\n  write servo2(90.0)\n  write alarm(3)\n  write led_on(15)\nelse\n  # 非急停：MPU 正常则工作姿态，异常则回中告警\n  if mpu_ok() != 0 then\n    write servo1(130.0)\n    write servo2(60.0)\n    write alarm(0)\n    write led_on(0)\n  else\n    write servo1(90.0)\n    write servo2(90.0)\n    write alarm(2)\n    write led_blink(2)\n  end\nend",
+ "disasm": "; TrustLogic SafeVM bytecode  body=80B  init_len=0B  main_len=78B\nmain 0000: LD_FLAG 1           ; btn1\nmain 0002: PUSH 0\nmain 0004: NE\nmain 0005: JZ 22               ; -> 001D\nmain 0007: PUSH 9000\nmain 000B: WR 0                ; out.servo1\nmain 000D: PUSH 9000\nmain 0011: WR 1                ; out.servo2\nmain 0013: PUSH 3\nmain 0015: WR 4                ; out.alarm\nmain 0017: PUSH 15\nmain 0019: WR 2                ; out.led_on\nmain 001B: JMP 48              ; -> 004D\nmain 001D: LD_FLAG 2           ; mpu_ok\nmain 001F: PUSH 0\nmain 0021: NE\nmain 0022: JZ 21               ; -> 0039\nmain 0024: PUSH 13000\nmain 0028: WR 0                ; out.servo1\nmain 002A: PUSH 6000\nmain 002D: WR 1                ; out.servo2\nmain 002F: PUSH 0\nmain 0031: WR 4                ; out.alarm\nmain 0033: PUSH 0\nmain 0035: WR 2                ; out.led_on\nmain 0037: JMP 20              ; -> 004D\nmain 0039: PUSH 9000\nmain 003D: WR 0                ; out.servo1\nmain 003F: PUSH 9000\nmain 0043: WR 1                ; out.servo2\nmain 0045: PUSH 2\nmain 0047: WR 4                ; out.alarm\nmain 0049: PUSH 2\nmain 004B: WR 3                ; out.led_blink\nmain 004D: HALT",
+ "summary_zh": "任务 estop_and_mpu_protect（控制周期 50 ms）\n局部变量：无（纯组合逻辑）\n动作序列（按顺序执行，遇到 wait 暂停、遇到 stop 后保持输出）：\n1. 若 急停按键按下：舵机1转到 90.00°、舵机2转到 90.00°、告警等级设为 3（严重）、LED 常亮掩码设为 15（0b1111）；否则：若 MPU数据正常：舵机1转到 130.00°、舵机2转到 60.00°、告警等级设为 0（正常）、LED 常亮掩码设为 0（0b0000）；否则：舵机1转到 90.00°、舵机2转到 90.00°、告警等级设为 2（警告）、LED 闪烁掩码设为 2（0b0010）\n执行方式：每 50 ms 执行一遍上述逻辑；每个控制周期完整执行一遍。",
+ "caps_read": 393216,
+ "caps_write": 31,
+ "body_len": 80,
+ "monotonic_seq": 101,
+ "parent_seq": 0,
+ "period_code": 1,
+ "template_id": 0
+}

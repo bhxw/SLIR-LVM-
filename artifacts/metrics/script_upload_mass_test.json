@@ -1,0 +1,23 @@
+{
+  "node1": {
+    "ok": 50,
+    "fail": 0,
+    "attempts": 50,
+    "mean_ms": 380.4,
+    "p95_ms": 2236.0,
+    "attempt_hist": {
+      "1": 46,
+      "2": 4
+    }
+  },
+  "node2": {
+    "ok": 30,
+    "fail": 0,
+    "attempts": 30,
+    "mean_ms": 219.2,
+    "p95_ms": 262.7,
+    "attempt_hist": {
+      "1": 30
+    }
+  }
+}

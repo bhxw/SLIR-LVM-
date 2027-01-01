@@ -1,0 +1,11 @@
+# step: edge_artifacts
+# group: C  ARM 静态 ELF + 4 张 1024×600 预览图核验
+# command: [builtin] ELF 头解析 + PNG 头解析（edge_imx6ull/out）
+# status: pass  exit=0  elapsed=0.0s
+# notes: ELF: e_machine=40 (EM_ARM=40), static=True, PT_INTERP=None, PT_DYNAMIC=False, bytes=7143584 | PNG: page0_dashboard.png 1024x600 30903B, page1_approve.png 1024x600 28566B, page2_versions.png 1024x600 35476B, page3_security.png 1024x600 29795B
+
+## stdout
+
+
+## stderr
+

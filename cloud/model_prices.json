@@ -1,0 +1,124 @@
+{
+  "_meta": {
+    "updated": "2027-01-01",
+    "unit": "USD per 1M tokens",
+    "usd_cny_rate": 7.2,
+    "usd_cny_note_zh": "估算汇率常量，仅用于论文成本表；DeepSeek 人民币官方价（flash 高峰 2 元输入/8 元输出）反推约 6.7，这里用保守的 7.2，可在本文件或 .env(TRUSTLOGIC_USD_CNY_RATE) 覆盖。",
+    "peak_note_zh": "DeepSeek 高峰/空闲价：北京时间周一至周五（非法定节假日）9:00-12:00、14:00-18:00 为高峰，其余为空闲，空闲价为高峰一半。默认按高峰价（最保守）估算。",
+    "sources": [
+      "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/",
+      "https://api-docs.deepseek.com/quick_start/pricing/",
+      "https://help.aliyun.com/zh/model-studio/deepseek-v4-1-flash",
+      "https://www.alibabacloud.com/help/en/model-studio/deepseek-v4-1-flash"
+    ],
+    "verified": true,
+    "default_pricing_model_zh": "默认主用模型是百炼托管的 deepseek-v4.1-flash-1214，价格来自百炼官方模型页（2026-12 核对）：华北2(北京) 输入 闲1/忙2 元、输出 闲4/忙8 元、缓存命中 闲0.02/忙0.04 元；美元页 0.141/0.283、0.565/1.131、0.003/0.006。两者都列在下面。"
+  },
+  "models": {
+    "deepseek-v4.1-flash-1214": {
+      "display_zh": "百炼托管 DeepSeek-V4.1-Flash（快照 1214）",
+      "input_cache_miss": 0.283,
+      "input_cache_hit": 0.006,
+      "output": 1.131,
+      "off_peak_multiplier": 0.5,
+      "off_peak": {
+        "input_cache_miss": 0.141,
+        "input_cache_hit": 0.003,
+        "output": 0.565
+      },
+      "cny_reference": {
+        "input_peak": 2.0,
+        "input_off_peak": 1.0,
+        "output_peak": 8.0,
+        "output_off_peak": 4.0,
+        "cache_hit_peak": 0.04,
+        "cache_hit_off_peak": 0.02
+      },
+      "verified": true,
+      "region": "华北2（北京）/ 全球部署，USD 价取自英文官方页",
+      "source": "https://help.aliyun.com/zh/model-studio/deepseek-v4-1-flash",
+      "source_en": "https://www.alibabacloud.com/help/en/model-studio/deepseek-v4-1-flash"
+    },
+    "deepseek-v4.1-flash": {
+      "alias_of": "deepseek-v4.1-flash-1214",
+      "display_zh": "百炼托管 DeepSeek-V4.1-Flash（按快照 1214 计价）",
+      "verified": true,
+      "source": "https://help.aliyun.com/zh/model-studio/deepseek-v4-1-flash"
+    },
+    "deepseek-v4.1-flash-1017": {
+      "alias_of": "deepseek-v4.1-flash-1214",
+      "display_zh": "百炼托管 DeepSeek-V4.1-Flash（旧快照 1017，同价）",
+      "verified": true,
+      "source": "https://help.aliyun.com/zh/model-studio/deepseek-v4-1-flash"
+    },
+    "deepseek-flash": {
+      "display_zh": "DeepSeek-V4.1-Flash",
+      "input_cache_miss": 0.30,
+      "input_cache_hit": 0.006,
+      "output": 1.20,
+      "off_peak_multiplier": 0.5,
+      "off_peak": {
+        "input_cache_miss": 0.15,
+        "input_cache_hit": 0.003,
+        "output": 0.60
+      },
+      "verified": true,
+      "source": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/"
+    },
+    "deepseek-v4-pro": {
+      "display_zh": "DeepSeek-V4-Pro",
+      "input_cache_miss": 1.32,
+      "input_cache_hit": 0.044,
+      "output": 3.96,
+      "off_peak_multiplier": 0.5,
+      "off_peak": {
+        "input_cache_miss": 0.66,
+        "input_cache_hit": 0.022,
+        "output": 1.98
+      },
+      "verified": true,
+      "source": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/"
+    },
+    "deepseek-chat": {
+      "alias_of": "deepseek-flash",
+      "display_zh": "DeepSeek 旧模型名（现由 V4.1-Flash 提供服务）",
+      "verified": true,
+      "source": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/ 脚注(1)"
+    },
+    "deepseek-v4-flash": {
+      "alias_of": "deepseek-flash",
+      "display_zh": "DeepSeek 旧模型名（已下线，按 Flash 计费）",
+      "verified": true,
+      "source": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/ 脚注(1)"
+    },
+    "qwen-plus": {
+      "display_zh": "通义千问 Plus（百炼兼容模式）",
+      "input_cache_miss": 0.11,
+      "input_cache_hit": 0.11,
+      "output": 0.28,
+      "verified": false,
+      "note_zh": "百炼官方人民币价目表按业务空间/地域不同而变化，此值为占位估算，阶段 0 探测后请按官方页校正（可在本文件直接改）。",
+      "source": "https://help.aliyun.com/zh/model-studio/models"
+    },
+    "qwen3-max": {
+      "display_zh": "通义千问3 Max（百炼兼容模式）",
+      "input_cache_miss": 0.34,
+      "input_cache_hit": 0.34,
+      "output": 1.36,
+      "verified": false,
+      "note_zh": "占位估算，阶段 0 探测后按官方页校正。",
+      "source": "https://help.aliyun.com/zh/model-studio/models"
+    },
+    "qwen-max": {
+      "alias_of": "qwen3-max",
+      "display_zh": "通义千问 Max（旧名）",
+      "verified": false
+    }
+  },
+  "fallback": {
+    "input_cache_miss": 0.30,
+    "input_cache_hit": 0.01,
+    "output": 1.20,
+    "note_zh": "未知模型按 DeepSeek Flash 保守价估算，避免低估成本。"
+  }
+}
