@@ -1,7 +1,7 @@
 # step: compiler_selftest
 # group: A  SLIR 编译器自测 + C DLL 对拍
 # command: [python] compiler/selftest.py --quick
-# status: pass  exit=0  elapsed=11.66s
+# status: pass  exit=0  elapsed=25.81s
 # notes: 快速档：200 随机程序 + 300 组 C↔Python 对拍（全量 500/3000 见 artifacts/metrics/compiler_selftest.json）
 
 ## stdout
@@ -64,9 +64,39 @@ TrustLogic compiler selftest  (python 3.13.14, compiler 1.0.0)
 [PASS] datasets.generator_idempotent
 [PASS] datasets.reference_solutions_100pct
 [PASS] datasets.empty_logic_pass_lt_15pct
+[PASS] slir2.wait_decimal_seconds
+[PASS] slir2.wait_3digit_seconds
+[PASS] slir2.wait_30s_allowed
+[PASS] slir2.wait_60000ms_boundary
+[PASS] slir2.every_roundtrip_byte_identical
+[PASS] slir2.every_1300ms_triggers_exact_ticks
+[PASS] slir2.every_c_vm_parity
+[PASS] slir2.report_param_id_and_value
+[PASS] slir2.report_caps_write_bits_6_7
+[PASS] slir2.math_clamp_min_max_exact
+[PASS] slir2.clamp_5_0_10
+[PASS] slir2.clamp_20_0_10
+[PASS] slir2.clamp_-3_0_10
+[PASS] slir2.ext_sensor_caps_read_mapped_to_base_bits
+[PASS] slir2.ext_gyro_cap_denied_without_gyro_bit
+[PASS] slir2.shake_counter_counts_8_pulses
+[PASS] slir2.spin_turn_integration_exact
+[PASS] slir2.v1_grammar_gate_rejects_ext_0
+[PASS] slir2.v1_grammar_gate_rejects_ext_1
+[PASS] slir2.v1_grammar_gate_rejects_ext_2
+[PASS] slir2.v1_grammar_gate_rejects_ext_3
+[PASS] slir2.v1_grammar_gate_rejects_ext_4
+[PASS] slir2.v1_grammar_accepts_classic
+[PASS] slir2.reject_every_wait_forbidden
+[PASS] slir2.reject_every_stop_forbidden
+[PASS] slir2.reject_every_nested_forbidden
+[PASS] slir2.reject_abs_wrong_arity
+[PASS] slir2.reject_clamp_wrong_arity
+[PASS] slir2.reject_pitch_with_arg
+[PASS] slir2.reject_vars_plus_every_over_16
 [PASS] crosscheck.c_dll_agreement_100pct
 
-checks: 59/59 passed
+checks: 89/89 passed
 metrics written to artifacts/metrics/compiler_selftest.json
 ALL CHECKS PASSED
 

@@ -1,7 +1,7 @@
 # step: cloud_unit
 # group: B  云端单元测试（64 项，含 FastAPI/WS）
 # command: [python] cloud/tests_unit.py
-# status: pass  exit=0  elapsed=16.82s
+# status: pass  exit=0  elapsed=20.2s
 # notes: unittest: Ran 64 tests, OK=True（metrics/cloud_unit.json 亦会刷新，运行后已恢复原有整档证据）
 
 ## stdout
@@ -73,7 +73,7 @@ test_tts_fixtures_cache_skips_paid_calls (__main__.TestVoice.test_tts_fixtures_c
 test_ws_hello_and_ping_pong_over_real_server (__main__.TestWebSocketEndToEnd.test_ws_hello_and_ping_pong_over_real_server) ... ok
 
 ----------------------------------------------------------------------
-Ran 64 tests in 15.622s
+Ran 64 tests in 18.513s
 
 OK
 

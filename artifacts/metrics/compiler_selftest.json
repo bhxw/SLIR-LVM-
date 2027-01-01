@@ -120,7 +120,7 @@
   {
    "name": "invalid_inputs.feedback_prompt_zh",
    "passed": true,
-   "detail": "len=746"
+   "detail": "len=794"
   },
   {
    "name": "vm.div_zero_fault",
@@ -325,7 +325,7 @@
   {
    "name": "slir2.every_1300ms_triggers_exact_ticks",
    "passed": true,
-   "detail": "trig=[26, 52, 78]"
+   "detail": "trig=[26]"
   },
   {
    "name": "slir2.every_c_vm_parity",

@@ -1,7 +1,7 @@
 # step: xiaozhi_ws_unit
 # group: C  小智兼容 WebSocket 协议测试
 # command: [python] cloud/tests_xiaozhi_ws.py
-# status: pass  exit=0  elapsed=1.35s
+# status: pass  exit=0  elapsed=1.92s
 # notes: 12 项离线 WebSocket 协议断言，不开串口、不调云端 API
 
 ## stdout
@@ -22,7 +22,7 @@ test_11_pcm_from_wav_bytes_exact (__main__.XiaozhiWsTests.test_11_pcm_from_wav_b
 test_12_session_cleanup_after_disconnect (__main__.XiaozhiWsTests.test_12_session_cleanup_after_disconnect) ... ok
 
 ----------------------------------------------------------------------
-Ran 12 tests in 0.632s
+Ran 12 tests in 0.801s
 
 OK
 

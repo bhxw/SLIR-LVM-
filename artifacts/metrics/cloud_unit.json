@@ -1,9 +1,9 @@
 {
   "suite": "cloud_unit",
-  "generated_at": "2027-01-01T07:54:38+0800",
+  "generated_at": "2027-01-01T19:24:30+0800",
   "python": "3.13.14",
   "interpreter": "E:\\Desktop\\thesis\\trustlogic\\.venv\\Scripts\\python.exe",
-  "elapsed_s": 19.57,
+  "elapsed_s": 19.19,
   "tests_total": 64,
   "tests_passed": 64,
   "tests_failed": 0,
@@ -12,7 +12,7 @@
   "all_passed": true,
   "not_passed": [],
   "py_compile": {
-    "checked": 21,
+    "checked": 22,
     "ok": true,
     "stderr": "",
     "files": [
@@ -28,6 +28,7 @@
       "extract.py",
       "http.py",
       "pricing.py",
+      "param_tuner.py",
       "pipeline.py",
       "prompts.py",
       "registry.py",
@@ -120,5 +121,5 @@
     "FastAPI 测试仅在 fastapi+httpx 可导入时执行；不可用会在此文件注明跳过原因。",
     "ASR/TTS 实测调用需要 DASHSCOPE_API_KEY；本套件只验证端点常量与本地 WAV 算法，不发起计费请求。"
   ],
-  "raw_output_tail": "_compiled_body (__main__.TestPipelineIntegration.test_vm_bridge_runs_compiled_body) ... ok\ntest_assert_messages_no_leak_raises (__main__.TestPromptAntiLeak.test_assert_messages_no_leak_raises) ... ok\ntest_prompt_view_only_instruction (__main__.TestPromptAntiLeak.test_prompt_view_only_instruction) ... ok\ntest_prompts_never_contain_task_answers (__main__.TestPromptAntiLeak.test_prompts_never_contain_task_answers) ... ok\ntest_allocate_seq_concurrent_400 (__main__.TestRegistry.test_allocate_seq_concurrent_400) ... ok\ntest_allocate_seq_persists_across_restart (__main__.TestRegistry.test_allocate_seq_persists_across_restart) ... ok\ntest_build_rollback_package_monotonic_and_identical (__main__.TestRegistry.test_build_rollback_package_monotonic_and_identical) ... ok\ntest_build_rollback_wrong_node_rejected (__main__.TestRegistry.test_build_rollback_wrong_node_rejected) ... ok\ntest_list_versions_sorted_desc_without_blobs (__main__.TestRegistry.test_list_versions_sorted_desc_without_blobs) ... ok\ntest_ping_pong_and_telemetry (__main__.TestSimulatedTransport.test_ping_pong_and_telemetry) ... ok\ntest_replay_old_seq_rejected (__main__.TestSimulatedTransport.test_replay_old_seq_rejected) ... ok\ntest_test_run_returns_frame_results (__main__.TestSimulatedTransport.test_test_run_returns_frame_results) ... ok\ntest_upload_chunk_corruption_retry (__main__.TestSimulatedTransport.test_upload_chunk_corruption_retry) ... ok\ntest_app_js_syntax_with_node (__main__.TestStaticFrontend.test_app_js_syntax_with_node) ... ok\ntest_css_braces_balanced (__main__.TestStaticFrontend.test_css_braces_balanced) ... ok\ntest_files_exist_and_nonempty (__main__.TestStaticFrontend.test_files_exist_and_nonempty) ... ok\ntest_frontend_routes_exist_in_api (__main__.TestStaticFrontend.test_frontend_routes_exist_in_api) ... ok\ntest_index_has_five_tabs_and_badges (__main__.TestStaticFrontend.test_index_has_five_tabs_and_badges) ... ok\ntest_js_brackets_balanced (__main__.TestStaticFrontend.test_js_brackets_balanced) ... ok\ntest_no_external_cdn_dependencies (__main__.TestStaticFrontend.test_no_external_cdn_dependencies) ... ok\ntest_add_snr_noise_accuracy (__main__.TestVoice.test_add_snr_noise_accuracy) ... ok\ntest_add_snr_noise_no_clipping_on_loud_input (__main__.TestVoice.test_add_snr_noise_no_clipping_on_loud_input) ... ok\ntest_endpoint_sources_declared (__main__.TestVoice.test_endpoint_sources_declared) ... ok\ntest_multipart_body_builder (__main__.TestVoice.test_multipart_body_builder) ... ok\ntest_pcm_to_wav_header (__main__.TestVoice.test_pcm_to_wav_header) ... ok\ntest_play_wav_missing_file_graceful (__main__.TestVoice.test_play_wav_missing_file_graceful) ... ok\ntest_tts_fixtures_cache_skips_paid_calls (__main__.TestVoice.test_tts_fixtures_cache_skips_paid_calls) ... ok\ntest_ws_hello_and_ping_pong_over_real_server (__main__.TestWebSocketEndToEnd.test_ws_hello_and_ping_pong_over_real_server) ... ok\n\n----------------------------------------------------------------------\nRan 64 tests in 19.568s\n\nOK\n"
+  "raw_output_tail": "_compiled_body (__main__.TestPipelineIntegration.test_vm_bridge_runs_compiled_body) ... ok\ntest_assert_messages_no_leak_raises (__main__.TestPromptAntiLeak.test_assert_messages_no_leak_raises) ... ok\ntest_prompt_view_only_instruction (__main__.TestPromptAntiLeak.test_prompt_view_only_instruction) ... ok\ntest_prompts_never_contain_task_answers (__main__.TestPromptAntiLeak.test_prompts_never_contain_task_answers) ... ok\ntest_allocate_seq_concurrent_400 (__main__.TestRegistry.test_allocate_seq_concurrent_400) ... ok\ntest_allocate_seq_persists_across_restart (__main__.TestRegistry.test_allocate_seq_persists_across_restart) ... ok\ntest_build_rollback_package_monotonic_and_identical (__main__.TestRegistry.test_build_rollback_package_monotonic_and_identical) ... ok\ntest_build_rollback_wrong_node_rejected (__main__.TestRegistry.test_build_rollback_wrong_node_rejected) ... ok\ntest_list_versions_sorted_desc_without_blobs (__main__.TestRegistry.test_list_versions_sorted_desc_without_blobs) ... ok\ntest_ping_pong_and_telemetry (__main__.TestSimulatedTransport.test_ping_pong_and_telemetry) ... ok\ntest_replay_old_seq_rejected (__main__.TestSimulatedTransport.test_replay_old_seq_rejected) ... ok\ntest_test_run_returns_frame_results (__main__.TestSimulatedTransport.test_test_run_returns_frame_results) ... ok\ntest_upload_chunk_corruption_retry (__main__.TestSimulatedTransport.test_upload_chunk_corruption_retry) ... ok\ntest_app_js_syntax_with_node (__main__.TestStaticFrontend.test_app_js_syntax_with_node) ... ok\ntest_css_braces_balanced (__main__.TestStaticFrontend.test_css_braces_balanced) ... ok\ntest_files_exist_and_nonempty (__main__.TestStaticFrontend.test_files_exist_and_nonempty) ... ok\ntest_frontend_routes_exist_in_api (__main__.TestStaticFrontend.test_frontend_routes_exist_in_api) ... ok\ntest_index_has_five_tabs_and_badges (__main__.TestStaticFrontend.test_index_has_five_tabs_and_badges) ... ok\ntest_js_brackets_balanced (__main__.TestStaticFrontend.test_js_brackets_balanced) ... ok\ntest_no_external_cdn_dependencies (__main__.TestStaticFrontend.test_no_external_cdn_dependencies) ... ok\ntest_add_snr_noise_accuracy (__main__.TestVoice.test_add_snr_noise_accuracy) ... ok\ntest_add_snr_noise_no_clipping_on_loud_input (__main__.TestVoice.test_add_snr_noise_no_clipping_on_loud_input) ... ok\ntest_endpoint_sources_declared (__main__.TestVoice.test_endpoint_sources_declared) ... ok\ntest_multipart_body_builder (__main__.TestVoice.test_multipart_body_builder) ... ok\ntest_pcm_to_wav_header (__main__.TestVoice.test_pcm_to_wav_header) ... ok\ntest_play_wav_missing_file_graceful (__main__.TestVoice.test_play_wav_missing_file_graceful) ... ok\ntest_tts_fixtures_cache_skips_paid_calls (__main__.TestVoice.test_tts_fixtures_cache_skips_paid_calls) ... ok\ntest_ws_hello_and_ping_pong_over_real_server (__main__.TestWebSocketEndToEnd.test_ws_hello_and_ping_pong_over_real_server) ... ok\n\n----------------------------------------------------------------------\nRan 64 tests in 19.185s\n\nOK\n"
 }

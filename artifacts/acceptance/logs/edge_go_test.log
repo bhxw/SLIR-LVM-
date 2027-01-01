@@ -1,7 +1,7 @@
 # step: edge_go_test
 # group: C  i.MX6ULL 边缘终端 Go 单测（4 包）
 # command: [go] test ./...  (cwd=edge_imx6ull, CGO_ENABLED=0, GOCACHE=artifacts/tmp/gocache)
-# status: pass  exit=0  elapsed=0.36s
+# status: pass  exit=0  elapsed=1.83s
 # notes: go test: 4 包 ok, 0 失败（fb/ui/touch/api）
 
 ## stdout

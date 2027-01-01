@@ -1,14 +1,14 @@
 # step: hw_smoke
 # group: F  真机 PING/遥测冒烟（--allow-hardware）
 # command: [python] tools/hw_bringup.py --skip-flash --port COM7
-# status: pass  exit=0  elapsed=5.34s
+# status: pass  exit=0  elapsed=5.54s
 # notes: 只做 PING/遥测，不烧录；输出落盘至 hw_smoke_latest.json，不覆盖 phase0_bringup.json；COM 口独占
 
 ## stdout
 Bridge connected: {'port': 'COM7', 'baud': 921600, 'connected': True}
-Node 1 PONG count=3 sample={'node_pkg_id': 1, 'proto': 1, 'abi': 1, 'uptime_ms': 294943, 'build_id': 67591, 'reset_cause': 67108864} pkg_info_ok=True
-Node 2 PONG count=3 sample={'node_pkg_id': 2, 'proto': 1, 'abi': 1, 'uptime_ms': 774373, 'build_id': 67591, 'reset_cause': 67108864} pkg_info_ok=True
-Telemetry A samples=16 mpu_fresh=16 pitch range=[80, 109]
+Node 1 PONG count=3 sample={'node_pkg_id': 1, 'proto': 1, 'abi': 1, 'uptime_ms': 1983494, 'build_id': 67591, 'reset_cause': 67108864} pkg_info_ok=True
+Node 2 PONG count=3 sample={'node_pkg_id': 2, 'proto': 1, 'abi': 1, 'uptime_ms': 1962908, 'build_id': 67591, 'reset_cause': 67108864} pkg_info_ok=True
+Telemetry A samples=16 mpu_fresh=16 pitch range=[134, 152]
 Flash stats: {'attempts': 0, 'successes': 0, 'success_rate': None, 'wall_s_mean': None, 'wall_s_min': None, 'wall_s_max': None}
 PHASE0 BRINGUP PASSED = True
 

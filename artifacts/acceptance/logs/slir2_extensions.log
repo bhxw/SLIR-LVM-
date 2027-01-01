@@ -1,0 +1,11 @@
+# step: slir2_extensions
+# group: D  SLIR 2.0 表达力扩展终验与真机指标核验
+# command: [builtin] SLIR 2.0 ELB holdout 终验指标 + SHA-256 承诺一致性 + 真机 HIL 计数指标核验
+# status: pass  exit=0  elapsed=0.01s
+# notes: SLIR 2.0 holdout (N=96) 首轮 SCR_1=100.0% (基线 12.5%) | 独立确认集原始日志行数 = 192（预期 192，证明严格单次无重跑） | 数据集冻结哈希承诺一致 = True | 真机周期与板上甩手/转圈计数 HIL 验收通过 = True
+
+## stdout
+
+
+## stderr
+

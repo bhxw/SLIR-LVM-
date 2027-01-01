@@ -1,5 +1,5 @@
 {
-  "date": "2027-01-01 08:08:59",
+  "date": "2027-01-01 19:46:31",
   "passed": true,
   "steps": {
     "bridge_connect": {
@@ -13,7 +13,7 @@
         "node_pkg_id": 1,
         "proto": 1,
         "abi": 1,
-        "uptime_ms": 294943,
+        "uptime_ms": 1983494,
         "build_id": 67591,
         "reset_cause": 67108864
       },
@@ -21,7 +21,7 @@
         "node_pkg_id": 1,
         "proto": 1,
         "abi": 1,
-        "uptime_ms": 295143,
+        "uptime_ms": 1983704,
         "build_id": 67591,
         "reset_cause": 67108864
       },
@@ -29,19 +29,19 @@
         "node_pkg_id": 1,
         "proto": 1,
         "abi": 1,
-        "uptime_ms": 295343,
+        "uptime_ms": 1983909,
         "build_id": 67591,
         "reset_cause": 67108864
       }
     ],
     "node1_pkg_info_ok": true,
-    "node1_pkg_info_hex": "000101009cf9e205000000000101030096f9e205000000000201010021fae20500000000030101009df9e2050000000096f9e20521fae205",
+    "node1_pkg_info_hex": "0001030030fae205000000000101030031fae20500000000020103002ffae205000000000301030034fae2050000000034fae20534fae205",
     "node2_pong": [
       {
         "node_pkg_id": 2,
         "proto": 1,
         "abi": 1,
-        "uptime_ms": 774373,
+        "uptime_ms": 1962908,
         "build_id": 67591,
         "reset_cause": 67108864
       },
@@ -49,7 +49,7 @@
         "node_pkg_id": 2,
         "proto": 1,
         "abi": 1,
-        "uptime_ms": 774633,
+        "uptime_ms": 1963118,
         "build_id": 67591,
         "reset_cause": 67108864
       },
@@ -57,7 +57,7 @@
         "node_pkg_id": 2,
         "proto": 1,
         "abi": 1,
-        "uptime_ms": 774833,
+        "uptime_ms": 1963323,
         "build_id": 67591,
         "reset_cause": 67108864
       }
@@ -67,26 +67,26 @@
     "telemetry_A_count": 16,
     "telemetry_A_mpu_fresh_count": 16,
     "mpu_pitch_min_max": [
-      80,
-      109
+      134,
+      152
     ],
     "telemetry_A_sample": {
       "node": 1,
       "state": 1,
       "flags": 33,
-      "active_seq": 98761110,
-      "confirmed_seq": 98761110,
-      "max_seq": 98761249,
-      "uptime_ms": 299283,
-      "mpu_pitch_cdeg": 94,
-      "mpu_roll_cdeg": 637,
-      "mpu_acc_mg": 877,
-      "out_servo1_cdeg": 5000,
+      "active_seq": 98761268,
+      "confirmed_seq": 98761268,
+      "max_seq": 98761268,
+      "uptime_ms": 1987903,
+      "mpu_pitch_cdeg": 152,
+      "mpu_roll_cdeg": 864,
+      "mpu_acc_mg": 881,
+      "out_servo1_cdeg": 8400,
       "out_servo2_cdeg": 9000,
-      "out_led_mask": 2,
+      "out_led_mask": 1,
       "out_alarm": 0,
       "vm_fault_cnt": 0,
-      "safety_reject_cnt": 22,
+      "safety_reject_cnt": 5239,
       "rollback_cnt": 0,
       "last_err": 0,
       "reset_cause": 0

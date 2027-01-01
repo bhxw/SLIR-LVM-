@@ -48,3 +48,8 @@ experiments/**/raw/*.jsonl
 *.exe
 stm32/out/
 
+
+experiments/**/*.bin
+experiments/ablation_prep/bins/
+experiments/ablation_prep/bodies/
+

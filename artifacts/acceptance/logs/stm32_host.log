@@ -1,7 +1,7 @@
 # step: stm32_host
 # group: B  STM32 4 页存储掉电矩阵（7851 断言）
 # command: [python] stm32/tests_host/run_host_tests.py
-# status: pass  exit=0  elapsed=1.11s
+# status: pass  exit=0  elapsed=2.07s
 # notes: TESTS: 7851 passed, 0 failed（mock 64 KiB flash）
 
 ## stdout
