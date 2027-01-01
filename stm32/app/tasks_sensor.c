@@ -82,7 +82,12 @@ void sensor_seed_ext_inputs(const InputImage *in, uint32_t period_ms) {
     svm_set_ext_input(IN_EXT_GYRO_X, 0);
     svm_set_ext_input(IN_EXT_GYRO_Y, 0);
     svm_set_ext_input(IN_EXT_GYRO_ABS, (int32_t)isqrt_u32(sq_sum3(gz, 0, 0)));
-    svm_set_ext_input(IN_EXT_LIN_ACC, 0);
+    {
+        /* Replay-mode deterministic derivation: deviation of composite acc_mg from 1g (1000mg).
+         * Live sensor mode overwrites IN_EXT_LIN_ACC with the true IIR gravity-subtracted vector. */
+        int32_t d = (int32_t)in->acc_mg - 1000;
+        svm_set_ext_input(IN_EXT_LIN_ACC, d < 0 ? -d : d);
+    }
     svm_set_ext_input(IN_EXT_DT_MS, (int32_t)period_ms);
     svm_set_ext_input(IN_EXT_ACC_ABS, in->acc_mg);
     svm_set_ext_input(IN_EXT_RESERVED_15, 0);

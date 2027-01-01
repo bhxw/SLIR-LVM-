@@ -18,34 +18,44 @@ CODE_HINTS: dict[str, tuple[str, str]] = {
     "TOKEN": ("非法字符", "SLIR 只接受 ASCII 字母、数字、下划线、运算符和括号；注释只能用 # 或 //。"),
     "UNKNOWN_KEYWORD": (
         "未知关键字/语句",
-        "语句只允许：task / period / var / set / write / set_tilt_warn / emit / if..then..[else..]..end / "
-        "repeat N times .. end / wait N ms / stop。",
+        "语句只允许：task / period / var / set / write / set_tilt_warn / report / emit / if..then..[else..]..end / "
+        "repeat N times .. end / wait N [ms|s] / every N [ms|s] do .. end / stop。",
     ),
     "TASK_HEADER": ("任务头错误", "SLIR 第一条语句必须是 `task <标识符>`，例如 `task tilt_guard`。"),
     "TASK_NAME": ("任务名非法", "任务名必须是 ASCII 标识符：[A-Za-z_][A-Za-z0-9_]*，且不超过 48 个字符。"),
     "VAR_SCOPE": (
         "变量作用域/声明错误",
-        "所有变量必须先用 `var <名字> = <常量初值>` 声明（最多 8 个、不可重名）；set/表达式里只能用已声明变量。",
+        "所有变量必须先用 `var <名字> = <常量初值>` 声明（最多 16 个，且需扣除 `every` 周期块占用的隐藏槽位，不可与 pitch/acc/report 等内置名重名）；set/表达式里只能用已声明变量。",
     ),
     "VAR_INIT": (
         "变量初值非法",
         "变量初值必须是**纯常量**算术表达式（只含数字和 + - * / %），且编译期能算成 int32；不能调用传感器或引用变量。",
     ),
-    "VAR_COUNT": ("变量过多", "最多允许 8 个局部变量（槽位 0..7），请合并/复用变量。"),
+    "VAR_COUNT": ("变量过多", "用户显式 var 与 every 周期块占用的槽位总数最多 16 个，请合并复用变量或减少并行 every 块。"),
     "INT_RANGE": ("常量超出 int32", "整数常量必须在 -2147483648..2147483647 之间。"),
     "DIV_ZERO": ("常量除零", "常量表达式里出现了除以 0 或对 0 取模，请修正初值/常量表达式。"),
     "DEC_FORMAT": ("小数格式非法", "小数字面量最多 2 位小数（如 12.5、-0.05、90.0）；角度请写成带小数点的度数，例如 15.0。"),
     "PERIOD_INVALID": ("周期非法", "period 只能是 20/50/100/200/500/1000 ms 之一。"),
-    "WAIT_RANGE": ("wait 时长越界", "`wait N ms` 的 N 必须是 20..5000 之间的整数字面量。"),
-    "REPEAT_RANGE": ("repeat 次数越界", "`repeat N times` 的 N 必须是 1..16 之间的整数字面量。"),
+    "WAIT_RANGE": ("wait / every 周期越界", "时长必须在 20..60000 ms（即 0.02s..60s）之间。若你在 SLIR 1.0 基线模式，则限制为 20..5000 ms 整数毫秒。"),
+    "REPEAT_RANGE": ("repeat 次数越界", "`repeat N times` 的 N 必须是 1..32 之间的整数字面量（SLIR 1.0 基线限制 1..16）。"),
+    "EVERY_BODY_RESTRICTED": (
+        "every 块内包含受限语句",
+        "`every T do ... end` 块内不能写 `wait`、`stop` 或嵌套 `every`。多周期并行请并列写多个顶层 `every` 块，块内只写 write/set/report/if；需要顺序暂停再动作请直接在顶层用 `wait` 串联（主段末尾不加 stop 会自动循环）。",
+    ),
+    "EVERY_EMPTY": ("every 块为空", "`every <周期> do ... end` 内至少要写一条 write/set/report 动作。"),
+    "GRAMMAR_V1_UNSUPPORTED": (
+        "当前模式禁用该扩展语法（SLIR 1.0 基线限制）",
+        "当前处于 SLIR 1.0 文法限制模式，不能使用 `every`、`report`、小数/`s` 单位超 5 秒的 `wait`、扩展观测函数（lin_acc/acc_x/gyro_x/gyro_abs/dt_ms 等）或 abs/min/max/clamp()。"
+        "请用旧能力（`acc()` 合加速度、`gyro()` Z 轴角速度、`wait N ms`（20..5000ms 整数）配合 `if`/`var` 计时器状态机、`set_tilt_warn()` 或 `emit` 事件近似表达你的逻辑）。",
+    ),
     "REPEAT_DEPTH": ("repeat 嵌套过深", "repeat 嵌套最多 3 层，请改为顺序展开或减少嵌套。"),
     "EMIT_RANGE": ("事件码越界", "`emit N` 的 N 必须是 0..63 之间的整数字面量。"),
     "CALL_UNKNOWN": (
         "未知函数",
-        "只允许无参调用：pitch()/roll()/acc()/gyro()/lux()/uptime_ms()（别名 uptime()）与 "
-        "btn0()/btn1()/mpu_ok()/mpu_stale()/lux_ok()。",
+        "只允许无参调用：pitch()/roll()/acc()/gyro()/lux()/uptime_ms()（别名 uptime()）、acc_x()/acc_y()/acc_z()/gyro_x()/gyro_y()/gyro_abs()/lin_acc()/dt_ms()/acc_abs() 与 "
+        "btn0()/btn1()/mpu_ok()/mpu_stale()/lux_ok()；以及带参数学函数 abs(x)/min(a,b)/max(a,b)/clamp(x,lo,hi)。",
     ),
-    "CALL_ARGS": ("函数参数错误", "这些函数都是无参调用，写成 `pitch()` 形式，不要传参数。"),
+    "CALL_ARGS": ("函数参数错误", "abs(x) 需 1 个参数、min(a,b)/max(a,b) 需 2 个、clamp(x,lo,hi) 需 3 个参数；pitch()/lin_acc() 等传感器函数无参数。"),
     "WRITE_CAP": (
         "write 通道非法",
         "write 的通道只能是 servo1 / servo2 / led_on / led_blink / alarm，例如 `write servo1 ( 90.0 )`。",

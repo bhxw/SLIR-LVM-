@@ -69,6 +69,76 @@ SAFETY_ENVELOPE_ZH = f"""Safety Kernel 安全包络（宿主每拍强制执行�
 - 可调参数 `set_tilt_warn(<角度>)` 的合法范围 {SAFETY_PARAM_MIN_CDEG}..{SAFETY_PARAM_MAX_CDEG} 百分度。
 结论：你只需写"正常情况下的期望行为"和"温和的告警提示"，物理安全兜底由内核负责。"""
 
+# ---------------------------------------------------------------------------
+# SLIR 2.0 扩展文法与物理量纲知识卡（仅在 grammar_version='v2' 时注入）
+# ---------------------------------------------------------------------------
+SLIR_GRAMMAR_V2_ZH = SLIR_GRAMMAR_ZH.replace(
+    "- `repeat <整数字面量 1..16> times <语句...> end`（编译期静态展开，嵌套≤3）\n- `wait <毫秒 20..5000> ms`",
+    "- `repeat <整数字面量 1..32> times <语句...> end`（编译期静态展开，嵌套≤3）\n"
+    "- `wait <时长> [ms|s]`：支持小数秒和超过 5 秒的长等待，范围 20..60000 ms（0.02s..60s），例如 `wait 1.3 s`、`wait 7.5 s`、`wait 300 ms`",
+) + """
+- `every <周期> [ms|s] do <语句...> end`（SLIR 2.0 并行周期块：每隔固定周期触发一次块内动作；可写多个并列 `every` 实现多周期并行！块内**禁止 `wait` 和 `stop`**，可写 write/set/report/if/repeat）
+- `report ( <表达式> )`（SLIR 2.0 数值上报：把表达式的整数值通过专用上行通道实时发送到 PC 终端与 Web 界面展示，专门用于报告甩手次数、转圈圈数等计算结果！）
+
+**SLIR 2.0 物理量纲与定时精确知识卡（极其重要，写错缩放或单位会导致数值差 100 倍！）**：
+1. **小数字面量与整数单位的区别**：在普通表达式里，带小数点的字面量会自动乘 100（专用于角度度数），而整数就是原值。因此比较加速度 mg、角速度 dps10、计数阈值、时间 ms 时**请写整数**，例如 `if lin_acc() > 350 then`（不要写 `3.5`），`if (uptime_ms() - last_ms) > 250 then`。
+2. **扩展传感器函数（只读，自动权限检查）**：
+   - `acc_x()` / `acc_y()` / `acc_z()`：三轴加速度（单位 mg，静止平放 z≈1000mg）；
+   - `lin_acc()`：**去重力线加速度幅值**（单位 mg，静止时接近 0，甩手冲击瞬间冲到数百至上千 mg）——**计算甩手次数请优先用 `lin_acc()`，不要用 `acc()`**（合加速度受重力方向影响）；
+   - `gyro()`：Z 轴角速度（单位 0.1°/s，正转一圈 360°=3600）；`gyro_x()`/`gyro_y()`：X/Y 轴角速度（0.1°/s）；`gyro_abs()`：三轴角速度合成幅值（0.1°/s）；
+   - `dt_ms()`：距上一拍的间隔毫秒数（等于当前 `period` 周期毫秒，如 50ms 周期时值就是 50）；`acc_abs()`：加速度合幅值 mg。
+3. **转圈/角度积分精确公式（先乘后除防整除归零！）**：
+   - 每拍转过的百分度：`delta_cdeg = gyro() * dt_ms() / 100`（`0.1°/s * ms / 100 = 百分度`！例如 180°/s 时 gyro()=1800，周期 50ms 时每拍转 `1800*50/100 = 900` 百分度 = 9°）；
+   - **绝不要先写 `gyro() / 100`**（会先整除丢精度）。正确写法：`set acc_cdeg = acc_cdeg + gyro() * dt_ms() / 100`；
+   - 统计整数转圈数：一圈 360° = 36000 百分度，用 `if acc_cdeg >= 36000 then set rounds = rounds + 1 set acc_cdeg = acc_cdeg - 36000 end` 累加圈数（若 acc_cdeg 累积可能超过一圈以上，用 while 等效不可行，可直接计算 `set rounds = acc_cdeg / 36000` 上报总圈数，或在冷却窗口内用脉冲峰值计数统计圈次数）；
+   - 若用户要测空间任意方向的转圈速率，可用 `gyro_abs()`（不含方向、恒非负，适合统计总转动角速度）；若要求净旋转圈数或绕特定轴（如水平绕竖直 Z 轴 `gyro()`、侧向绕 X 轴 `gyro_x()`），选对应轴的有符号函数。
+4. **抗抖动物理计数范式（参考惯性传感峰值检测方法）**：
+   - 不要在单个阈值上每次采样都加 1（一次甩手持续 100ms 会被重复算成好几次！），而是维护“触发锁定/冷却”状态变量：当信号超过阈值 `thr_high` 且距离上次触发超过不应期（例如 200~300 ms）才计 1 次并刷新上次触发时间戳 `last_ms = uptime_ms()`；
+   - 甩手典型阈值范围 250~500 mg，最小间隔冷却 200~300 ms；转圈角速度脉冲阈值一般 500~1500（dps10），按需求灵敏度调整。
+5. **时间循环与周期动作核心语义**：
+   - **顺序周期动作（最常见！）**：主段代码执行到最后一行时，**如果没有写 `stop`，会自动从头循环执行**！所以“每 1.3 秒往复一次”直接写：
+     ```
+     task cyc_13s
+     period 50 ms
+     write servo1(30.0)
+     wait 650 ms
+     write servo1(150.0)
+     wait 650 ms
+     ```
+     （每半周期停 650ms、完整往返周期 = 650+650 = **1.3 秒 = 1300 ms**；同理 `wait 3.75 s` ×2 = 7.5 秒周期！注意 `wait` 期间舵机保持上次位置，Safety Kernel 照常限速保护）。
+   - **多周期并行复合动作**：例如“每 1.3 秒摆一次舵机、同时每 0.7 秒闪一次灯”，用两个并列的 `every` 块，块内直接写 `write servo1(...)` 或修改目标角度变量，不要写 `wait`。
+   - **Safety 物理可达性提醒**：舵机受斜率限制（约 150°/s），所以在 0.3 秒内不可能从 30° 转到 150°（需 ≥0.8 秒！）。周期极短（如 <1s）时请把摆幅适当放小（例如 60°..120°）保证每个周期内能完成完整动作轨迹；周期 ≥1.3s 时全行程 30°..150° 也能完成。
+"""
+
+FEWSHOT_V2_EXTRA = [
+    {
+        "instruction": "通用语法演示1：让舵机2以 2.4 秒为一个周期在 40 度和 100 度之间往复摆动。",
+        "slir": """task demo_periodic_24
+period 50 ms
+write servo2(40.0)
+wait 1.2 s
+write servo2(100.0)
+wait 1.2 s""",
+    },
+    {
+        "instruction": "通用语法演示2：统计线加速度冲击超过阈值的次数并实时上报，同时每 1.5 秒让 LED 翻转一次状态。",
+        "slir": """task demo_impulse_and_blink
+period 50 ms
+var pulses = 0
+var last_t = 0
+var led_state = 0
+if lin_acc() > 320 and (uptime_ms() - last_t) > 220 then
+  set pulses = pulses + 1
+  set last_t = uptime_ms()
+end
+report ( pulses )
+every 1.5 s do
+  set led_state = 1 - led_state
+  write led_on(led_state)
+end""",
+    },
+]
+
 # 两个**通用演示** few-shot（与任何数据集任务无关，纯教学示例）
 FEWSHOT_S1 = [
     {
@@ -169,13 +239,15 @@ def _instruction_block(instruction: str, period_ms: int) -> str:
 # S1 / S2 / S3 / L2 消息构造
 # ---------------------------------------------------------------------------
 
-def build_s1_messages(instruction: str, *, period_ms: int = PERIOD_MS_DEFAULT) -> list[dict]:
+def build_s1_messages(instruction: str, *, period_ms: int = PERIOD_MS_DEFAULT,
+                      grammar_version: str = "v1") -> list[dict]:
     """S1：纯提示词 SLIR 文本生成（给文法摘要 + 函数表 + 2 个通用 few-shot，不给检索模板）。"""
+    v2 = grammar_version != "v1"
     user = "\n\n".join([
         _instruction_block(instruction, period_ms),
-        SLIR_GRAMMAR_ZH,
+        SLIR_GRAMMAR_V2_ZH if v2 else SLIR_GRAMMAR_ZH,
         SAFETY_ENVELOPE_ZH,
-        "下面两个示例只演示语法写法，与你的任务无关，**不要照抄参数**：\n" + fewshot_block(),
+        "下面的示例只演示语法写法，与你的任务无关，**不要照抄参数**：\n" + (fewshot_block() + ("\n\n" + fewshot_block(FEWSHOT_V2_EXTRA) if v2 else "")),
         "请直接输出满足用户需求的 SLIR 程序（```slir 围栏包裹）。",
     ])
     return [{"role": "system", "content": SYSTEM_PROMPT_ZH}, {"role": "user", "content": user}]
@@ -183,15 +255,17 @@ def build_s1_messages(instruction: str, *, period_ms: int = PERIOD_MS_DEFAULT) -
 
 def build_s2_messages(instruction: str, templates: list[dict], *,
                       period_ms: int = PERIOD_MS_DEFAULT,
-                      repair_feedback: str | None = None) -> list[dict]:
+                      repair_feedback: str | None = None,
+                      grammar_version: str = "v2") -> list[dict]:
     """S2（默认主推）：Top-K 专家模板摘要/schema 作上下文 + 受限 SLIR 文本生成。"""
+    v2 = grammar_version != "v1"
     parts = [
         _instruction_block(instruction, period_ms),
         "可参考的专家模板（来自模板库检索，只作结构与参数命名参考，不要直接抄模板里没给出的常量）：\n"
         + format_template_context(templates),
-        SLIR_GRAMMAR_ZH,
+        SLIR_GRAMMAR_V2_ZH if v2 else SLIR_GRAMMAR_ZH,
         SAFETY_ENVELOPE_ZH,
-        "写法示例（通用演示，仅演示语法）：\n" + fewshot_block(),
+        "写法示例（通用演示，仅演示语法）：\n" + (fewshot_block() + ("\n\n" + fewshot_block(FEWSHOT_V2_EXTRA) if v2 else "")),
         "硬性要求：\n"
         "1) 只写安全局部逻辑：优先用模板给出的参数名与结构，单文件不超过 60 行；\n"
         "2) 角度一律写成带小数点的值（如 15.0 表示 15 度），阈值不要写超出 30..150 度的范围；\n"
@@ -205,13 +279,15 @@ def build_s2_messages(instruction: str, templates: list[dict], *,
 
 def build_s3_messages(instruction: str, skeleton: str, templates: list[dict], *,
                       period_ms: int = PERIOD_MS_DEFAULT,
-                      repair_feedback: str | None = None) -> list[dict]:
+                      repair_feedback: str | None = None,
+                      grammar_version: str = "v2") -> list[dict]:
     """S3：模板骨架混合——优先复用 L2 模板参数槽，L3 局部只填补丁。"""
+    v2 = grammar_version != "v1"
     parts = [
         _instruction_block(instruction, period_ms),
         "已选定的模板骨架（请尽量保留其结构，只填充/修改局部）：\n```slir\n" + skeleton.strip() + "\n```",
         "同族模板的参数 schema（用于正确命名参数）：\n" + format_template_context(templates),
-        SLIR_GRAMMAR_ZH,
+        SLIR_GRAMMAR_V2_ZH if v2 else SLIR_GRAMMAR_ZH,
         SAFETY_ENVELOPE_ZH,
         "硬性要求：输出完整可编译程序（骨架+你的局部补丁），```slir 围栏包裹；"
         "不要删除骨架里的 task/period 行；不要引入新的未声明变量。",
@@ -402,7 +478,8 @@ def leak_tokens_for_task(task: dict | None) -> list[str]:
 
 
 def _public_prompt_text() -> str:
-    return "\n".join([SLIR_GRAMMAR_ZH, SAFETY_ENVELOPE_ZH, SYSTEM_PROMPT_ZH])
+    return "\n".join([SLIR_GRAMMAR_ZH, SLIR_GRAMMAR_V2_ZH, SAFETY_ENVELOPE_ZH, SYSTEM_PROMPT_ZH,
+                      fewshot_block(), fewshot_block(FEWSHOT_V2_EXTRA)])
 
 
 def check_prompt_no_leak(prompt_text: str, task: dict | None) -> list[str]:

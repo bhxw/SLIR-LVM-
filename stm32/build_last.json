@@ -14,18 +14,18 @@
       "libtrustlogic_core": "E:\\Desktop\\thesis\\trustlogic\\stm32\\build_A\\libtrustlogic_core.a",
       "map": "E:\\Desktop\\thesis\\trustlogic\\stm32\\build_A\\app_nodeA.map",
       "sizes": {
-        "text": 35376,
+        "text": 35392,
         "data": 352,
         "bss": 18016,
-        "flash_bytes": 35732,
+        "flash_bytes": 35748,
         "ram_bytes": 18368,
         "flash_budget": 61440,
         "ram_budget": 20480,
-        "flash_free": 25708,
+        "flash_free": 25692,
         "ram_free": 2112,
         "isr_vector_addr": 134217728,
         "isr_vector_size": 268,
-        "bin_bytes": 35732
+        "bin_bytes": 35748
       },
       "vector_table": {
         "vectors": {
@@ -130,7 +130,7 @@
           "kind": "B"
         }
       ],
-      "build_seconds": 1.55,
+      "build_seconds": 2.26,
       "core_objects": [
         "app_main.o",
         "app_board.o",
@@ -184,18 +184,18 @@
       "libtrustlogic_core": "E:\\Desktop\\thesis\\trustlogic\\stm32\\build_B\\libtrustlogic_core.a",
       "map": "E:\\Desktop\\thesis\\trustlogic\\stm32\\build_B\\app_nodeB.map",
       "sizes": {
-        "text": 28964,
+        "text": 28980,
         "data": 24,
         "bss": 18304,
-        "flash_bytes": 28992,
+        "flash_bytes": 29008,
         "ram_bytes": 18328,
         "flash_budget": 61440,
         "ram_budget": 20480,
-        "flash_free": 32448,
+        "flash_free": 32432,
         "ram_free": 2152,
         "isr_vector_addr": 134217728,
         "isr_vector_size": 268,
-        "bin_bytes": 28992
+        "bin_bytes": 29008
       },
       "vector_table": {
         "vectors": {
@@ -300,7 +300,7 @@
           "kind": "b"
         }
       ],
-      "build_seconds": 1.53,
+      "build_seconds": 2.26,
       "core_objects": [
         "app_main.o",
         "app_board.o",

@@ -106,7 +106,8 @@ def match_templates_safe(instruction: str, top_k: int = 3) -> list[dict]:
 
 def _compile_payload(*, level: str, payload: Any, target_node: int, period_ms: int,
                      monotonic_seq: int, parent_seq: int = 0, template_id: int = 0,
-                     key: bytes | None = None, output_format: str = "text"):
+                     key: bytes | None = None, output_format: str = "text",
+                     grammar_version: str = "v2"):
     """按 level/format 编译；返回 ``CompiledPackage``（异常原样抛出给调用方判定）。"""
     api = compiler_api()
     if level == "L2":
@@ -114,16 +115,19 @@ def _compile_payload(*, level: str, payload: Any, target_node: int, period_ms: i
         slir = templates.build_template_slir(payload["template_id"], payload.get("params") or {})
         compiled = api.compile_slir(slir, target_node=target_node, period_ms=period_ms,
                                     monotonic_seq=monotonic_seq, parent_seq=parent_seq,
-                                    template_id=int(payload["template_id"]), key=key)
+                                    template_id=int(payload["template_id"]), key=key,
+                                    grammar_version=grammar_version)
         return compiled, slir
     if output_format == "ast":
         compiled = api.compile_ast(payload, target_node=target_node, period_ms=period_ms,
                                    monotonic_seq=monotonic_seq, parent_seq=parent_seq,
-                                   template_id=template_id, key=key)
+                                   template_id=template_id, key=key,
+                                   grammar_version=grammar_version)
         return compiled, getattr(compiled, "slir_text", "") or ""
     compiled = api.compile_slir(payload, target_node=target_node, period_ms=period_ms,
                                 monotonic_seq=monotonic_seq, parent_seq=parent_seq,
-                                template_id=template_id, key=key)
+                                template_id=template_id, key=key,
+                                grammar_version=grammar_version)
     return compiled, payload
 
 
@@ -315,11 +319,13 @@ def generate_scene(
     chat_fn: Callable[..., dict] | None = None,
     hmac_key: bytes | None = None,
     enable_thinking: bool | None = None,
+    grammar_version: str = "v2",
 ) -> dict:
     """生成一个可直接下发的场景，返回结构化结果（含每次 attempt 明细与汇总指标）。"""
     started = time.perf_counter()
     level = (level or "L3").upper()
     strategy = (strategy or "S3").upper()
+    grammar_version = str(grammar_version or "v2").lower()
     if level not in SUPPORTED_LEVELS:
         raise ValueError(f"pipeline 只处理 L2/L3；L0/L1 请走 cloud.c_variants（收到 {level}）")
     if strategy not in STRATEGIES:
@@ -340,6 +346,7 @@ def generate_scene(
         "model": resolved_model,
         "period_ms": int(period_ms),
         "output_format": output_format,
+        "grammar_version": grammar_version,
         "templates": [{"id": t.get("id"), "title_zh": t.get("title_zh") or t.get("name"),
                        "tags": t.get("tags")} for t in matched],
         "attempts": [],
@@ -392,7 +399,8 @@ def generate_scene(
         messages = _build_messages(level=level, strategy=strategy, instruction=instruction,
                                    matched=matched, period_ms=period_ms,
                                    repair_feedback=base_feedback,
-                                   output_format=output_format)
+                                   output_format=output_format,
+                                   grammar_version=grammar_version)
         try:
             prompts.assert_messages_no_leak(messages, task)
         except Exception as exc:
@@ -459,7 +467,8 @@ def generate_scene(
             _compile_payload(level=level, payload=parsed, target_node=target_node,
                              period_ms=period_ms, monotonic_seq=1, parent_seq=0,
                              template_id=(parsed.get("template_id", 0) if isinstance(parsed, dict) else 0),
-                             key=hmac_key, output_format=output_format)
+                             key=hmac_key, output_format=output_format,
+                             grammar_version=grammar_version)
             attempt["dry_compile_ok"] = True
         except Exception as exc:
             errors, feedback = _format_compile_error(exc)
@@ -482,7 +491,8 @@ def generate_scene(
                 level=level, payload=parsed, target_node=target_node, period_ms=period_ms,
                 monotonic_seq=int(seq), parent_seq=int(prev_seq), key=hmac_key,
                 template_id=(parsed.get("template_id", 0) if isinstance(parsed, dict) else 0),
-                output_format=output_format)
+                output_format=output_format,
+                grammar_version=grammar_version)
         except Exception as exc:  # 理论上 dry-run 已通过；留作防御
             errors, feedback = _format_compile_error(exc)
             attempt["errors"].extend(errors or [{"code": "COMPILE", "message": redact(str(exc))[:400]}])
@@ -637,7 +647,8 @@ def _response_format_for(level: str, output_format: str):
 
 
 def _build_messages(*, level: str, strategy: str, instruction: str, matched: list[dict],
-                    period_ms: int, repair_feedback: str | None, output_format: str) -> list[dict]:
+                    period_ms: int, repair_feedback: str | None, output_format: str,
+                    grammar_version: str = "v2") -> list[dict]:
     if level == "L2":
         return prompts.build_l2_messages(instruction, matched, period_ms=period_ms,
                                          repair_feedback=repair_feedback)
@@ -645,7 +656,7 @@ def _build_messages(*, level: str, strategy: str, instruction: str, matched: lis
         return prompts.build_ast_messages(instruction, matched, period_ms=period_ms,
                                           repair_feedback=repair_feedback)
     if strategy == "S1":
-        messages = prompts.build_s1_messages(instruction, period_ms=period_ms)
+        messages = prompts.build_s1_messages(instruction, period_ms=period_ms, grammar_version=grammar_version)
         if repair_feedback:
             messages = messages + [{"role": "user", "content": "上一轮问题（请修复后重新输出完整程序）：\n"
                                                              + repair_feedback}]
@@ -653,9 +664,9 @@ def _build_messages(*, level: str, strategy: str, instruction: str, matched: lis
     if strategy == "S3" and matched:
         skeleton = _skeleton_for(matched, instruction, period_ms)
         return prompts.build_s3_messages(instruction, skeleton, matched, period_ms=period_ms,
-                                         repair_feedback=repair_feedback)
+                                         repair_feedback=repair_feedback, grammar_version=grammar_version)
     return prompts.build_s2_messages(instruction, matched, period_ms=period_ms,
-                                     repair_feedback=repair_feedback)
+                                     repair_feedback=repair_feedback, grammar_version=grammar_version)
 
 
 def _skeleton_for(matched: list[dict], instruction: str, period_ms: int) -> str:

@@ -613,6 +613,8 @@ def ext_input_by_fid(item, period_ms=50):
             default = acc_mg
         elif fid == IN_EXT_GYRO_ABS:
             default = gyro_abs_default
+        elif fid == IN_EXT_LIN_ACC:
+            default = abs(acc_mg - 1000)
         elif fid == IN_EXT_DT_MS:
             default = period_ms
         values[fid] = i32(_item_get(item, EXT_INPUT_DICT_KEYS[fid], default))

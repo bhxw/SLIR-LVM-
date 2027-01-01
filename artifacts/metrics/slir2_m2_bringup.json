@@ -1,0 +1,105 @@
+{
+  "generated_at": "2027-01-01 18:04:27",
+  "port": "COM7",
+  "passed": true,
+  "steps": {
+    "connect": {
+      "port": "COM7",
+      "baud": 921600,
+      "connected": true
+    },
+    "pre_flash_pkg_info": {
+      "slots": [
+        {
+          "slot": 0,
+          "committed": true,
+          "flags": 1,
+          "seq": 98761116
+        },
+        {
+          "slot": 1,
+          "committed": true,
+          "flags": 3,
+          "seq": 98761110
+        },
+        {
+          "slot": 2,
+          "committed": true,
+          "flags": 1,
+          "seq": 98761249
+        },
+        {
+          "slot": 3,
+          "committed": true,
+          "flags": 1,
+          "seq": 98761117
+        }
+      ],
+      "active_seq": 98761110,
+      "max_seq": 98761249
+    },
+    "pre_flash_confirmed_seq": 98761110,
+    "flash": [
+      {
+        "node": 1,
+        "status": 0,
+        "total_ms": 23535.6,
+        "erase_ms": 778,
+        "write_ms": 4932
+      },
+      {
+        "node": 2,
+        "status": 0,
+        "total_ms": 19707.6,
+        "erase_ms": 645,
+        "write_ms": 4006
+      }
+    ],
+    "script_slots_survived": true,
+    "report_12345_deploy": {
+      "ok": true,
+      "seq": 98761250,
+      "stage": "CONFIRMED"
+    },
+    "report_12345_user_report": {
+      "value": 12345,
+      "tick_ms": 32303,
+      "active_seq": 98761250,
+      "ts": 1798797918.5318282,
+      "src": 2
+    },
+    "board_raw_vm_shake_3_summary": {
+      "loaded": true,
+      "val_code": 0,
+      "n_frames": 24,
+      "ret_codes_nonzero": 0,
+      "first_fault_code": 0,
+      "safety_modified_count": 0,
+      "raw_out_of_envelope_count": 0,
+      "safe_out_of_envelope_count": 0
+    },
+    "board_shake_last_value": 3,
+    "mpu_fresh_after_flash": true,
+    "telemetry_sample": {
+      "node": 1,
+      "state": 1,
+      "flags": 33,
+      "active_seq": 98761250,
+      "confirmed_seq": 98761250,
+      "max_seq": 98761250,
+      "uptime_ms": 40113,
+      "mpu_pitch_cdeg": 53,
+      "mpu_roll_cdeg": 634,
+      "mpu_acc_mg": 879,
+      "out_servo1_cdeg": 8100,
+      "out_servo2_cdeg": 9000,
+      "out_led_mask": 1,
+      "out_alarm": 0,
+      "vm_fault_cnt": 0,
+      "safety_reject_cnt": 17,
+      "rollback_cnt": 0,
+      "last_err": 0,
+      "reset_cause": 0
+    }
+  }
+}
