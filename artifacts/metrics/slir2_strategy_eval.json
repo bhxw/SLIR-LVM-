@@ -1,0 +1,96 @@
+{
+  "label": "eval_iter",
+  "n_jobs": 120,
+  "strategies": {
+    "B1": {
+      "n": 60,
+      "scr_1_pass": 23,
+      "scr_1_pct": 38.33,
+      "scr_1_wilson95": [
+        0.2709,
+        0.5098
+      ],
+      "final_ok_pass": 29,
+      "final_ok_pct": 48.33,
+      "compile_ok_pct": 98.33,
+      "total_cost_cny": 0.9265,
+      "by_family": {
+        "period_oscillate": {
+          "n": 15,
+          "scr_1": 9,
+          "scr_1_pct": 60.0,
+          "final_ok_pct": 93.33
+        },
+        "seq_loop": {
+          "n": 15,
+          "scr_1": 14,
+          "scr_1_pct": 93.33,
+          "final_ok_pct": 100.0
+        },
+        "shake_count": {
+          "n": 15,
+          "scr_1": 0,
+          "scr_1_pct": 0.0,
+          "final_ok_pct": 0.0
+        },
+        "turns_count": {
+          "n": 15,
+          "scr_1": 0,
+          "scr_1_pct": 0.0,
+          "final_ok_pct": 0.0
+        }
+      }
+    },
+    "E1": {
+      "n": 60,
+      "scr_1_pass": 59,
+      "scr_1_pct": 98.33,
+      "scr_1_wilson95": [
+        0.9114,
+        0.9971
+      ],
+      "final_ok_pass": 60,
+      "final_ok_pct": 100.0,
+      "compile_ok_pct": 100.0,
+      "total_cost_cny": 0.5841,
+      "by_family": {
+        "period_oscillate": {
+          "n": 15,
+          "scr_1": 15,
+          "scr_1_pct": 100.0,
+          "final_ok_pct": 100.0
+        },
+        "seq_loop": {
+          "n": 15,
+          "scr_1": 15,
+          "scr_1_pct": 100.0,
+          "final_ok_pct": 100.0
+        },
+        "shake_count": {
+          "n": 15,
+          "scr_1": 14,
+          "scr_1_pct": 93.33,
+          "final_ok_pct": 100.0
+        },
+        "turns_count": {
+          "n": 15,
+          "scr_1": 15,
+          "scr_1_pct": 100.0,
+          "final_ok_pct": 100.0
+        }
+      }
+    }
+  },
+  "paired": {
+    "E1_only_pass": 36,
+    "B1_only_pass": 0,
+    "mcnemar_p": 0.0
+  },
+  "split": "eval",
+  "wall_s": 37.7,
+  "strategies_tested": [
+    "B1",
+    "E1"
+  ],
+  "one_shot_holdout": false
+}

@@ -182,6 +182,7 @@ int vmtest_handle_test_run(int uart, uint16_t seq, const uint8_t *pl, uint16_t l
             user_hook_tick(&f, &cand, f.tick_ms);
             OutputImage raw = cand;
             uint8_t mod = 0;
+            st.use_vm_wr_mask = 1u;
             safety_apply(&f, &cand, f.tick_ms, period_ms, &st, &mod);
             FrameResult fr;
             frame_result_fill(&fr, SVM_RET_OK, mod, 0u, &raw, &cand);
@@ -300,6 +301,8 @@ int vmtest_handle_test_run_full(int uart, uint16_t seq, const uint8_t *pl, uint1
             user_hook_tick(&f, &cand, f.tick_ms);
             OutputImage raw = cand;
             uint8_t mod = 0;
+            /* C hook path uses legacy slew behaviour, never VM wr-mask tracking */
+            s_test_safety.use_vm_wr_mask = 0u;
             safety_apply(&f, &cand, f.tick_ms, period_ms, &s_test_safety, &mod);
             uint8_t *dst = &out_pl[4u + (uint32_t)i * 72u];
             int32_t rc32 = (int32_t)SVM_RET_OK;

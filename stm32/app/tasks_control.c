@@ -342,6 +342,7 @@ static void control_tick(uint32_t now) {
     }
 
     uint8_t modified = 0;
+    g_ctl.safety.use_vm_wr_mask = (g_ctl.exec_mode == 1u) ? 0u : 1u;
     safety_apply(&in_snap, &cand, now, CONTROL_BASE_PERIOD_MS, &g_ctl.safety, &modified);
     g_ctl.cur_out = cand;
 
@@ -372,6 +373,7 @@ static void control_tick(uint32_t now) {
         uint8_t smod = 0;
         int sret = safevm_run_tick(&g_ctl.shadow_vm, &in_snap, &sc, now);
         if (sret < 100) {
+            g_ctl.shadow_safety.use_vm_wr_mask = 1u;
             safety_apply(&in_snap, &sc, now, CONTROL_BASE_PERIOD_MS,
                          &g_ctl.shadow_safety, &smod);
             g_ctl.shadow_out = sc;

@@ -1,0 +1,12 @@
+{
+  "tunables": {
+    "threshold": 320,
+    "cooldown": 300
+  },
+  "count_before_tuning_thr320": 0,
+  "count_after_tuning_thr200": 4,
+  "expected_tuned": 4,
+  "local_retune_ms": 0.214,
+  "llm_calls_for_retune": 0,
+  "pass": true
+}

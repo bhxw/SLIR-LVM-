@@ -27,6 +27,7 @@
 /* through svm_set_ext_input(); the VM only ever reads.  .bss => zero init.   */
 /* ------------------------------------------------------------------------- */
 int32_t svm_ext_inputs[IN_FIELD_COUNT];
+uint32_t svm_vm_tick_wr_mask = 0u;
 
 void svm_set_ext_input(uint32_t fid, int32_t val)
 {
@@ -624,6 +625,7 @@ int safevm_run_tick(SvmContext *vm, const InputImage *in, OutputImage *out,
     if (vm == NULL || in == NULL || out == NULL) {
         return SVM_ERR_CORRUPT_BODY;
     }
+    svm_vm_tick_wr_mask = 0u;
     vm->last_steps = 0u;
 
     /* Already stopped: keep the final output, execute nothing. */
@@ -774,6 +776,7 @@ int safevm_run_tick(SvmContext *vm, const InputImage *in, OutputImage *out,
                 SVM_TICK_FAULT(SVM_ERR_CAP_DENIED);
             }
             SVM_TICK_POP(a);
+            svm_vm_tick_wr_mask |= (1u << cap);
             switch (cap) {
             case 0u:
                 out->servo1_cdeg = a;

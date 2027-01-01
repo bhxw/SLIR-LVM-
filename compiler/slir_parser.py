@@ -31,7 +31,7 @@ from compiler.errors import SlirCompileError, make_error
 KEYWORDS = {
     "task", "period", "ms", "var", "set", "write", "emit", "if", "then", "else", "end",
     "repeat", "times", "wait", "stop", "and", "or", "not", "set_tilt_warn",
-    "every", "do", "s", "report",
+    "every", "do", "report",
 }
 CALL_NAMES = set(BC.SENSOR_FIELDS) | set(BC.FLAG_BITS)
 MATH_CALL_ARITY = {"abs": 1, "min": 2, "max": 2, "clamp": 3}

@@ -1,0 +1,13 @@
+{
+  "shake_6_pulses_host_vm": {
+    "expected": 6,
+    "got": 6,
+    "pass": true
+  },
+  "net_turns_2p5_minus_1_host_vm": {
+    "expected": 1,
+    "got": 1,
+    "pass": true
+  },
+  "all_pass": true
+}

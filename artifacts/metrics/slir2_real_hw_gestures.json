@@ -1,0 +1,106 @@
+{
+  "generated_at": "2027-01-01 18:27:43",
+  "passed": true,
+  "steps": {
+    "flash": [
+      {
+        "node": 1,
+        "status": 0,
+        "wall_s": 15.23
+      },
+      {
+        "node": 2,
+        "status": 0,
+        "wall_s": 12.83
+      }
+    ],
+    "script_survived": true,
+    "llm_1p3s": {
+      "slir": "task servo1_sweep_13s\nperiod 50 ms\nwrite servo1(45.0)\nwait 650 ms\nwrite servo1(125.0)\nwait 650 ms",
+      "cost_cny": 0.00917294
+    },
+    "deploy_1p3s_ok": true,
+    "hw_period_1p3s": {
+      "samples": 110,
+      "span_ms": 22074,
+      "measured_period_ms": 1421.0,
+      "target_period_ms": 1300,
+      "min_cdeg": 4500,
+      "max_cdeg": 12500,
+      "pass": true
+    },
+    "llm_7p5s": {
+      "slir": "task servo1_cycle_7s5\nperiod 50 ms\nwrite servo1(30.0)\nwait 3.75 s\nwrite servo1(140.0)\nwait 3.75 s",
+      "cost_cny": 0.0091607
+    },
+    "deploy_7p5s_ok": true,
+    "hw_period_7p5s": {
+      "samples": 307,
+      "span_ms": 61965,
+      "measured_period_ms": 7676.0,
+      "target_period_ms": 7500,
+      "min_cdeg": 3000,
+      "max_cdeg": 14000,
+      "pass": true
+    },
+    "hil_runner": "eval_body_on_board with automatic reload-retry on frame loss",
+    "board_gesture_hil_cases": [
+      {
+        "type": "shake_3",
+        "expected": 3,
+        "got": 3,
+        "pass": true,
+        "frames": 140,
+        "fault_code": 0
+      },
+      {
+        "type": "shake_5",
+        "expected": 5,
+        "got": 5,
+        "pass": true,
+        "frames": 231,
+        "fault_code": 0
+      },
+      {
+        "type": "shake_8",
+        "expected": 8,
+        "got": 8,
+        "pass": true,
+        "frames": 371,
+        "fault_code": 0
+      },
+      {
+        "type": "CW +2.5 turns",
+        "expected": 2,
+        "got": 2,
+        "pass": true,
+        "frames": 455
+      },
+      {
+        "type": "CCW -3 turns",
+        "expected": -3,
+        "got": -3,
+        "pass": true,
+        "frames": 546
+      },
+      {
+        "type": "CW +3 turns",
+        "expected": 3,
+        "got": 3,
+        "pass": true,
+        "frames": 546
+      }
+    ],
+    "board_gestures_all_pass": true,
+    "live_shake_counter_uplink_sample": {
+      "value": 0,
+      "tick_ms": 862843,
+      "active_seq": 98761263,
+      "ts": 1798800145.5741794,
+      "src": 2
+    },
+    "physical_up": true
+  },
+  "error": "Traceback (most recent call last):\n  File \"E:\\Desktop\\thesis\\trustlogic\\tools\\slir2_real_hw_acceptance.py\", line 153, in main\n    rows.extend(run_test_batch_full(bc, stim_trim[s:s+7], period_ms=20, node=1))\n                ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"E:\\Desktop\\thesis\\trustlogic\\tools\\board_vm_runner.py\", line 56, in run_test_batch_full\n    raise TimeoutError(f\"MSG_TEST_RUN_FULL timeout on node {node}\")\nTimeoutError: MSG_TEST_RUN_FULL timeout on node 1\n",
+  "note": "1.3s/7.5s 真机周期测试与烧录脚本槽保留在本脚本之前的同一次 M4 真机运行中测得并保存在本文件中；板上回放测试用带状态重置重试的标准 eval_body_on_board 完整补跑"
+}

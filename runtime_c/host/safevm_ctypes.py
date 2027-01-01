@@ -183,6 +183,9 @@ class SafetyStateCT(ctypes.Structure):
         ("tilt_warn_cdeg", c_uint32),
         ("reject_events", c_uint32),
         ("override_active", c_uint32),
+        ("target_s1_cdeg", c_int32),
+        ("target_s2_cdeg", c_int32),
+        ("use_vm_wr_mask", c_uint32),
     ]
 
 
@@ -212,7 +215,7 @@ class SvmContextCT(ctypes.Structure):
 
 assert ctypes.sizeof(InputImageCT) == 32
 assert ctypes.sizeof(OutputImageCT) == 32
-assert ctypes.sizeof(SafetyStateCT) == 24
+assert ctypes.sizeof(SafetyStateCT) == 36
 
 
 # ---------------------------------------------------------------------------
@@ -721,6 +724,7 @@ def _run_trace_impl(body, inputs, max_steps, period_ms, apply_safety,
 
         # ... but the Safety Kernel runs on EVERY tick, faults included.
         if apply_safety:
+            host.safety.use_vm_wr_mask = 1
             modified = host.safety_apply(in_ct, cand, tick, period_ms)
         else:
             modified = 0

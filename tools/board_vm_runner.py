@@ -50,8 +50,16 @@ def run_test_batch_full(bc: Any, frames: list[dict], period_ms: int = 50, node: 
     assert 1 <= len(frames) <= 7
     pcode = period_ms_to_code(period_ms)
     pl = struct.pack("<BBH", pcode, len(frames), 0) + b"".join(pack_input_frame(f) for f in frames)
-    fr = bc.request(waddr, C.MSG_TEST_RUN_FULL, pl, expected_types={C.MSG_TEST_RUN_FULL},
-                    timeout_s=3.0, match_src=waddr, strict_seq=True)
+    fr = None
+    # Per-batch local retry: the board advances the batch only once; a lost reply frame
+    # over the ESP32 bridge is recovered by re-requesting with a shorter timeout.
+    # Use short timeout + small pacing so bridge UART never backs up.
+    for _attempt in range(3):
+        fr = bc.request(waddr, C.MSG_TEST_RUN_FULL, pl, expected_types={C.MSG_TEST_RUN_FULL},
+                        timeout_s=1.8, match_src=waddr, strict_seq=False)
+        if fr is not None and len(fr.payload) >= 4:
+            break
+        time.sleep(0.06)
     if fr is None or len(fr.payload) < 4:
         raise TimeoutError(f"MSG_TEST_RUN_FULL timeout on node {node}")
     n = fr.payload[0]
@@ -87,6 +95,8 @@ def eval_body_on_board(bc: Any, body: bytes, caps_read: int, caps_write: int, ma
             for start in range(0, len(stimulus), 7):
                 batch = stimulus[start: start + 7]
                 buf.extend(run_test_batch_full(bc, batch, period_ms=period_ms, node=node))
+                # Pace batches to the 115200-baud inter-MCU UART drain rate
+                time.sleep(0.12)
             results = buf
             break
         except TimeoutError as exc:

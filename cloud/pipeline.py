@@ -204,6 +204,14 @@ def _summary_zh(compiled) -> str:
 
 def _stimulus_for(task: dict | None, *, period_ms: int, seed: int = 0) -> list[dict]:
     if task:
+        if task.get("family") in ("period_oscillate", "seq_loop", "shake_count", "turns_count"):
+            try:
+                from datasets.expressive_oracles import make_expressive_stimulus
+                frames = make_expressive_stimulus(task)
+                if isinstance(frames, list) and frames:
+                    return frames
+            except Exception:
+                pass
         try:
             oracles = dataset_oracles()
             frames = oracles.make_stimulus(task)
@@ -320,6 +328,7 @@ def generate_scene(
     hmac_key: bytes | None = None,
     enable_thinking: bool | None = None,
     grammar_version: str = "v2",
+    extra_prompt_context: str | None = None,
 ) -> dict:
     """生成一个可直接下发的场景，返回结构化结果（含每次 attempt 明细与汇总指标）。"""
     started = time.perf_counter()
@@ -401,6 +410,8 @@ def generate_scene(
                                    repair_feedback=base_feedback,
                                    output_format=output_format,
                                    grammar_version=grammar_version)
+        if extra_prompt_context:
+            messages = messages + [{"role": "user", "content": str(extra_prompt_context)}]
         try:
             prompts.assert_messages_no_leak(messages, task)
         except Exception as exc:
