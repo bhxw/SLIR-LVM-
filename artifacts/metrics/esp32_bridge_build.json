@@ -1,8 +1,8 @@
 {
   "build_ok": true,
   "bin_path": "E:/Desktop/thesis/trustlogic/esp32/bridge_fw/build/trustlogic_bridge.bin",
-  "bin_size": 268544,
-  "bin_sha256": "b7eb424c5eaf5e16781d69a10bdbf4ff7072eccc1aa35891a7249984f9beffcf",
+  "bin_size": 268480,
+  "bin_sha256": "fc715e233abb09ce252a0c4bd41ec87068bdbda65fe85aac78279322287d4608",
   "app_partition_size": 4194304,
   "flash_total_bytes": 16777216,
   "target": "esp32s3",
@@ -99,7 +99,7 @@
     {
       "name": "firmware_bin_built",
       "ok": true,
-      "detail": "268544 B (< 4194304 B app slot)"
+      "detail": "268480 B (< 4194304 B app slot)"
     },
     {
       "name": "build_log_reports_success",

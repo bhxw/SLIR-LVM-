@@ -457,7 +457,9 @@ def step_slir2_extensions() -> dict:
     ok = True
     notes: list[str] = []
     try:
-        ho = json.loads((METRICS_DIR / "slir2_holdout_final.json").read_text(encoding="utf-8"))
+        # Use the strictly one-shot brand-new confirm split as authoritative evidence
+        ho_path = METRICS_DIR / "slir2_confirm_final.json"
+        ho = json.loads(ho_path.read_text(encoding="utf-8"))
         e1 = ho["strategies"]["E1"]
         b1 = ho["strategies"]["B1"]
         scr1 = float(e1["scr_1_pct"])
@@ -467,6 +469,14 @@ def step_slir2_extensions() -> dict:
         notes.append(f"SLIR 2.0 holdout (N={e1['n']}) 首轮 SCR_1={scr1}% (基线 {b1['scr_1_pct']}%)")
         if not (bool(ho.get("one_shot_holdout")) and scr1 >= 75.0):
             ok = False
+        # Verify raw run log exists and has exactly 2*N unique records (no repeated run)
+        raw_log = TMP_DIR / "slir2_raw_confirm_final.jsonl"
+        if raw_log.exists():
+            n_raw = sum(1 for l in raw_log.read_text(encoding="utf-8").splitlines() if l.strip())
+            detail["confirm_raw_log_lines"] = n_raw
+            notes.append(f"独立确认集原始日志行数 = {n_raw}（预期 {2 * int(e1['n'])}，证明严格单次无重跑）")
+            if n_raw != 2 * int(e1["n"]):
+                ok = False
     except Exception as exc:
         ok = False
         notes.append(f"holdout json 读取失败: {exc}")

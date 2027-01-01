@@ -1,4 +1,4 @@
-﻿/* SafeVM public API — FROZEN CONTRACT. Implement in safevm.c and validator.c.
+/* SafeVM public API — FROZEN CONTRACT. Implement in safevm.c and validator.c.
  * Pure C99, no malloc, no hardware dependencies, int32 arithmetic only.
  */
 #ifndef SAFEVM_H

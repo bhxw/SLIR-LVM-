@@ -1,6 +1,6 @@
 {
   "schema": "trustlogic.acceptance_summary/1",
-  "generated_at": "2027-01-01T19:23:14+0800",
+  "generated_at": "2027-01-01T19:46:37+0800",
   "mode": "offline+hardware",
   "allow_hardware": true,
   "offline_only_flag": true,
@@ -14,7 +14,7 @@
     "temp_dir": "trustlogic/artifacts/tmp"
   },
   "command_line": "run_acceptance.py --offline --allow-hardware --hw-port COM7",
-  "elapsed_s": 74.56,
+  "elapsed_s": 63.51,
   "totals": {
     "total": 14,
     "pass": 14,
@@ -31,7 +31,7 @@
       "command": "[python] spec/gen_spec.py",
       "status": "pass",
       "exit_code": 0,
-      "elapsed_s": 0.16,
+      "elapsed_s": 0.12,
       "detail": {
         "regenerated_files": [
           "trustlogic/runtime_c/include/safevm_abi.h",
@@ -56,7 +56,7 @@
       "command": "[python] compiler/selftest.py --quick",
       "status": "pass",
       "exit_code": 0,
-      "elapsed_s": 32.81,
+      "elapsed_s": 25.81,
       "detail": {
         "checks_passed": 89,
         "checks_total": 89,
@@ -77,7 +77,7 @@
       "command": "[python] -m pytest tests -q",
       "status": "pass",
       "exit_code": 0,
-      "elapsed_s": 1.55,
+      "elapsed_s": 1.14,
       "detail": {
         "tests_passed": 5,
         "tests_failed": 0
@@ -85,7 +85,7 @@
       "notes": [
         "pytest: 5 passed, 0 failed"
       ],
-      "stdout_tail": ".....                                                                    [100%]\n5 passed in 0.16s\n",
+      "stdout_tail": ".....                                                                    [100%]\n5 passed in 0.13s\n",
       "stderr_tail": ""
     },
     {
@@ -95,13 +95,13 @@
       "command": "[python] runtime_c/host/test_host.py --json",
       "status": "pass",
       "exit_code": 0,
-      "elapsed_s": 5.7,
+      "elapsed_s": 4.35,
       "detail": {
         "tests_total": 77,
         "tests_passed": 77,
         "failures": 0,
         "errors": 0,
-        "elapsed_s": 0.98,
+        "elapsed_s": 0.84,
         "fuzz_safety_detail": {
           "crc_random_buffers": 1000,
           "sha_vectors": 213,
@@ -116,7 +116,7 @@
       "notes": [
         "unittest: 77/77 passed, failures=0（含 DLL 强制重建）"
       ],
-      "stdout_tail": "{\"tests_total\": 77, \"tests_passed\": 77, \"failures\": 0, \"errors\": 0, \"skipped\": 0, \"elapsed_s\": 0.98, \"detail\": {\"crc_random_buffers\": 1000, \"sha_vectors\": 213, \"hmac_matrix_cases\": 88, \"safety_random_sequences\": 5000, \"safety_random_ticks\": 17664, \"differential_programs\": 1200, \"differential_frames\": 3600, \"differential_faulting_programs\": 47}}\n",
+      "stdout_tail": "{\"tests_total\": 77, \"tests_passed\": 77, \"failures\": 0, \"errors\": 0, \"skipped\": 0, \"elapsed_s\": 0.84, \"detail\": {\"crc_random_buffers\": 1000, \"sha_vectors\": 213, \"hmac_matrix_cases\": 88, \"safety_random_sequences\": 5000, \"safety_random_ticks\": 17664, \"differential_programs\": 1200, \"differential_frames\": 3600, \"differential_faulting_programs\": 47}}\n",
       "stderr_tail": ""
     },
     {
@@ -126,7 +126,7 @@
       "command": "[python] stm32/tests_host/run_host_tests.py",
       "status": "pass",
       "exit_code": 0,
-      "elapsed_s": 2.22,
+      "elapsed_s": 2.07,
       "detail": {
         "tests_passed": 7851,
         "tests_failed": 0,
@@ -145,7 +145,7 @@
       "command": "[python] cloud/tests_unit.py",
       "status": "pass",
       "exit_code": 0,
-      "elapsed_s": 21.31,
+      "elapsed_s": 20.2,
       "detail": {
         "tests_ran": 64,
         "ok": true,
@@ -154,7 +154,7 @@
       "notes": [
         "unittest: Ran 64 tests, OK=True（metrics/cloud_unit.json 亦会刷新，运行后已恢复原有整档证据）"
       ],
-      "stdout_tail": "test_missing_key_exits_2_without_traceback (__main__.TestApiProbeCli.test_missing_key_exits_2_without_traceback) ... ok\ntest_l0_generation_with_blacklist_repair (__main__.TestCVariants.test_l0_generation_with_blacklist_repair) ... ok\ntest_l1_fragment_injection_into_template (__main__.TestCVariants.test_l1_fragment_injection_into_template) ... ok\ntest_link_wrapper_graceful_when_toolchain_missing (__main__.TestCVariants.test_link_wrapper_graceful_when_toolchain_missing) ... ok\ntest_static_blacklist_hits (__main__.TestCVariants.test_static_blacklist_hits) ... ok\ntest_attack_demos (__main__.TestDeploymentStateMachine.test_attack_demos) ... ok\ntest_rollback_to_previous_confirmed_slot (__main__.TestDeploymentStateMachine.test_rollback_to_previous_confirmed_slot) ... ok\ntest_tampered_package_rejected_locally (__main__.TestDeploymentStateMachine.test_tampered_package_rejected_locally) ... ok\ntest_twenty_deployments_with_faults_at_5_and_12 (__main__.TestDeploymentStateMachine.test_twenty_deployments_with_faults_at_5_and_12) ... ok\ntest_load_dotenv_does_not_override_existing (__main__.TestEnvAndSecrets.test_load_dotenv_does_not_override_existing) ... ok\ntest_mask_key_never_full (__main__.TestEnvAndSecrets.test_mask_key_never_full) ... ok\ntest_parse_dotenv_variants (__main__.TestEnvAndSecrets.test_parse_dotenv_variants) ... ok\ntest_redact_keys_and_headers (__main__.TestEnvAndSecrets.test_redact_keys_and_headers) ... ok\ntest_registry_never_stores_plain_key (__main__.TestEnvAndSecrets.test_registry_never_stores_plain_key) ... ok\ntest_attack_demo_endpoint (__main__.TestFastAPI.test_attack_demo_endpoint) ... ok\ntest_generate_job_and_versions (__main__.TestFastAPI.test_generate_job_and_versions) ... ok\ntest_health_and_config (__main__.TestFastAPI.test_health_and_config) ... ok\ntest_index_page_and_static (__main__.TestFastAPI.test_index_page_and_static) ... ok\ntest_set_transport_injection (__main__.TestFastAPI.test_set_transport_injection) ... ok\ntest_telemetry_and_metrics_endpoints (__main__.TestFastAPI.test_telemetry_and_metrics_endpoints) ... ok\ntest_websocket_route_registered_and_hub_logic (__main__.TestFastAPI.test_websocket_route_registered_and_hub_logic)\nWS 路由注册 + 线程安全广播中心（不依赖 TestClient 的 WS 实现）。 ... ok\ntest_clean_json_schema_removes_unsupported (__main__.TestLlmAdapters.test_clean_json_schema_removes_unsupported) ... ok\ntest_cost_estimation (__main__.TestLlmAdapters.test_cost_estimation) ... ok\ntest_dashscope_json_schema_cleaned_in_payload (__main__.TestLlmAdapters.test_dashscope_json_schema_cleaned_in_payload) ... ok\ntest_dashscope_thinking_off_and_empty_retry (__main__.TestLlmAdapters.test_dashscope_thinking_off_and_empty_retry) ... ok\ntest_dashscope_tool_calls_without_content_is_ok (__main__.TestLlmAdapters.test_dashscope_tool_calls_without_content_is_ok) ... ok\ntest_extract_json_object_fenced_and_noisy (__main__.TestLlmAdapters.test_extract_json_object_fenced_and_noisy) ... ok\ntest_extract_slir_text_empty_raises (__main__.TestLlmAdapters.test_extract_slir_text_empty_raises) ... ok\ntest_extract_slir_text_fenced (__main__.TestLlmAdapters.test_extract_slir_text_fenced) ... ok\ntest_compile_slir_and_disasm (__main__.TestPipelineIntegration.test_compile_slir_and_disasm) ... ok\ntest_dataset_oracle_integration (__main__.TestPipelineIntegration.test_dataset_oracle_integration)\n真实数据集任务 → 激励 → VM 轨迹 → Test Oracle 的整条评测链。 ... ok\ntest_first_pass_semantic_metric (__main__.TestPipelineIntegration.test_first_pass_semantic_metric) ... ok\ntest_l2_template_generation (__main__.TestPipelineIntegration.test_l2_template_generation) ... ok\ntest_l2_without_matching_templates_reports_reason (__main__.TestPipelineIntegration.test_l2_without_matching_templates_reports_reason) ... ok\ntest_l3_generation_repair_loop_and_metrics (__main__.TestPipelineIntegration.test_l3_generation_repair_loop_and_metrics) ... ok\ntest_pipeline_semantic_gate_uses_dataset_oracle (__main__.TestPipelineIntegration.test_pipeline_semantic_gate_uses_dataset_oracle) ... ok\ntest_vm_bridge_runs_compiled_body (__main__.TestPipelineIntegration.test_vm_bridge_runs_compiled_body) ... ok\ntest_assert_messages_no_leak_raises (__main__.TestPromptAntiLeak.test_assert_messages_no_leak_raises) ... ok\ntest_prompt_view_only_instruction (__main__.TestPromptAntiLeak.test_prompt_view_only_instruction) ... ok\ntest_prompts_never_contain_task_answers (__main__.TestPromptAntiLeak.test_prompts_never_contain_task_answers) ... ok\ntest_allocate_seq_concurrent_400 (__main__.TestRegistry.test_allocate_seq_concurrent_400) ... ok\ntest_allocate_seq_persists_across_restart (__main__.TestRegistry.test_allocate_seq_persists_across_restart) ... ok\ntest_build_rollback_package_monotonic_and_identical (__main__.TestRegistry.test_build_rollback_package_monotonic_and_identical) ... ok\ntest_build_rollback_wrong_node_rejected (__main__.TestRegistry.test_build_rollback_wrong_node_rejected) ... ok\ntest_list_versions_sorted_desc_without_blobs (__main__.TestRegistry.test_list_versions_sorted_desc_without_blobs) ... ok\ntest_ping_pong_and_telemetry (__main__.TestSimulatedTransport.test_ping_pong_and_telemetry) ... ok\ntest_replay_old_seq_rejected (__main__.TestSimulatedTransport.test_replay_old_seq_rejected) ... ok\ntest_test_run_returns_frame_results (__main__.TestSimulatedTransport.test_test_run_returns_frame_results) ... ok\ntest_upload_chunk_corruption_retry (__main__.TestSimulatedTransport.test_upload_chunk_corruption_retry) ... ok\ntest_app_js_syntax_with_node (__main__.TestStaticFrontend.test_app_js_syntax_with_node) ... ok\ntest_css_braces_balanced (__main__.TestStaticFrontend.test_css_braces_balanced) ... ok\ntest_files_exist_and_nonempty (__main__.TestStaticFrontend.test_files_exist_and_nonempty) ... ok\ntest_frontend_routes_exist_in_api (__main__.TestStaticFrontend.test_frontend_routes_exist_in_api) ... ok\ntest_index_has_five_tabs_and_badges (__main__.TestStaticFrontend.test_index_has_five_tabs_and_badges) ... ok\ntest_js_brackets_balanced (__main__.TestStaticFrontend.test_js_brackets_balanced) ... ok\ntest_no_external_cdn_dependencies (__main__.TestStaticFrontend.test_no_external_cdn_dependencies) ... ok\ntest_add_snr_noise_accuracy (__main__.TestVoice.test_add_snr_noise_accuracy) ... ok\ntest_add_snr_noise_no_clipping_on_loud_input (__main__.TestVoice.test_add_snr_noise_no_clipping_on_loud_input) ... ok\ntest_endpoint_sources_declared (__main__.TestVoice.test_endpoint_sources_declared) ... ok\ntest_multipart_body_builder (__main__.TestVoice.test_multipart_body_builder) ... ok\ntest_pcm_to_wav_header (__main__.TestVoice.test_pcm_to_wav_header) ... ok\ntest_play_wav_missing_file_graceful (__main__.TestVoice.test_play_wav_missing_file_graceful) ... ok\ntest_tts_fixtures_cache_skips_paid_calls (__main__.TestVoice.test_tts_fixtures_cache_skips_paid_calls) ... ok\ntest_ws_hello_and_ping_pong_over_real_server (__main__.TestWebSocketEndToEnd.test_ws_hello_and_ping_pong_over_real_server) ... ok\n\n----------------------------------------------------------------------\nRan 64 tests in 19.038s\n\nOK\n\n\n[cloud_unit] 已写入 E:\\Desktop\\thesis\\trustlogic\\artifacts\\metrics\\cloud_unit.json\n[cloud_unit] 通过 64/64，失败 0，错误 0，跳过 0；FastAPI 测试已执行\nE:\\Desktop\\thesis\\trustlogic\\.venv\\Lib\\site-packages\\fastapi\\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.\n  from starlette.testclient import TestClient as TestClient  # noqa\n",
+      "stdout_tail": "test_missing_key_exits_2_without_traceback (__main__.TestApiProbeCli.test_missing_key_exits_2_without_traceback) ... ok\ntest_l0_generation_with_blacklist_repair (__main__.TestCVariants.test_l0_generation_with_blacklist_repair) ... ok\ntest_l1_fragment_injection_into_template (__main__.TestCVariants.test_l1_fragment_injection_into_template) ... ok\ntest_link_wrapper_graceful_when_toolchain_missing (__main__.TestCVariants.test_link_wrapper_graceful_when_toolchain_missing) ... ok\ntest_static_blacklist_hits (__main__.TestCVariants.test_static_blacklist_hits) ... ok\ntest_attack_demos (__main__.TestDeploymentStateMachine.test_attack_demos) ... ok\ntest_rollback_to_previous_confirmed_slot (__main__.TestDeploymentStateMachine.test_rollback_to_previous_confirmed_slot) ... ok\ntest_tampered_package_rejected_locally (__main__.TestDeploymentStateMachine.test_tampered_package_rejected_locally) ... ok\ntest_twenty_deployments_with_faults_at_5_and_12 (__main__.TestDeploymentStateMachine.test_twenty_deployments_with_faults_at_5_and_12) ... ok\ntest_load_dotenv_does_not_override_existing (__main__.TestEnvAndSecrets.test_load_dotenv_does_not_override_existing) ... ok\ntest_mask_key_never_full (__main__.TestEnvAndSecrets.test_mask_key_never_full) ... ok\ntest_parse_dotenv_variants (__main__.TestEnvAndSecrets.test_parse_dotenv_variants) ... ok\ntest_redact_keys_and_headers (__main__.TestEnvAndSecrets.test_redact_keys_and_headers) ... ok\ntest_registry_never_stores_plain_key (__main__.TestEnvAndSecrets.test_registry_never_stores_plain_key) ... ok\ntest_attack_demo_endpoint (__main__.TestFastAPI.test_attack_demo_endpoint) ... ok\ntest_generate_job_and_versions (__main__.TestFastAPI.test_generate_job_and_versions) ... ok\ntest_health_and_config (__main__.TestFastAPI.test_health_and_config) ... ok\ntest_index_page_and_static (__main__.TestFastAPI.test_index_page_and_static) ... ok\ntest_set_transport_injection (__main__.TestFastAPI.test_set_transport_injection) ... ok\ntest_telemetry_and_metrics_endpoints (__main__.TestFastAPI.test_telemetry_and_metrics_endpoints) ... ok\ntest_websocket_route_registered_and_hub_logic (__main__.TestFastAPI.test_websocket_route_registered_and_hub_logic)\nWS 路由注册 + 线程安全广播中心（不依赖 TestClient 的 WS 实现）。 ... ok\ntest_clean_json_schema_removes_unsupported (__main__.TestLlmAdapters.test_clean_json_schema_removes_unsupported) ... ok\ntest_cost_estimation (__main__.TestLlmAdapters.test_cost_estimation) ... ok\ntest_dashscope_json_schema_cleaned_in_payload (__main__.TestLlmAdapters.test_dashscope_json_schema_cleaned_in_payload) ... ok\ntest_dashscope_thinking_off_and_empty_retry (__main__.TestLlmAdapters.test_dashscope_thinking_off_and_empty_retry) ... ok\ntest_dashscope_tool_calls_without_content_is_ok (__main__.TestLlmAdapters.test_dashscope_tool_calls_without_content_is_ok) ... ok\ntest_extract_json_object_fenced_and_noisy (__main__.TestLlmAdapters.test_extract_json_object_fenced_and_noisy) ... ok\ntest_extract_slir_text_empty_raises (__main__.TestLlmAdapters.test_extract_slir_text_empty_raises) ... ok\ntest_extract_slir_text_fenced (__main__.TestLlmAdapters.test_extract_slir_text_fenced) ... ok\ntest_compile_slir_and_disasm (__main__.TestPipelineIntegration.test_compile_slir_and_disasm) ... ok\ntest_dataset_oracle_integration (__main__.TestPipelineIntegration.test_dataset_oracle_integration)\n真实数据集任务 → 激励 → VM 轨迹 → Test Oracle 的整条评测链。 ... ok\ntest_first_pass_semantic_metric (__main__.TestPipelineIntegration.test_first_pass_semantic_metric) ... ok\ntest_l2_template_generation (__main__.TestPipelineIntegration.test_l2_template_generation) ... ok\ntest_l2_without_matching_templates_reports_reason (__main__.TestPipelineIntegration.test_l2_without_matching_templates_reports_reason) ... ok\ntest_l3_generation_repair_loop_and_metrics (__main__.TestPipelineIntegration.test_l3_generation_repair_loop_and_metrics) ... ok\ntest_pipeline_semantic_gate_uses_dataset_oracle (__main__.TestPipelineIntegration.test_pipeline_semantic_gate_uses_dataset_oracle) ... ok\ntest_vm_bridge_runs_compiled_body (__main__.TestPipelineIntegration.test_vm_bridge_runs_compiled_body) ... ok\ntest_assert_messages_no_leak_raises (__main__.TestPromptAntiLeak.test_assert_messages_no_leak_raises) ... ok\ntest_prompt_view_only_instruction (__main__.TestPromptAntiLeak.test_prompt_view_only_instruction) ... ok\ntest_prompts_never_contain_task_answers (__main__.TestPromptAntiLeak.test_prompts_never_contain_task_answers) ... ok\ntest_allocate_seq_concurrent_400 (__main__.TestRegistry.test_allocate_seq_concurrent_400) ... ok\ntest_allocate_seq_persists_across_restart (__main__.TestRegistry.test_allocate_seq_persists_across_restart) ... ok\ntest_build_rollback_package_monotonic_and_identical (__main__.TestRegistry.test_build_rollback_package_monotonic_and_identical) ... ok\ntest_build_rollback_wrong_node_rejected (__main__.TestRegistry.test_build_rollback_wrong_node_rejected) ... ok\ntest_list_versions_sorted_desc_without_blobs (__main__.TestRegistry.test_list_versions_sorted_desc_without_blobs) ... ok\ntest_ping_pong_and_telemetry (__main__.TestSimulatedTransport.test_ping_pong_and_telemetry) ... ok\ntest_replay_old_seq_rejected (__main__.TestSimulatedTransport.test_replay_old_seq_rejected) ... ok\ntest_test_run_returns_frame_results (__main__.TestSimulatedTransport.test_test_run_returns_frame_results) ... ok\ntest_upload_chunk_corruption_retry (__main__.TestSimulatedTransport.test_upload_chunk_corruption_retry) ... ok\ntest_app_js_syntax_with_node (__main__.TestStaticFrontend.test_app_js_syntax_with_node) ... ok\ntest_css_braces_balanced (__main__.TestStaticFrontend.test_css_braces_balanced) ... ok\ntest_files_exist_and_nonempty (__main__.TestStaticFrontend.test_files_exist_and_nonempty) ... ok\ntest_frontend_routes_exist_in_api (__main__.TestStaticFrontend.test_frontend_routes_exist_in_api) ... ok\ntest_index_has_five_tabs_and_badges (__main__.TestStaticFrontend.test_index_has_five_tabs_and_badges) ... ok\ntest_js_brackets_balanced (__main__.TestStaticFrontend.test_js_brackets_balanced) ... ok\ntest_no_external_cdn_dependencies (__main__.TestStaticFrontend.test_no_external_cdn_dependencies) ... ok\ntest_add_snr_noise_accuracy (__main__.TestVoice.test_add_snr_noise_accuracy) ... ok\ntest_add_snr_noise_no_clipping_on_loud_input (__main__.TestVoice.test_add_snr_noise_no_clipping_on_loud_input) ... ok\ntest_endpoint_sources_declared (__main__.TestVoice.test_endpoint_sources_declared) ... ok\ntest_multipart_body_builder (__main__.TestVoice.test_multipart_body_builder) ... ok\ntest_pcm_to_wav_header (__main__.TestVoice.test_pcm_to_wav_header) ... ok\ntest_play_wav_missing_file_graceful (__main__.TestVoice.test_play_wav_missing_file_graceful) ... ok\ntest_tts_fixtures_cache_skips_paid_calls (__main__.TestVoice.test_tts_fixtures_cache_skips_paid_calls) ... ok\ntest_ws_hello_and_ping_pong_over_real_server (__main__.TestWebSocketEndToEnd.test_ws_hello_and_ping_pong_over_real_server) ... ok\n\n----------------------------------------------------------------------\nRan 64 tests in 18.513s\n\nOK\n\n\n[cloud_unit] 已写入 E:\\Desktop\\thesis\\trustlogic\\artifacts\\metrics\\cloud_unit.json\n[cloud_unit] 通过 64/64，失败 0，错误 0，跳过 0；FastAPI 测试已执行\nE:\\Desktop\\thesis\\trustlogic\\.venv\\Lib\\site-packages\\fastapi\\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.\n  from starlette.testclient import TestClient as TestClient  # noqa\n",
       "stderr_tail": ""
     },
     {
@@ -164,12 +164,12 @@
       "command": "[python] cloud/tests_xiaozhi_ws.py",
       "status": "pass",
       "exit_code": 0,
-      "elapsed_s": 2.26,
+      "elapsed_s": 1.92,
       "detail": {},
       "notes": [
         "12 项离线 WebSocket 协议断言，不开串口、不调云端 API"
       ],
-      "stdout_tail": "xiaozhi ws tests: 12 / 12 all_passed= True\nE:\\Desktop\\thesis\\trustlogic\\.venv\\Lib\\site-packages\\fastapi\\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.\n  from starlette.testclient import TestClient as TestClient  # noqa\ntest_01_hello_handshake_negotiates_pcm (__main__.XiaozhiWsTests.test_01_hello_handshake_negotiates_pcm) ... ok\ntest_02_bearer_token_auth_reject_and_allow (__main__.XiaozhiWsTests.test_02_bearer_token_auth_reject_and_allow) ... ok\ntest_03_pcm_audio_uplink_asr_stt_tts_sequence (__main__.XiaozhiWsTests.test_03_pcm_audio_uplink_asr_stt_tts_sequence) ... ok\ntest_04_listen_detect_and_direct_text (__main__.XiaozhiWsTests.test_04_listen_detect_and_direct_text) ... ok\ntest_05_abort_message (__main__.XiaozhiWsTests.test_05_abort_message) ... ok\ntest_06_mcp_initialize_tools_list_and_call (__main__.XiaozhiWsTests.test_06_mcp_initialize_tools_list_and_call) ... ok\ntest_07_safe_default_no_llm_and_no_deploy (__main__.XiaozhiWsTests.test_07_safe_default_no_llm_and_no_deploy) ... ok\ntest_08_explicit_deploy_callback_invoked_only_when_injected (__main__.XiaozhiWsTests.test_08_explicit_deploy_callback_invoked_only_when_injected) ... ok\ntest_09_memory_bound_on_audio_uplink (__main__.XiaozhiWsTests.test_09_memory_bound_on_audio_uplink) ... ok\ntest_10_alias_endpoint_and_ping (__main__.XiaozhiWsTests.test_10_alias_endpoint_and_ping) ... ok\ntest_11_pcm_from_wav_bytes_exact (__main__.XiaozhiWsTests.test_11_pcm_from_wav_bytes_exact) ... ok\ntest_12_session_cleanup_after_disconnect (__main__.XiaozhiWsTests.test_12_session_cleanup_after_disconnect) ... ok\n\n----------------------------------------------------------------------\nRan 12 tests in 0.831s\n\nOK\n",
+      "stdout_tail": "xiaozhi ws tests: 12 / 12 all_passed= True\nE:\\Desktop\\thesis\\trustlogic\\.venv\\Lib\\site-packages\\fastapi\\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.\n  from starlette.testclient import TestClient as TestClient  # noqa\ntest_01_hello_handshake_negotiates_pcm (__main__.XiaozhiWsTests.test_01_hello_handshake_negotiates_pcm) ... ok\ntest_02_bearer_token_auth_reject_and_allow (__main__.XiaozhiWsTests.test_02_bearer_token_auth_reject_and_allow) ... ok\ntest_03_pcm_audio_uplink_asr_stt_tts_sequence (__main__.XiaozhiWsTests.test_03_pcm_audio_uplink_asr_stt_tts_sequence) ... ok\ntest_04_listen_detect_and_direct_text (__main__.XiaozhiWsTests.test_04_listen_detect_and_direct_text) ... ok\ntest_05_abort_message (__main__.XiaozhiWsTests.test_05_abort_message) ... ok\ntest_06_mcp_initialize_tools_list_and_call (__main__.XiaozhiWsTests.test_06_mcp_initialize_tools_list_and_call) ... ok\ntest_07_safe_default_no_llm_and_no_deploy (__main__.XiaozhiWsTests.test_07_safe_default_no_llm_and_no_deploy) ... ok\ntest_08_explicit_deploy_callback_invoked_only_when_injected (__main__.XiaozhiWsTests.test_08_explicit_deploy_callback_invoked_only_when_injected) ... ok\ntest_09_memory_bound_on_audio_uplink (__main__.XiaozhiWsTests.test_09_memory_bound_on_audio_uplink) ... ok\ntest_10_alias_endpoint_and_ping (__main__.XiaozhiWsTests.test_10_alias_endpoint_and_ping) ... ok\ntest_11_pcm_from_wav_bytes_exact (__main__.XiaozhiWsTests.test_11_pcm_from_wav_bytes_exact) ... ok\ntest_12_session_cleanup_after_disconnect (__main__.XiaozhiWsTests.test_12_session_cleanup_after_disconnect) ... ok\n\n----------------------------------------------------------------------\nRan 12 tests in 0.801s\n\nOK\n",
       "stderr_tail": ""
     },
     {
@@ -179,7 +179,7 @@
       "command": "[go] test ./...  (cwd=edge_imx6ull, CGO_ENABLED=0, GOCACHE=artifacts/tmp/gocache)",
       "status": "pass",
       "exit_code": 0,
-      "elapsed_s": 2.27,
+      "elapsed_s": 1.83,
       "detail": {
         "go": "E:\\tools\\go\\bin\\go.exe",
         "packages_ok": 4,
@@ -272,14 +272,16 @@
       "exit_code": 0,
       "elapsed_s": 0.01,
       "detail": {
-        "holdout_scr1_e1_pct": 98.96,
-        "holdout_scr1_b1_pct": 17.71,
+        "holdout_scr1_e1_pct": 100.0,
+        "holdout_scr1_b1_pct": 12.5,
         "one_shot_holdout": true,
+        "confirm_raw_log_lines": 192,
         "holdout_sha256_commitment_match": true,
         "real_hw_gestures_passed": true
       },
       "notes": [
-        "SLIR 2.0 holdout (N=96) 首轮 SCR_1=98.96% (基线 17.71%)",
+        "SLIR 2.0 holdout (N=96) 首轮 SCR_1=100.0% (基线 12.5%)",
+        "独立确认集原始日志行数 = 192（预期 192，证明严格单次无重跑）",
         "数据集冻结哈希承诺一致 = True",
         "真机周期与板上甩手/转圈计数 HIL 验收通过 = True"
       ],
@@ -342,7 +344,7 @@
       "command": "[python] C:\\Users\\dead_fish__\\.dsh\\tools\\check_gates.py --root E:\\Desktop\\thesis",
       "status": "pass",
       "exit_code": 0,
-      "elapsed_s": 0.21,
+      "elapsed_s": 0.2,
       "detail": {
         "gates_passed": 10,
         "gates_failed": 0,
@@ -402,12 +404,12 @@
       "command": "[python] tools/hw_bringup.py --skip-flash --port COM7",
       "status": "pass",
       "exit_code": 0,
-      "elapsed_s": 5.69,
+      "elapsed_s": 5.54,
       "detail": {},
       "notes": [
         "只做 PING/遥测，不烧录；输出落盘至 hw_smoke_latest.json，不覆盖 phase0_bringup.json；COM 口独占"
       ],
-      "stdout_tail": "Bridge connected: {'port': 'COM7', 'baud': 921600, 'connected': True}\nNode 1 PONG count=3 sample={'node_pkg_id': 1, 'proto': 1, 'abi': 1, 'uptime_ms': 580909, 'build_id': 67591, 'reset_cause': 67108864} pkg_info_ok=True\nNode 2 PONG count=3 sample={'node_pkg_id': 2, 'proto': 1, 'abi': 1, 'uptime_ms': 560368, 'build_id': 67591, 'reset_cause': 67108864} pkg_info_ok=True\nTelemetry A samples=16 mpu_fresh=16 pitch range=[78, 121]\nFlash stats: {'attempts': 0, 'successes': 0, 'success_rate': None, 'wall_s_mean': None, 'wall_s_min': None, 'wall_s_max': None}\nPHASE0 BRINGUP PASSED = True\n",
+      "stdout_tail": "Bridge connected: {'port': 'COM7', 'baud': 921600, 'connected': True}\nNode 1 PONG count=3 sample={'node_pkg_id': 1, 'proto': 1, 'abi': 1, 'uptime_ms': 1983494, 'build_id': 67591, 'reset_cause': 67108864} pkg_info_ok=True\nNode 2 PONG count=3 sample={'node_pkg_id': 2, 'proto': 1, 'abi': 1, 'uptime_ms': 1962908, 'build_id': 67591, 'reset_cause': 67108864} pkg_info_ok=True\nTelemetry A samples=16 mpu_fresh=16 pitch range=[134, 152]\nFlash stats: {'attempts': 0, 'successes': 0, 'success_rate': None, 'wall_s_mean': None, 'wall_s_min': None, 'wall_s_max': None}\nPHASE0 BRINGUP PASSED = True\n",
       "stderr_tail": ""
     },
     {
@@ -417,9 +419,9 @@
       "command": "[builtin] 扫描 artifacts/metrics/*.json",
       "status": "pass",
       "exit_code": 0,
-      "elapsed_s": 0.1,
+      "elapsed_s": 0.09,
       "detail": {
-        "files_scanned": 56,
+        "files_scanned": 58,
         "results": [
           {
             "file": "ARCHIVE_slir2_holdout_goal_tracking_exp.json",
@@ -467,14 +469,14 @@
           },
           {
             "file": "cloud_unit.json",
-            "bytes": 7085,
+            "bytes": 7109,
             "summary": {
               "tests_total": 64,
               "tests_passed": 64,
               "tests_failed": 0,
               "fastapi_test_executed": true,
               "all_passed": true,
-              "elapsed_s": 19.45
+              "elapsed_s": 19.19
             }
           },
           {
@@ -532,8 +534,8 @@
             "bytes": 4749,
             "summary": {
               "build_ok": true,
-              "bin_size": 268544,
-              "bin_sha256": "b7eb424c5eaf5e16",
+              "bin_size": 268480,
+              "bin_sha256": "fc715e233abb09ce",
               "static_checks_passed": true,
               "host_codec_test_passed": true
             }
@@ -546,6 +548,17 @@
               "port": "COM7",
               "baud": 921600,
               "loopback_480B_matched_count": 10
+            }
+          },
+          {
+            "file": "expressive_confirm_build.json",
+            "bytes": 177,
+            "summary": {
+              "total": 96,
+              "ref_pass": 96,
+              "empty_pass": 0,
+              "ref_pass_rate": 1.0,
+              "sha256": "e5166f34d8384d0050488f056a53a337b51ff0a3e261ebe48c6be0720bc3fb4a"
             }
           },
           {
@@ -562,9 +575,9 @@
           },
           {
             "file": "hw_smoke_latest.json",
-            "bytes": 2410,
+            "bytes": 2418,
             "summary": {
-              "date": "2027-01-01 19:23:09",
+              "date": "2027-01-01 19:46:31",
               "passed": true
             }
           },
@@ -940,6 +953,17 @@
             }
           },
           {
+            "file": "slir2_confirm_final.json",
+            "bytes": 1974,
+            "summary": {
+              "label": "confirm_final",
+              "n_jobs": 192,
+              "split": "confirm",
+              "wall_s": 71.6,
+              "one_shot_holdout": true
+            }
+          },
+          {
             "file": "slir2_holdout_final.json",
             "bytes": 1976,
             "summary": {
@@ -1081,7 +1105,7 @@
             "bytes": 656,
             "summary": {
               "suite": "xiaozhi_ws_protocol_unit",
-              "generated_at": "2027-01-01 19:23:06",
+              "generated_at": "2027-01-01 19:46:29",
               "tests_total": 12,
               "tests_passed": 12,
               "tests_failed": 0,
@@ -1388,7 +1412,7 @@
         "placeholder_flags": []
       },
       "notes": [
-        "扫描 56 个 metrics JSON，全部可解析且非空",
+        "扫描 58 个 metrics JSON，全部可解析且非空",
         "P0 指标全部存在",
         "RQ 指标已齐",
         "历史失败对照（link_baud_test / stream_rx_fix_test）保留原样，不作为通过门禁"
@@ -1428,9 +1452,9 @@
     "command": "[builtin] 扫描 artifacts/metrics/*.json",
     "status": "pass",
     "exit_code": 0,
-    "elapsed_s": 0.1,
+    "elapsed_s": 0.09,
     "detail": {
-      "files_scanned": 56,
+      "files_scanned": 58,
       "results": [
         {
           "file": "ARCHIVE_slir2_holdout_goal_tracking_exp.json",
@@ -1478,14 +1502,14 @@
         },
         {
           "file": "cloud_unit.json",
-          "bytes": 7085,
+          "bytes": 7109,
           "summary": {
             "tests_total": 64,
             "tests_passed": 64,
             "tests_failed": 0,
             "fastapi_test_executed": true,
             "all_passed": true,
-            "elapsed_s": 19.45
+            "elapsed_s": 19.19
           }
         },
         {
@@ -1543,8 +1567,8 @@
           "bytes": 4749,
           "summary": {
             "build_ok": true,
-            "bin_size": 268544,
-            "bin_sha256": "b7eb424c5eaf5e16",
+            "bin_size": 268480,
+            "bin_sha256": "fc715e233abb09ce",
             "static_checks_passed": true,
             "host_codec_test_passed": true
           }
@@ -1557,6 +1581,17 @@
             "port": "COM7",
             "baud": 921600,
             "loopback_480B_matched_count": 10
+          }
+        },
+        {
+          "file": "expressive_confirm_build.json",
+          "bytes": 177,
+          "summary": {
+            "total": 96,
+            "ref_pass": 96,
+            "empty_pass": 0,
+            "ref_pass_rate": 1.0,
+            "sha256": "e5166f34d8384d0050488f056a53a337b51ff0a3e261ebe48c6be0720bc3fb4a"
           }
         },
         {
@@ -1573,9 +1608,9 @@
         },
         {
           "file": "hw_smoke_latest.json",
-          "bytes": 2410,
+          "bytes": 2418,
           "summary": {
-            "date": "2027-01-01 19:23:09",
+            "date": "2027-01-01 19:46:31",
             "passed": true
           }
         },
@@ -1951,6 +1986,17 @@
           }
         },
         {
+          "file": "slir2_confirm_final.json",
+          "bytes": 1974,
+          "summary": {
+            "label": "confirm_final",
+            "n_jobs": 192,
+            "split": "confirm",
+            "wall_s": 71.6,
+            "one_shot_holdout": true
+          }
+        },
+        {
           "file": "slir2_holdout_final.json",
           "bytes": 1976,
           "summary": {
@@ -2092,7 +2138,7 @@
           "bytes": 656,
           "summary": {
             "suite": "xiaozhi_ws_protocol_unit",
-            "generated_at": "2027-01-01 19:23:06",
+            "generated_at": "2027-01-01 19:46:29",
             "tests_total": 12,
             "tests_passed": 12,
             "tests_failed": 0,
@@ -2399,7 +2445,7 @@
       "placeholder_flags": []
     },
     "notes": [
-      "扫描 56 个 metrics JSON，全部可解析且非空",
+      "扫描 58 个 metrics JSON，全部可解析且非空",
       "P0 指标全部存在",
       "RQ 指标已齐",
       "历史失败对照（link_baud_test / stream_rx_fix_test）保留原样，不作为通过门禁"

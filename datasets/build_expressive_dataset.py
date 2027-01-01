@@ -30,18 +30,24 @@ def ref_for_period_oscillate(target_ms: int, low_deg: float, high_deg: float, ch
     ch_short = "servo1" if channel == "servo1_cdeg" else "servo2"
     # Round wait ms must be representable exactly; use ms integer when needed
     return (
-        f"task osc_ref\nperiod 50 ms\n"
-        f"write {ch_short}({low_deg:.1f})\nwait {half} ms\n"
-        f"write {ch_short}({high_deg:.1f})\nwait {half} ms\n"
+        f"task osc_ref\nperiod 20 ms\n"
+        f"if (uptime_ms() % {target_ms}) < {half} then\n"
+        f"  write {ch_short}({low_deg:.1f})\n"
+        f"else\n  write {ch_short}({high_deg:.1f})\nend\n"
     )
 
 
 def ref_for_seq_loop(segments: list[dict], channel: str) -> str:
     ch_short = "servo1" if channel == "servo1_cdeg" else "servo2"
-    lines = ["task seq_ref", "period 50 ms"]
-    for s in segments:
-        lines.append(f"write {ch_short}({float(s['deg']):.1f})")
-        lines.append(f"wait {int(s['hold_ms'])} ms")
+    total = sum(int(s["hold_ms"]) for s in segments)
+    lines = ["task seq_ref", "period 20 ms", "var ph = 0", "set ph = uptime_ms() % " + str(total)]
+    cum = 0
+    for i, s in enumerate(segments):
+        start_cum = cum
+        cum += int(s["hold_ms"])
+        lines.append(f"if ph >= {start_cum} and ph < {cum} then")
+        lines.append(f"  write {ch_short}({float(s['deg']):.1f})")
+        lines.append("end")
     return "\n".join(lines) + "\n"
 
 
@@ -89,7 +95,7 @@ def make_task(fam: str, idx: int, seed_rng: random.Random) -> dict:
             f"写一个周期运动规则：{ch_zh}大约每 {s_txt} 秒往复一个来回（例如半周期约 {target_ms//2}ms），角度在 {lo:.0f} 到 {hi:.0f} 度之间往返。",
         ][idx % 3]
         task = {
-            "family": fam, "period_ms": 50, "target_period_ms": target_ms,
+            "family": fam, "period_ms": 20, "target_period_ms": target_ms,
             "channel": ch, "low_deg": lo, "high_deg": hi, "instruction": phrasing,
             "ref_slir": ref_for_period_oscillate(target_ms, lo, hi, ch),
         }
@@ -114,7 +120,7 @@ def make_task(fam: str, idx: int, seed_rng: random.Random) -> dict:
         if idx % 2 == 1:
             inst += "（各段停顿毫秒数依次为：" + "、".join(str(s["hold_ms"]) for s in segs) + " ms）"
         task = {
-            "family": fam, "period_ms": 50, "channel": ch, "loop_segments": segs,
+            "family": fam, "period_ms": 20, "channel": ch, "loop_segments": segs,
             "total_loop_ms": sum(s["hold_ms"] for s in segs), "instruction": inst,
             "ref_slir": ref_for_seq_loop(segs, ch),
         }

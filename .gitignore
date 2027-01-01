@@ -43,3 +43,8 @@ experiments/**/raw/*.jsonl
 *.db
 *.db-shm
 *.db-wal
+
+*.dll
+*.exe
+stm32/out/
+

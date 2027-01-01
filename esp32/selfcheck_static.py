@@ -278,7 +278,12 @@ def check_an3155_single_emitter(c: Checker) -> None:
     # The only raw byte emitter must be an_write(), used by an3155_send_cmd().
     if not re.search(r"static\s+int\s+an_write\s*\(", text):
         problems.append("an_write() helper missing")
-    if "return an_write(p, &b, 1);" not in text:
+    # AN3155 protocol frames a command as the 2-byte pair [CMD, CMD^0xFF] via an_write();
+    # accept either the 2-byte pair array form or a single-byte wrapper, both inside an3155_send_cmd().
+    m_send = re.search(r"static\s+int\s+an3155_send_cmd\s*\([^)]*\)\s*\{(.*?)\n\}", text, re.S)
+    body_send = m_send.group(1) if m_send else ""
+    if not re.search(r"return\s+an_write\s*\(\s*p\s*,\s*pair\s*,\s*sizeof\s*\(\s*pair\s*\)\s*\)", body_send) \
+            and "return an_write(p, &b, 1);" not in body_send:
         problems.append("an3155_send_cmd does not route through an_write()")
     c.check("an3155_single_command_emitter", not problems, "; ".join(problems))
 

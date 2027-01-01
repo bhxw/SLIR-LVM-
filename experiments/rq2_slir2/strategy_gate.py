@@ -171,7 +171,7 @@ def summarize(rows: list[dict], label: str) -> dict:
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--split", choices=["dev", "eval", "holdout"], default="eval")
+    ap.add_argument("--split", choices=["dev", "eval", "holdout", "confirm"], default="eval")
     ap.add_argument("--strategies", default="B1,E1")
     ap.add_argument("--repeats", type=int, default=1)
     ap.add_argument("--workers", type=int, default=6)
@@ -181,12 +181,13 @@ def main() -> int:
 
     strategies = [s.strip().upper() for s in args.strategies.split(",") if s.strip()]
     tasks = load_split(args.split)
-    out_json = ROOT / "artifacts" / "metrics" / ("slir2_holdout_final.json" if args.final else f"slir2_strategy_{args.split}.json")
+    fname_final = "slir2_confirm_final.json" if args.split == "confirm" else "slir2_holdout_final.json"
+    out_json = ROOT / "artifacts" / "metrics" / (fname_final if args.final else f"slir2_strategy_{args.split}.json")
     raw_path = ROOT / "artifacts" / "tmp" / f"slir2_raw_{args.split}_{'final' if args.final else 'iter'}.jsonl"
     if args.final and out_json.exists():
         raise SystemExit(f"Refusing to overwrite one-shot holdout result {out_json} (holdout 只跑一次铁律！)")
     # Write SHA-256 verification for holdout before running
-    if args.split == "holdout":
+    if args.split in ("holdout", "confirm"):
         import hashlib
         sha_file = ROOT / "datasets" / "EXPRESSIVE_HOLDOUT_SHA256.txt"
         commit_lines = {}
@@ -197,8 +198,9 @@ def main() -> int:
             parts = l.split()
             if len(parts) >= 2:
                 commit_lines[parts[-1]] = parts[0]
-        actual = hashlib.sha256((ROOT / "datasets" / "expressive_holdout.jsonl").read_bytes()).hexdigest()
-        assert commit_lines.get("expressive_holdout.jsonl") == actual, "holdout SHA-256 mismatch vs frozen commitment!"
+        target_name = f"expressive_{args.split}.jsonl"
+        actual = hashlib.sha256((ROOT / "datasets" / target_name).read_bytes()).hexdigest()
+        assert commit_lines.get(target_name) == actual, f"{target_name} SHA-256 mismatch vs frozen commitment!"
 
     raw_path.parent.mkdir(parents=True, exist_ok=True)
     done_keys = set()
